@@ -274,14 +274,23 @@ html:not(.js) .intro { display: none; }
 .mega__empty p { font-family: var(--serif); font-weight: 300; font-style: italic; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.1; }
 .mega__empty span { font-size: .95rem; color: var(--muted); }
 
+/* ───────────── Views (home / product page) ───────────── */
+main { transition: opacity .45s ease; }
+main.is-leaving { opacity: 0; }
+.view[hidden] { display: none; }
+.view--product { padding-top: var(--header-h); min-height: 100vh; min-height: 100svh; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: 1.75rem var(--pad) 0; font-size: .68rem; font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.crumbs .link { font-size: inherit; }
+.crumbs [aria-current] { color: var(--ink); }
+
 /* ───────────── Shop ───────────── */
 .shop {
   display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(2rem, 6vw, 6rem);
-  padding: clamp(5rem, 12vw, 10rem) var(--pad);
+  padding: clamp(1.5rem, 3vw, 2.5rem) var(--pad) clamp(5rem, 10vw, 8rem);
   align-items: start;
 }
-.shop__gallery { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; width: 100%; max-width: calc((100svh - var(--header-h) - 4rem) * 5 / 7 + 5.5rem); justify-self: end; position: sticky; top: calc(var(--header-h) + 2rem); }
+.shop__gallery { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; width: 100%; max-width: calc((100svh - var(--header-h) - 7.5rem) * 5 / 7 + 5.5rem); justify-self: end; position: sticky; top: calc(var(--header-h) + 2rem); }
 .shop__gallery .frame { grid-column: 2; grid-row: 1; }
 .slides { position: absolute; inset: 0; transition: opacity .45s ease; outline: 0; }
 .is-switching .slides { opacity: 0; }
@@ -455,7 +464,10 @@ html:not(.js) .intro { display: none; }
   .hero__scroll { display: none; }
 
   /* Shop: edge-to-edge swipe gallery */
-  .shop { grid-template-columns: 1fr; gap: 2.25rem; padding: 3.5rem 0 4.5rem; }
+  .crumbs { padding-top: 1rem; gap: .5rem; font-size: .62rem; }
+  .crumbs .link { padding: .5rem 0; }
+  .crumbs .link::after { bottom: .3rem; }
+  .shop { grid-template-columns: 1fr; gap: 2.25rem; padding: .75rem 0 4.5rem; }
   .shop__gallery { display: block; position: static; max-width: none; }
   .shop__gallery .frame { aspect-ratio: 4 / 5.3; }
   .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
@@ -473,7 +485,7 @@ html:not(.js) .intro { display: none; }
   .details summary { padding: 1.3rem 0; }
 
   .editorial, .story { grid-template-columns: 1fr; gap: 2.25rem; }
-  .editorial { padding: 0 0 4.5rem; }
+  .editorial { padding: 2.5rem 0 4.5rem; }
   .editorial__media .frame, .story__media .frame { max-width: none; aspect-ratio: 4 / 5.3; }
   .editorial__text { padding: 0 var(--pad); max-width: none; gap: 1.4rem; }
   .display { font-size: clamp(2.2rem, 10vw, 3rem); }

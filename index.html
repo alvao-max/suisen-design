@@ -25,7 +25,7 @@
     <div class="intro__word"><span class="wordmark"></span></div>
   </div>
 
-  <a class="skip" href="#shop">Skip to shop</a>
+  <a class="skip" href="#top">Skip to content</a>
 
   <!-- Header -->
   <header class="header" id="header">
@@ -61,13 +61,16 @@
 
   <main id="top">
 
+    <!-- ═════════ Home page ═════════ -->
+    <div class="view" id="viewHome">
+
     <!-- Hero -->
     <section class="hero">
       <div class="hero__text">
         <p class="eyebrow reveal" style="--d:.1s">Collection 01</p>
         <h1 class="hero__title" data-split>Elegant, intentional, <em>feminine</em> designs</h1>
         <div class="hero__cta reveal" style="--d:.7s">
-          <a class="btn" href="#shop"><span>Discover the dress</span></a>
+          <a class="btn" href="#suisen-dress"><span>Discover the dress</span></a>
         </div>
       </div>
       <div class="hero__media">
@@ -76,10 +79,49 @@
                alt="Model wearing the Suisen Dress in Bordeaux, leaning on a bookshelf" data-parallax="0.06">
         </div>
       </div>
-      <a class="hero__scroll reveal" style="--d:1s" href="#shop" aria-label="Scroll to shop"><span></span></a>
+      <a class="hero__scroll reveal" style="--d:1s" href="#the-back" aria-label="Scroll down"><span></span></a>
     </section>
 
-    <!-- Shop -->
+    <!-- Editorial -->
+    <section class="editorial" id="the-back">
+      <div class="editorial__media">
+        <div class="frame frame--tall reveal-frame">
+          <img src="assets/img/dress-bordeaux-back.webp" width="941" height="1672" loading="lazy"
+               alt="Back view of the Suisen Dress showing the open draped back and twist" data-parallax="0.08">
+        </div>
+      </div>
+      <div class="editorial__text">
+        <p class="eyebrow reveal">The back</p>
+        <h2 class="display" data-split>Designed to be seen <em>leaving</em></h2>
+        <p class="reveal">One line of fabric crosses the shoulder, gathers at the waist and lets go. Nothing added that isn't needed.</p>
+        <a class="link link--underlined reveal" href="#suisen-dress">Shop the dress</a>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="story" id="story">
+      <div class="story__media">
+        <div class="frame frame--tall reveal-frame">
+          <img src="assets/img/lilies.webp" width="676" height="1200" loading="lazy"
+               alt="Pink lilies in warm low light against dark wood" data-parallax="0.08">
+        </div>
+      </div>
+      <div class="story__text">
+        <p class="story__kanji reveal" lang="ja">水仙</p>
+        <p class="story__lead" data-split>Suisen is the Japanese word for narcissus — a flower that asks for very little and still holds the room.</p>
+        <p class="reveal">We make clothes the same way: few pieces, considered slowly, made to be worn often.</p>
+        <a class="link link--underlined reveal" href="https://www.instagram.com/suisen_design/" target="_blank" rel="noopener">Follow @suisen_design</a>
+      </div>
+    </section>
+    </div>
+
+    <!-- ═════════ Product page ═════════ -->
+    <div class="view view--product" id="viewProduct" hidden>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a class="link" href="#top">Home</a><span aria-hidden="true">/</span>
+      <span>Dresses</span><span aria-hidden="true">/</span>
+      <span aria-current="page">The Suisen Dress</span>
+    </nav>
     <section class="shop" id="shop">
       <div class="shop__gallery">
         <div class="frame frame--product reveal-frame" id="galleryMain">
@@ -91,8 +133,8 @@
       </div>
 
       <div class="shop__panel">
-        <p class="eyebrow reveal">The first piece</p>
-        <h2 class="shop__title" data-split>The Suisen Dress</h2>
+        <p class="eyebrow reveal">Dresses</p>
+        <h1 class="shop__title" data-split>The Suisen Dress</h1>
         <p class="shop__price reveal" id="price"></p>
 
         <p class="shop__desc reveal">
@@ -142,38 +184,7 @@
         </div>
       </div>
     </section>
-
-    <!-- Editorial -->
-    <section class="editorial">
-      <div class="editorial__media">
-        <div class="frame frame--tall reveal-frame">
-          <img src="assets/img/dress-bordeaux-back.webp" width="941" height="1672" loading="lazy"
-               alt="Back view of the Suisen Dress showing the open draped back and twist" data-parallax="0.08">
-        </div>
-      </div>
-      <div class="editorial__text">
-        <p class="eyebrow reveal">The back</p>
-        <h2 class="display" data-split>Designed to be seen <em>leaving</em></h2>
-        <p class="reveal">One line of fabric crosses the shoulder, gathers at the waist and lets go. Nothing added that isn't needed.</p>
-        <a class="link link--underlined reveal" href="#shop" data-pick="bordeaux">Shop Bordeaux</a>
-      </div>
-    </section>
-
-    <!-- Story -->
-    <section class="story" id="story">
-      <div class="story__media">
-        <div class="frame frame--tall reveal-frame">
-          <img src="assets/img/lilies.webp" width="676" height="1200" loading="lazy"
-               alt="Pink lilies in warm low light against dark wood" data-parallax="0.08">
-        </div>
-      </div>
-      <div class="story__text">
-        <p class="story__kanji reveal" lang="ja">水仙</p>
-        <p class="story__lead" data-split>Suisen is the Japanese word for narcissus — a flower that asks for very little and still holds the room.</p>
-        <p class="reveal">We make clothes the same way: few pieces, considered slowly, made to be worn often.</p>
-        <a class="link link--underlined reveal" href="https://www.instagram.com/suisen_design/" target="_blank" rel="noopener">Follow @suisen_design</a>
-      </div>
-    </section>
+    </div>
   </main>
 
   <!-- Footer -->
@@ -182,7 +193,7 @@
     <div class="footer__row">
       <span>© <span id="year"></span> Suisen</span>
       <nav aria-label="Footer">
-        <a class="link" href="#shop">Shop</a>
+        <a class="link" href="#suisen-dress">Shop</a>
         <a class="link" href="#story">Story</a>
         <a class="link" href="https://www.instagram.com/suisen_design/" target="_blank" rel="noopener">Instagram</a>
       </nav>

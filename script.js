@@ -14,6 +14,7 @@ const CATEGORIES = [
 
 const PRODUCT = {
   name: 'The Suisen Dress',
+  slug: 'suisen-dress', // the product page lives at #suisen-dress
   category: 'dresses',
   price: 160,
   currency: 'EUR',
@@ -77,6 +78,12 @@ const startHero = () => {
   heroTargets.forEach((el) => el.classList.add('is-in'));
 };
 setTimeout(startHero, reduceMotion ? 0 : 1750);
+
+/* ───────── Views: home page and product page ───────── */
+const mainEl = $('main');
+const viewHome = $('#viewHome');
+const viewProduct = $('#viewProduct');
+const HOME_TITLE = document.title;
 
 /* ───────── Scroll reveals ───────── */
 const io = new IntersectionObserver((entries) => {
@@ -224,8 +231,6 @@ PRODUCT.sizes.forEach((s) => {
 
 selectColor(state.color.id, true);
 
-// "Shop Bordeaux" / shade tiles pre-select a colour
-$$('[data-pick]').forEach((el) => el.addEventListener('click', () => selectColor(el.dataset.pick)));
 
 /* ───────── Mega menu ───────── */
 const PRODUCTS = [PRODUCT]; // every product that can appear in the menu
@@ -246,7 +251,7 @@ const renderPanel = () => {
     ? items.map((pr, i) => {
         const imgs = pr.colors[0].images;
         return `
-        <a class="card" href="#shop" style="--i:${i}">
+        <a class="card" href="#${pr.slug}" style="--i:${i}">
           <div class="frame frame--product">
             <img src="${imgs[0].src}" alt="${imgs[0].alt}" width="941" height="1672">
             ${imgs[1] ? `<img src="${imgs[1].src}" alt="" width="941" height="1672">` : ''}
@@ -341,7 +346,7 @@ const renderBag = () => {
   cartNote.textContent = DEFAULT_NOTE;
 
   if (!count) {
-    cartBody.innerHTML = '<div class="cart__empty"><p>Your bag is empty.</p><a class="link link--underlined" href="#shop" data-close>Discover the dress</a></div>';
+    cartBody.innerHTML = '<div class="cart__empty"><p>Your bag is empty.</p><a class="link link--underlined" href="#${PRODUCT.slug}" data-close>Discover the dress</a></div>';
     return;
   }
 
@@ -351,7 +356,7 @@ const renderBag = () => {
       <div class="item" style="--i:${i}">
         <img class="item__img" src="${color.images[0].src}" alt="${color.images[0].alt}">
         <div class="item__info">
-          <p class="item__name">${PRODUCT.name}</p>
+          <a class="item__name" href="#${PRODUCT.slug}" data-close>${PRODUCT.name}</a>
           <p class="item__meta">${color.name} · ${it.size}</p>
           <button class="link item__remove" type="button" data-remove="${i}" style="align-self:flex-start">Remove</button>
           <div class="item__row">
@@ -438,16 +443,61 @@ addBtn.addEventListener('click', addToBag);
 /* ───────── Sticky buy bar (small screens) ───────── */
 const buybar = $('#buybar');
 const inView = new Set();
-const barIO = new IntersectionObserver((entries) => {
-  entries.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
-  const show = inView.size === 0;
+const updateBar = () => {
+  const show = inView.size === 0 && !viewProduct.hidden;
   buybar.classList.toggle('is-visible', show);
   buybar.inert = !show;
+};
+const barIO = new IntersectionObserver((entries) => {
+  entries.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
+  updateBar();
 }, { rootMargin: '-80px 0px 0px 0px' }); // ignore the strip hidden under the header
 [hero, addBtn, $('.footer')].forEach((el) => barIO.observe(el));
 $('#buybarBtn').addEventListener('click', addToBag);
 
 $('#checkout').addEventListener('click', () => { cartNote.textContent = CHECKOUT_MESSAGE; });
+
+/* ───────── Router ─────────
+   #suisen-dress shows the product page; anything else shows the home page
+   (and scrolls to that section if the hash names one). */
+const resetReveals = (view) => {
+  $$('.reveal, [data-split], .reveal-frame, .frame--hero', view).forEach((el) => {
+    el.classList.remove('is-in');
+    if (!hero.contains(el)) io.observe(el);
+  });
+};
+
+let routeTimer;
+const route = (initial = false) => {
+  const hash = location.hash.slice(1);
+  const wantProduct = hash === PRODUCT.slug;
+  const next = wantProduct ? viewProduct : viewHome;
+  const prev = wantProduct ? viewHome : viewProduct;
+  const switching = next.hidden;
+
+  const settle = () => {
+    if (switching) {
+      resetReveals(prev);
+      prev.hidden = true;
+      next.hidden = false;
+      document.title = wantProduct ? `${PRODUCT.name} — SUISEN` : HOME_TITLE;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (!wantProduct && !document.body.classList.contains('is-loading')) heroTargets.forEach((el) => el.classList.add('is-in'));
+    }
+    const target = !wantProduct && hash && hash !== 'top' ? document.getElementById(hash) : null;
+    if (target && switching) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    mainEl.classList.remove('is-leaving');
+    requestFrame();
+    updateBar();
+  };
+
+  clearTimeout(routeTimer);
+  if (!switching || initial || reduceMotion) { settle(); return; }
+  mainEl.classList.add('is-leaving');
+  routeTimer = setTimeout(settle, 450);
+};
+addEventListener('hashchange', () => route());
+route(true);
 
 renderBag();
 $('#year').textContent = new Date().getFullYear();
