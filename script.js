@@ -19,6 +19,27 @@ const CATEGORIES = [
 
 const PRODUCTS = [
   {
+    slug: 'drape-dress',
+    name: 'The Drape Dress',
+    category: 'dresses',
+    comingSoon: true,
+    sizes: ['S', 'M', 'L'],
+    description: 'A satin mini with a deep plunging neckline that falls into soft drapes at the waist, short cap sleeves and an asymmetric hem.',
+    details: [
+      { title: 'Details', text: 'Deep V neckline · Draped front · Cap sleeves · Asymmetric mini hem.' },
+    ],
+    colors: [
+      {
+        id: 'olive',
+        name: 'Olive',
+        hex: '#7d7a1e',
+        images: [
+          { src: 'assets/img/drape-dress-olive-front.webp', alt: 'Drape Dress in Olive, front' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'suisen-dress',          // the product page lives at #suisen-dress (letters, digits and hyphens only)
     name: 'The Suisen Dress',
     category: 'dresses',           // one of the category ids above
