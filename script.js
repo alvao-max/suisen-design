@@ -106,7 +106,7 @@ const onFrame = () => {
   ticking = false;
   const y = window.scrollY;
   header.classList.toggle('is-scrolled', y > 40);
-  header.classList.toggle('is-hidden', y > lastY && y > 400 && !header.classList.contains('is-mega'));
+  header.classList.toggle('is-hidden', y > lastY && y > 400 && !header.classList.contains('is-mega') && !header.classList.contains('is-mega-lock'));
   lastY = y;
 
   const vh = window.innerHeight;
@@ -283,6 +283,7 @@ const megaIsOpen = () => mega.classList.contains('is-open');
 const openMega = () => {
   clearTimeout(megaCloseTimer);
   if (megaIsOpen()) return;
+  closeSearch();
   mega.inert = false;
   megaScrim.hidden = false;
   requestAnimationFrame(() => { mega.classList.add('is-open'); megaScrim.classList.add('is-open'); });
@@ -300,7 +301,7 @@ const closeMega = () => {
   header.classList.remove('is-mega');
   megaToggle.setAttribute('aria-expanded', 'false');
   document.body.classList.remove('is-locked');
-  setTimeout(() => { if (!megaIsOpen()) megaScrim.hidden = true; }, 800);
+  setTimeout(() => { if (!megaIsOpen() && !searchIsOpen()) megaScrim.hidden = true; }, 800);
 };
 const closeMegaSoon = () => { clearTimeout(megaCloseTimer); megaCloseTimer = setTimeout(closeMega, 280); };
 
@@ -368,6 +369,7 @@ const renderBag = () => {
 let lastFocus = null;
 const openCart = () => {
   closeMega();
+  closeSearch();
   lastFocus = document.activeElement;
   scrim.hidden = false;
   cartEl.inert = false;
@@ -384,7 +386,7 @@ const closeCart = () => {
   cartEl.classList.remove('is-open');
   cartEl.inert = true;
   document.body.classList.remove('is-locked');
-  setTimeout(() => { scrim.hidden = true; }, 800);
+  setTimeout(() => { if (!document.querySelector('.cart.is-open')) scrim.hidden = true; }, 800);
   if (lastFocus) lastFocus.focus({ preventScroll: true });
 };
 
@@ -448,6 +450,93 @@ const barIO = new IntersectionObserver((entries) => {
 $('#buybarBtn').addEventListener('click', addToBag);
 
 $('#checkout').addEventListener('click', () => { cartNote.textContent = CHECKOUT_MESSAGE; });
+
+/* ───────── Search ───────── */
+const searchEl = $('#search');
+const searchInput = $('#searchInput');
+const searchResults = $('#searchResults');
+const searchIsOpen = () => searchEl.classList.contains('is-open');
+
+const renderSearch = () => {
+  const q = searchInput.value.trim().toLowerCase();
+  if (!q) {
+    searchResults.innerHTML = `<p class="eyebrow">Categories</p>${CATEGORIES.map((c) => `<a class="mega__cat" href="#${c.id}">${c.name}</a>`).join('')}`;
+    return;
+  }
+  const hits = PRODUCTS.filter((pr) => {
+    const cat = CATEGORIES.find((c) => c.id === pr.category);
+    return [pr.name, cat ? cat.name : '', ...pr.colors.map((c) => c.name)].join(' ').toLowerCase().includes(q);
+  });
+  const shown = document.createElement('span');
+  shown.textContent = searchInput.value.trim();
+  searchResults.innerHTML = hits.length
+    ? `<div class="search__grid">${hits.map(cardHTML).join('')}</div>`
+    : `<p class="search__none">No results for “${shown.innerHTML}”.</p>`;
+};
+
+const openSearch = () => {
+  if (searchIsOpen()) return;
+  closeMega();
+  renderSearch();
+  searchEl.inert = false;
+  megaScrim.hidden = false;
+  requestAnimationFrame(() => { searchEl.classList.add('is-open'); megaScrim.classList.add('is-open'); });
+  header.classList.add('is-mega-lock');
+  header.classList.remove('is-hidden');
+  document.body.classList.add('is-locked');
+  setTimeout(() => searchInput.focus({ preventScroll: true }), 150);
+};
+const closeSearch = () => {
+  if (!searchIsOpen()) return;
+  searchEl.classList.remove('is-open');
+  megaScrim.classList.remove('is-open');
+  searchEl.inert = true;
+  header.classList.remove('is-mega-lock');
+  document.body.classList.remove('is-locked');
+  setTimeout(() => { if (!megaIsOpen() && !searchIsOpen()) megaScrim.hidden = true; }, 800);
+};
+$('#searchOpen').addEventListener('click', () => (searchIsOpen() ? closeSearch() : openSearch()));
+$('#searchClose').addEventListener('click', closeSearch);
+megaScrim.addEventListener('click', closeSearch);
+searchInput.addEventListener('input', renderSearch);
+$('#searchForm').addEventListener('submit', (e) => { e.preventDefault(); renderSearch(); searchInput.blur(); });
+searchEl.addEventListener('click', (e) => { if (e.target.closest('a')) closeSearch(); });
+
+/* ───────── Member area ─────────
+   The form is a visual placeholder: nothing typed here is stored or sent. */
+const accountEl = $('#account');
+const accountNote = $('#accountNote');
+const ACCOUNT_MESSAGE = 'Member accounts are opening soon.';
+const accountIsOpen = () => accountEl.classList.contains('is-open');
+const openAccount = () => {
+  closeMega();
+  closeSearch();
+  accountNote.textContent = '';
+  scrim.hidden = false;
+  accountEl.inert = false;
+  requestAnimationFrame(() => { scrim.classList.add('is-open'); accountEl.classList.add('is-open'); });
+  document.body.classList.add('is-locked');
+  setTimeout(() => $('#accountClose').focus({ preventScroll: true }), 100);
+};
+const closeAccount = () => {
+  if (!accountIsOpen()) return;
+  scrim.classList.remove('is-open');
+  accountEl.classList.remove('is-open');
+  accountEl.inert = true;
+  document.body.classList.remove('is-locked');
+  setTimeout(() => { if (!accountIsOpen() && !cartEl.classList.contains('is-open')) scrim.hidden = true; }, 800);
+  $('#accountOpen').focus({ preventScroll: true });
+};
+$('#accountOpen').addEventListener('click', openAccount);
+$('#accountClose').addEventListener('click', closeAccount);
+scrim.addEventListener('click', closeAccount);
+$('#accountForm').addEventListener('submit', (e) => { e.preventDefault(); e.target.reset(); accountNote.textContent = ACCOUNT_MESSAGE; });
+$('#accountCreate').addEventListener('click', () => { accountNote.textContent = ACCOUNT_MESSAGE; });
+addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (searchIsOpen()) { closeSearch(); $('#searchOpen').focus(); }
+  closeAccount();
+});
 
 /* ───────── Router ─────────
    #suisen-dress shows the product page, #dresses / #tops / #bottoms / #knit show
