@@ -30,21 +30,34 @@
   <!-- Header -->
   <header class="header" id="header">
     <nav class="header__nav" aria-label="Main">
-      <a class="link header__compact" href="#collection">Shop</a>
-      <a class="link header__compact" href="#story">Story</a>
-      <a class="link header__wide" href="#collection" data-cat="dresses">Dresses</a>
-      <a class="link header__wide" href="#collection" data-cat="tops">Tops</a>
-      <a class="link header__wide" href="#collection" data-cat="bottoms">Bottoms</a>
-      <a class="link header__wide" href="#collection" data-cat="knit">Knit</a>
+      <button class="link" type="button" id="megaToggle" aria-expanded="false" aria-controls="mega">
+        <span class="header__wide">Shop</span><span class="header__compact">Menu</span>
+      </button>
+      <a class="link header__wide" href="#story">Story</a>
     </nav>
     <a class="header__logo" href="#top" aria-label="Suisen — home"><span class="wordmark"></span></a>
     <div class="header__actions">
-      <a class="link header__wide" href="#story">Story</a>
       <button class="link" type="button" id="cartOpen" aria-haspopup="dialog" aria-controls="cart">
         Bag <span class="header__count">(<span id="cartCount">0</span>)</span>
       </button>
     </div>
   </header>
+
+  <!-- Mega menu -->
+  <div class="scrim scrim--mega" id="megaScrim" hidden></div>
+  <div class="mega" id="mega" inert>
+    <div class="mega__inner">
+      <div class="mega__nav">
+        <p class="eyebrow">Shop by category</p>
+        <div class="mega__cats" id="megaCats"></div>
+        <div class="mega__links">
+          <a class="link" href="#story">Story</a>
+          <a class="link" href="https://www.instagram.com/suisen_design/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+      <div class="mega__panel" id="megaPanel" aria-live="polite"></div>
+    </div>
+  </div>
 
   <main id="top">
 
@@ -64,16 +77,6 @@
         </div>
       </div>
       <a class="hero__scroll reveal" style="--d:1s" href="#shop" aria-label="Scroll to shop"><span></span></a>
-    </section>
-
-    <!-- Collection -->
-    <section class="collection" id="collection">
-      <header class="collection__head">
-        <p class="eyebrow reveal">Collection 01</p>
-        <h2 class="display" data-split>The collection</h2>
-      </header>
-      <div class="tabs reveal" id="tabs" role="tablist" aria-label="Categories"></div>
-      <div class="grid" id="grid" role="tabpanel" aria-live="polite"></div>
     </section>
 
     <!-- Shop -->
@@ -179,7 +182,7 @@
     <div class="footer__row">
       <span>© <span id="year"></span> Suisen</span>
       <nav aria-label="Footer">
-        <a class="link" href="#collection">Shop</a>
+        <a class="link" href="#shop">Shop</a>
         <a class="link" href="#story">Story</a>
         <a class="link" href="https://www.instagram.com/suisen_design/" target="_blank" rel="noopener">Instagram</a>
       </nav>

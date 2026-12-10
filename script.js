@@ -4,7 +4,7 @@
    colours, images or sizes.
    ───────────────────────────────────────────── */
 
-// Categories shown as tabs in the collection and as links in the header.
+// Categories shown in the header's mega menu.
 const CATEGORIES = [
   { id: 'dresses', name: 'Dresses' },
   { id: 'tops', name: 'Tops' },
@@ -98,7 +98,7 @@ const onFrame = () => {
   ticking = false;
   const y = window.scrollY;
   header.classList.toggle('is-scrolled', y > 40);
-  header.classList.toggle('is-hidden', y > lastY && y > 400);
+  header.classList.toggle('is-hidden', y > lastY && y > 400 && !header.classList.contains('is-mega'));
   lastY = y;
 
   const vh = window.innerHeight;
@@ -227,67 +227,96 @@ selectColor(state.color.id, true);
 // "Shop Bordeaux" / shade tiles pre-select a colour
 $$('[data-pick]').forEach((el) => el.addEventListener('click', () => selectColor(el.dataset.pick)));
 
-/* ───────── Collection: category tabs + grid ───────── */
-const PRODUCTS = [PRODUCT]; // every product listed in the collection grid
-const tabsEl = $('#tabs');
-const gridEl = $('#grid');
+/* ───────── Mega menu ───────── */
+const PRODUCTS = [PRODUCT]; // every product that can appear in the menu
+const mega = $('#mega');
+const megaToggle = $('#megaToggle');
+const megaScrim = $('#megaScrim');
+const megaCats = $('#megaCats');
+const megaPanel = $('#megaPanel');
+const canHover = matchMedia('(hover: hover) and (min-width: 861px)');
 let activeCat = null;
-let gridTimer;
+let panelTimer;
+let megaCloseTimer;
 
-const renderGrid = () => {
+const renderPanel = () => {
   const cat = CATEGORIES.find((c) => c.id === activeCat);
   const items = PRODUCTS.filter((pr) => pr.category === activeCat);
-  gridEl.innerHTML = items.length
+  megaPanel.innerHTML = items.length
     ? items.map((pr, i) => {
         const imgs = pr.colors[0].images;
         return `
         <a class="card" href="#shop" style="--i:${i}">
           <div class="frame frame--product">
-            <img src="${imgs[0].src}" alt="${imgs[0].alt}" width="941" height="1672" loading="lazy">
-            ${imgs[1] ? `<img src="${imgs[1].src}" alt="" width="941" height="1672" loading="lazy">` : ''}
+            <img src="${imgs[0].src}" alt="${imgs[0].alt}" width="941" height="1672">
+            ${imgs[1] ? `<img src="${imgs[1].src}" alt="" width="941" height="1672">` : ''}
           </div>
           <div class="card__info"><span class="card__name">${pr.name}</span><span class="card__price">${money(pr.price)}</span></div>
         </a>`;
       }).join('')
-    : `<div class="grid__empty"><p>Coming soon</p><span>${cat.name} will arrive with the next pieces.</span></div>`;
+    : `<div class="mega__empty"><p>Coming soon</p><span>${cat.name} will arrive with the next pieces.</span></div>`;
 };
 
 const selectCategory = (id, instant = false) => {
-  if (!CATEGORIES.some((c) => c.id === id) || id === activeCat) return;
+  if (id === activeCat) return;
   activeCat = id;
-  $$('.tab', tabsEl).forEach((t) => {
-    const on = t.dataset.cat === id;
-    t.setAttribute('aria-selected', String(on));
-    t.tabIndex = on ? 0 : -1;
-    if (on && tabsEl.scrollWidth > tabsEl.clientWidth) tabsEl.scrollTo({ left: t.offsetLeft - tabsEl.clientWidth / 2 + t.offsetWidth / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
-  });
-  clearTimeout(gridTimer);
-  if (instant || reduceMotion) { renderGrid(); return; }
-  gridEl.classList.add('is-switching');
-  gridTimer = setTimeout(() => { renderGrid(); gridEl.classList.remove('is-switching'); }, 400);
+  $$('.mega__cat', megaCats).forEach((b) => b.setAttribute('aria-current', String(b.dataset.cat === id)));
+  clearTimeout(panelTimer);
+  if (instant || reduceMotion) { megaPanel.classList.remove('is-switching'); renderPanel(); return; }
+  megaPanel.classList.add('is-switching');
+  panelTimer = setTimeout(() => { renderPanel(); megaPanel.classList.remove('is-switching'); }, 350);
 };
 
-CATEGORIES.forEach((c) => {
+CATEGORIES.forEach((c, i) => {
+  const count = PRODUCTS.filter((pr) => pr.category === c.id).length;
   const b = document.createElement('button');
   b.type = 'button';
-  b.className = 'tab';
+  b.className = 'mega__cat';
   b.dataset.cat = c.id;
-  b.setAttribute('role', 'tab');
-  b.textContent = c.name;
+  b.style.setProperty('--i', i);
+  b.innerHTML = `${c.name}${count ? `<small aria-label="${count} ${count === 1 ? 'piece' : 'pieces'}">${count}</small>` : ''}`;
   b.addEventListener('click', () => selectCategory(c.id));
-  tabsEl.append(b);
+  b.addEventListener('focus', () => selectCategory(c.id));
+  b.addEventListener('mouseenter', () => { if (canHover.matches) selectCategory(c.id); });
+  megaCats.append(b);
 });
-tabsEl.addEventListener('keydown', (e) => {
-  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-  const i = CATEGORIES.findIndex((c) => c.id === activeCat);
-  const next = CATEGORIES[(i + (e.key === 'ArrowRight' ? 1 : -1) + CATEGORIES.length) % CATEGORIES.length];
-  selectCategory(next.id);
-  $(`.tab[data-cat="${next.id}"]`, tabsEl).focus();
-});
-selectCategory(CATEGORIES[0].id, true);
 
-// Header category links jump to the collection with that tab open
-$$('[data-cat]:not(.tab)').forEach((el) => el.addEventListener('click', () => selectCategory(el.dataset.cat)));
+const megaIsOpen = () => mega.classList.contains('is-open');
+const openMega = () => {
+  clearTimeout(megaCloseTimer);
+  if (megaIsOpen()) return;
+  selectCategory(CATEGORIES[0].id, true);
+  renderPanel(); // replay the card entrance
+  mega.inert = false;
+  megaScrim.hidden = false;
+  requestAnimationFrame(() => { mega.classList.add('is-open'); megaScrim.classList.add('is-open'); });
+  header.classList.add('is-mega');
+  header.classList.remove('is-hidden');
+  megaToggle.setAttribute('aria-expanded', 'true');
+  if (!canHover.matches) document.body.classList.add('is-locked');
+};
+const closeMega = () => {
+  clearTimeout(megaCloseTimer);
+  if (!megaIsOpen()) return;
+  mega.classList.remove('is-open');
+  megaScrim.classList.remove('is-open');
+  mega.inert = true;
+  header.classList.remove('is-mega');
+  megaToggle.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('is-locked');
+  setTimeout(() => { if (!megaIsOpen()) megaScrim.hidden = true; }, 800);
+};
+const closeMegaSoon = () => { clearTimeout(megaCloseTimer); megaCloseTimer = setTimeout(closeMega, 280); };
+
+megaToggle.addEventListener('click', () => (megaIsOpen() ? closeMega() : openMega()));
+megaToggle.addEventListener('mouseenter', () => { if (canHover.matches) openMega(); });
+[header, mega].forEach((el) => {
+  el.addEventListener('mouseenter', () => clearTimeout(megaCloseTimer));
+  el.addEventListener('mouseleave', () => { if (canHover.matches) closeMegaSoon(); });
+});
+megaScrim.addEventListener('click', closeMega);
+mega.addEventListener('click', (e) => { if (e.target.closest('a')) closeMega(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && megaIsOpen()) { closeMega(); megaToggle.focus(); } });
 
 /* ───────── Bag ───────── */
 const STORAGE_KEY = 'suisen-bag';
@@ -341,6 +370,7 @@ const renderBag = () => {
 
 let lastFocus = null;
 const openCart = () => {
+  closeMega();
   lastFocus = document.activeElement;
   scrim.hidden = false;
   cartEl.inert = false;
