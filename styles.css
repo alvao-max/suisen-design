@@ -383,6 +383,7 @@ main.is-leaving { opacity: 0; }
 .newin { padding-top: clamp(3rem, 6vw, 5rem); }
 .newin__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0 var(--pad); }
 .newin__title { font-weight: 500; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; }
+.btn:disabled { opacity: .45; cursor: default; pointer-events: none; }
 .recs { border-top: 1px solid var(--line); }
 .newin .catgrid { min-height: 0; padding-bottom: clamp(3.5rem, 8vw, 6rem); }
 

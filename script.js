@@ -23,6 +23,7 @@ const PRODUCTS = [
     name: 'The Suisen Dress',
     category: 'dresses',           // one of the category ids above
     price: 160,
+    comingSoon: true,              // buy button shows "Coming soon" and cannot be pressed; delete this line to open sales
     sizes: ['S', 'M', 'L'],
     description: 'A bias-cut mini with soft cap sleeves and a deep scoop neckline. From the front, quiet. From behind, an open back that falls into a single twist at the waist and releases into a fluted hem.',
     details: [
@@ -215,8 +216,11 @@ const renderThumbs = () => {
 const updateAddLabel = () => {
   const pr = state.product;
   if (!pr) return;
-  addLabel.textContent = state.size ? `Add to bag — ${money(pr.price)}` : 'Select a size';
-  $('#buybarLabel').textContent = state.size ? 'Add to bag' : 'Select size';
+  const soon = Boolean(pr.comingSoon);
+  addBtn.disabled = soon;
+  $('#buybarBtn').disabled = soon;
+  addLabel.textContent = soon ? 'Coming soon' : state.size ? `Add to bag — ${money(pr.price)}` : 'Select a size';
+  $('#buybarLabel').textContent = soon ? 'Coming soon' : state.size ? 'Add to bag' : 'Select size';
   $('#buybarName').textContent = pr.name;
   $('#buybarMeta').textContent = [state.color.name, state.size, money(pr.price)].filter(Boolean).join(' · ');
 };
@@ -462,7 +466,7 @@ cartBody.addEventListener('click', (e) => {
 
 const addToBag = () => {
   const pr = state.product;
-  if (!pr) return;
+  if (!pr || pr.comingSoon) return;
   if (!state.size) {
     sizeHint.textContent = 'Please choose a size';
     if (carousel.matches) sizes.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
