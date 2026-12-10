@@ -23,7 +23,7 @@ const PRODUCTS = [
     name: 'The Suisen Dress',
     category: 'dresses',           // one of the category ids above
     price: 160,
-    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    sizes: ['S', 'M', 'L'],
     description: 'A bias-cut mini with soft cap sleeves and a deep scoop neckline. From the front, quiet. From behind, an open back that falls into a single twist at the waist and releases into a fluted hem.',
     details: [
       { title: 'Details', text: 'Cap sleeves · Deep scoop neck · Open draped back with twist detail · Fluted mini hem · Pull-on, no closures.' },
@@ -287,6 +287,12 @@ const renderProduct = (pr) => {
     });
     sizes.append(b);
   });
+
+  // Recommendations: other designs, same category first.
+  const others = PRODUCTS.filter((o) => o !== pr);
+  const recs = [...others.filter((o) => o.category === pr.category), ...others.filter((o) => o.category !== pr.category)].slice(0, 4);
+  $('#recs').hidden = recs.length === 0;
+  $('#recGrid').innerHTML = recs.map(cardHTML).join('');
 
   selectColor(pr.colors[0].id, true);
 };
