@@ -19,8 +19,8 @@ const CATEGORIES = [
 
 const PRODUCTS = [
   {
-    slug: 'drape-dress',
-    name: 'The Drape Dress',
+    slug: 'mori',
+    name: 'Mori',
     category: 'dresses',
     comingSoon: true,
     sizes: ['S', 'M', 'L'],
@@ -34,14 +34,14 @@ const PRODUCTS = [
         name: 'Olive',
         hex: '#7d7a1e',
         images: [
-          { src: 'assets/img/drape-dress-olive-front.webp', alt: 'Drape Dress in Olive, front' },
+          { src: 'assets/img/drape-dress-olive-front.webp', alt: 'Mori dress in Olive, front' },
         ],
       },
     ],
   },
   {
-    slug: 'suisen-dress',          // the product page lives at #suisen-dress (letters, digits and hyphens only)
-    name: 'The Suisen Dress',
+    slug: 'yoru',          // the product page lives at #yoru (letters, digits and hyphens only)
+    name: 'Yoru',
     category: 'dresses',           // one of the category ids above
     // price: 160,               // no price shown while this line is off; remove the // to show it again
     comingSoon: true,              // buy button shows "Coming soon" and cannot be pressed; delete this line to open sales
@@ -57,8 +57,8 @@ const PRODUCTS = [
         name: 'Bordeaux',
         hex: '#5a2333',
         images: [
-          { src: 'assets/img/dress-bordeaux-front.webp', alt: 'Suisen Dress in Bordeaux, front' },
-          { src: 'assets/img/dress-bordeaux-back.webp', alt: 'Suisen Dress in Bordeaux, open back' },
+          { src: 'assets/img/dress-bordeaux-front.webp', alt: 'Yoru dress in Bordeaux, front' },
+          { src: 'assets/img/dress-bordeaux-back.webp', alt: 'Yoru dress in Bordeaux, open back' },
         ],
       },
     ],
