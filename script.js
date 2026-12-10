@@ -1,10 +1,15 @@
 /* ─────────────────────────────────────────────
-   SUISEN — shop logic & animations
-   Edit the PRODUCT block to change name, price,
-   colours, images or sizes.
+   SUISEN — shop data, pages & animations
+
+   TO ADD A DESIGN: copy one { … } block inside PRODUCTS below, change its
+   values, and put its photos in assets/img/. Everything else — the menu,
+   New in, category pages, search, the product page and the bag — picks it
+   up automatically. The first product in the list is shown first.
    ───────────────────────────────────────────── */
 
-// Categories shown in the header's mega menu. Each has its own page at #<id>.
+const SHOP = { currency: 'EUR', locale: 'en-IE' };
+
+// Categories shown in the menu. Each has its own page at #<id>.
 const CATEGORIES = [
   { id: 'dresses', name: 'Dresses' },
   { id: 'tops', name: 'Tops' },
@@ -12,34 +17,67 @@ const CATEGORIES = [
   { id: 'knit', name: 'Knit' },
 ];
 
-const PRODUCT = {
-  name: 'The Suisen Dress',
-  slug: 'suisen-dress', // the product page lives at #suisen-dress
-  category: 'dresses',
-  price: 160,
-  currency: 'EUR',
-  locale: 'en-IE',
-  sizes: ['XS', 'S', 'M', 'L', 'XL'],
-  colors: [
-    {
-      id: 'bordeaux',
-      name: 'Bordeaux',
-      hex: '#5a2333',
-      images: [
-        { src: 'assets/img/dress-bordeaux-front.webp', alt: 'Suisen Dress in Bordeaux, front' },
-        { src: 'assets/img/dress-bordeaux-back.webp', alt: 'Suisen Dress in Bordeaux, open back' },
-      ],
-    },
-  ],
-};
+const PRODUCTS = [
+  {
+    slug: 'suisen-dress',          // the product page lives at #suisen-dress (letters, digits and hyphens only)
+    name: 'The Suisen Dress',
+    category: 'dresses',           // one of the category ids above
+    price: 160,
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    description: 'A bias-cut mini with soft cap sleeves and a deep scoop neckline. From the front, quiet. From behind, an open back that falls into a single twist at the waist and releases into a fluted hem.',
+    details: [
+      { title: 'Details', text: 'Cap sleeves · Deep scoop neck · Open draped back with twist detail · Fluted mini hem · Pull-on, no closures.' },
+      { title: 'Fit', text: 'Cut close through the body and skims the hip. Take your usual size; size up for a looser drape.' },
+    ],
+    colors: [
+      {
+        id: 'bordeaux',
+        name: 'Bordeaux',
+        hex: '#5a2333',
+        images: [
+          { src: 'assets/img/dress-bordeaux-front.webp', alt: 'Suisen Dress in Bordeaux, front' },
+          { src: 'assets/img/dress-bordeaux-back.webp', alt: 'Suisen Dress in Bordeaux, open back' },
+        ],
+      },
+    ],
+  },
+];
+
+// The same for every product, shown under its own details.
+const SHARED_DETAILS = [
+  { title: 'Shipping & returns', text: 'Shipping and returns information will be added here.' },
+];
 
 // Shown in the bag when "Checkout" is pressed, until a payment provider is connected.
 const CHECKOUT_MESSAGE = 'Online checkout is opening soon. To order now, message us on Instagram @suisen_design.';
 
+/* ───────── Helpers ───────── */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const money = (n) => new Intl.NumberFormat(PRODUCT.locale, { style: 'currency', currency: PRODUCT.currency, minimumFractionDigits: 0 }).format(n);
+const money = (n) => new Intl.NumberFormat(SHOP.locale, { style: 'currency', currency: SHOP.currency, minimumFractionDigits: 0 }).format(n);
+const esc = (t) => { const s = document.createElement('span'); s.textContent = t; return s.innerHTML; };
+const pieces = (n) => `${n} ${n === 1 ? 'piece' : 'pieces'}`;
+
+// Listing pages: "New in" shows everything, then one page per category.
+const NEW_IN = { id: 'new-in', name: 'New in' };
+const LISTINGS = [NEW_IN, ...CATEGORIES];
+const productsIn = (id) => (id === NEW_IN.id ? PRODUCTS : PRODUCTS.filter((pr) => pr.category === id));
+const productBySlug = (slug) => PRODUCTS.find((pr) => pr.slug === slug);
+const categoryOf = (pr) => CATEGORIES.find((c) => c.id === pr.category);
+
+const cardHTML = (pr, i) => {
+  const imgs = pr.colors[0].images;
+  return `
+    <a class="card" href="#${pr.slug}" style="--i:${i}">
+      <div class="frame frame--product">
+        <img src="${imgs[0].src}" alt="${esc(imgs[0].alt)}">
+        ${imgs[1] ? `<img src="${imgs[1].src}" alt="">` : ''}
+      </div>
+      <div class="card__info"><span class="card__name">${esc(pr.name)}</span><span class="card__price">${money(pr.price)}</span></div>
+    </a>`;
+};
+const emptyHTML = (listing) => `<div class="mega__empty"><p>Coming soon</p><span>${esc(listing.name)} will arrive with the next pieces.</span></div>`;
 
 /* ───────── Split headings into words ───────── */
 $$('[data-split]').forEach((el) => {
@@ -79,7 +117,7 @@ const startHero = () => {
 };
 setTimeout(startHero, reduceMotion ? 0 : 1750);
 
-/* ───────── Views: home page and product page ───────── */
+/* ───────── Views ───────── */
 const mainEl = $('main');
 const viewHome = $('#viewHome');
 const viewProduct = $('#viewProduct');
@@ -122,8 +160,11 @@ addEventListener('scroll', requestFrame, { passive: true });
 addEventListener('resize', requestFrame);
 onFrame();
 
-/* ───────── Product ───────── */
-const state = { color: PRODUCT.colors[0], size: null, image: 0 };
+/* ───────── Home: New in ───────── */
+$('#homeGrid').innerHTML = PRODUCTS.slice(0, 4).map(cardHTML).join('');
+
+/* ───────── Product page (one template, filled from PRODUCTS) ───────── */
+const state = { product: null, color: null, size: null, image: 0 };
 const galleryMain = $('#galleryMain');
 const thumbs = $('#galleryThumbs');
 const swatches = $('#swatches');
@@ -131,9 +172,6 @@ const sizes = $('#sizes');
 const addBtn = $('#addToBag');
 const addLabel = $('#addLabel');
 const sizeHint = $('#sizeHint');
-
-$('#price').textContent = money(PRODUCT.price);
-
 const slides = $('#slides');
 const carousel = matchMedia('(max-width: 860px)'); // small screens swipe, large screens crossfade
 
@@ -149,15 +187,13 @@ const showImage = (index) => {
 };
 
 slides.addEventListener('scroll', () => {
-  if (!carousel.matches) return;
+  if (!carousel.matches || !state.color) return;
   const i = Math.round(slides.scrollLeft / slides.clientWidth);
   if (i !== state.image && state.color.images[i]) setActive(i);
 }, { passive: true });
 
 const renderSlides = () => {
-  slides.innerHTML = state.color.images
-    .map((img) => `<img src="${img.src}" alt="${img.alt}" width="941" height="1672" draggable="false">`)
-    .join('');
+  slides.innerHTML = state.color.images.map((img) => `<img src="${img.src}" alt="${esc(img.alt)}" draggable="false">`).join('');
   slides.scrollLeft = 0;
 };
 
@@ -176,9 +212,18 @@ const renderThumbs = () => {
   });
 };
 
+const updateAddLabel = () => {
+  const pr = state.product;
+  if (!pr) return;
+  addLabel.textContent = state.size ? `Add to bag — ${money(pr.price)}` : 'Select a size';
+  $('#buybarLabel').textContent = state.size ? 'Add to bag' : 'Select size';
+  $('#buybarName').textContent = pr.name;
+  $('#buybarMeta').textContent = [state.color.name, state.size, money(pr.price)].filter(Boolean).join(' · ');
+};
+
 let switchTimer;
 const selectColor = (id, instant = false) => {
-  const color = PRODUCT.colors.find((c) => c.id === id);
+  const color = state.product.colors.find((c) => c.id === id);
   if (!color || (color === state.color && !instant)) return;
   state.color = color;
   $('#colorName').textContent = color.name;
@@ -196,45 +241,57 @@ const selectColor = (id, instant = false) => {
   switchTimer = setTimeout(swap, 450);
 };
 
-const updateAddLabel = () => {
-  addLabel.textContent = state.size ? `Add to bag — ${money(PRODUCT.price)}` : 'Select a size';
-  $('#buybarLabel').textContent = state.size ? 'Add to bag' : 'Select size';
-  $('#buybarMeta').textContent = [state.color.name, state.size, money(PRODUCT.price)].filter(Boolean).join(' · ');
+const renderProduct = (pr) => {
+  const cat = categoryOf(pr);
+  state.product = pr;
+  state.size = null;
+  sizeHint.textContent = '';
+
+  $('#pCrumbCat').textContent = cat ? cat.name : NEW_IN.name;
+  $('#pCrumbCat').href = `#${cat ? cat.id : NEW_IN.id}`;
+  $('#pCrumbName').textContent = pr.name;
+  $('#pCat').textContent = cat ? cat.name : '';
+  $('#pName').textContent = pr.name;
+  $('#price').textContent = money(pr.price);
+  $('#pDesc').textContent = pr.description || '';
+  $('#pDetails').innerHTML = [...(pr.details || []), ...SHARED_DETAILS]
+    .map((d) => `<details><summary>${esc(d.title)} <i></i></summary><div class="details__body"><p>${esc(d.text)}</p></div></details>`)
+    .join('');
+
+  swatches.innerHTML = '';
+  pr.colors.forEach((c) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'swatch';
+    b.dataset.id = c.id;
+    b.style.setProperty('--c', c.hex);
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-label', c.name);
+    b.addEventListener('click', () => selectColor(c.id));
+    swatches.append(b);
+  });
+
+  sizes.innerHTML = '';
+  pr.sizes.forEach((s) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'size';
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', 'false');
+    b.innerHTML = `<span>${esc(s)}</span>`;
+    b.addEventListener('click', () => {
+      state.size = s;
+      sizeHint.textContent = '';
+      $$('.size', sizes).forEach((el) => el.setAttribute('aria-checked', String(el === b)));
+      updateAddLabel();
+    });
+    sizes.append(b);
+  });
+
+  selectColor(pr.colors[0].id, true);
 };
 
-PRODUCT.colors.forEach((c) => {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'swatch';
-  b.dataset.id = c.id;
-  b.style.setProperty('--c', c.hex);
-  b.setAttribute('role', 'radio');
-  b.setAttribute('aria-label', c.name);
-  b.addEventListener('click', () => selectColor(c.id));
-  swatches.append(b);
-});
-
-PRODUCT.sizes.forEach((s) => {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'size';
-  b.setAttribute('role', 'radio');
-  b.setAttribute('aria-checked', 'false');
-  b.innerHTML = `<span>${s}</span>`;
-  b.addEventListener('click', () => {
-    state.size = s;
-    sizeHint.textContent = '';
-    $$('.size', sizes).forEach((el) => el.setAttribute('aria-checked', String(el === b)));
-    updateAddLabel();
-  });
-  sizes.append(b);
-});
-
-selectColor(state.color.id, true);
-
-
-/* ───────── Mega menu ───────── */
-const PRODUCTS = [PRODUCT]; // every product that can appear in the menu
+/* ───────── Menu ───────── */
 const mega = $('#mega');
 const megaToggle = $('#megaToggle');
 const megaScrim = $('#megaScrim');
@@ -242,41 +299,20 @@ const megaCats = $('#megaCats');
 const canHover = matchMedia('(hover: hover) and (min-width: 861px)');
 let megaCloseTimer;
 
-const cardHTML = (pr, i) => {
-  const imgs = pr.colors[0].images;
-  return `
-        <a class="card" href="#${pr.slug}" style="--i:${i}">
-          <div class="frame frame--product">
-            <img src="${imgs[0].src}" alt="${imgs[0].alt}" width="941" height="1672">
-            ${imgs[1] ? `<img src="${imgs[1].src}" alt="" width="941" height="1672">` : ''}
-          </div>
-          <div class="card__info"><span class="card__name">${pr.name}</span><span class="card__price">${money(pr.price)}</span></div>
-        </a>`;
-};
-const emptyHTML = (cat) => `<div class="mega__empty"><p>Coming soon</p><span>${cat.name} will arrive with the next pieces.</span></div>`;
-const productsIn = (id) => PRODUCTS.filter((pr) => pr.category === id);
+megaCats.innerHTML = LISTINGS.map((l, i) => {
+  const count = l.id === NEW_IN.id ? 0 : productsIn(l.id).length;
+  return `<a class="mega__cat" href="#${l.id}" style="--i:${i}">${esc(l.name)}${count ? `<small aria-label="${pieces(count)}">${count}</small>` : ''}</a>`;
+}).join('');
 
-CATEGORIES.forEach((c, i) => {
-  const count = productsIn(c.id).length;
-  const a = document.createElement('a');
-  a.className = 'mega__cat';
-  a.href = `#${c.id}`; // opens that category's page
-  a.dataset.cat = c.id;
-  a.style.setProperty('--i', i);
-  a.innerHTML = `${c.name}${count ? `<small aria-label="${count} ${count === 1 ? 'piece' : 'pieces'}">${count}</small>` : ''}`;
-  megaCats.append(a);
-});
-
-/* ───────── Category pages ───────── */
-$('#catNav').innerHTML = CATEGORIES.map((c) => `<a class="link" href="#${c.id}" data-cat="${c.id}">${c.name}</a>`).join('');
-const renderCategory = (id) => {
-  const cat = CATEGORIES.find((c) => c.id === id);
-  const items = productsIn(id);
-  $('#catCrumb').textContent = cat.name;
-  $('#catTitle').textContent = cat.name;
-  $('#catCount').textContent = items.length ? `${items.length} ${items.length === 1 ? 'piece' : 'pieces'}` : '';
-  $$('#catNav a').forEach((a) => (a.dataset.cat === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
-  $('#catGrid').innerHTML = items.length ? items.map(cardHTML).join('') : emptyHTML(cat);
+/* ───────── Listing pages: New in + one per category ───────── */
+$('#catNav').innerHTML = LISTINGS.map((l) => `<a class="link" href="#${l.id}" data-cat="${l.id}">${esc(l.name)}</a>`).join('');
+const renderListing = (listing) => {
+  const items = productsIn(listing.id);
+  $('#catCrumb').textContent = listing.name;
+  $('#catTitle').textContent = listing.name;
+  $('#catCount').textContent = items.length ? pieces(items.length) : '';
+  $$('#catNav a').forEach((a) => (a.dataset.cat === listing.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  $('#catGrid').innerHTML = items.length ? items.map(cardHTML).join('') : emptyHTML(listing);
 };
 
 const megaIsOpen = () => mega.classList.contains('is-open');
@@ -315,7 +351,8 @@ megaScrim.addEventListener('click', closeMega);
 mega.addEventListener('click', (e) => { if (e.target.closest('a')) closeMega(); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && megaIsOpen()) { closeMega(); megaToggle.focus(); } });
 
-/* ───────── Bag ───────── */
+/* ───────── Bag ─────────
+   Each line is { product: slug, color: id, size, qty }, kept in this browser. */
 const STORAGE_KEY = 'suisen-bag';
 const cartEl = $('#cart');
 const scrim = $('#scrim');
@@ -327,7 +364,12 @@ const DEFAULT_NOTE = cartNote.textContent;
 
 let bag = [];
 try { bag = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { bag = []; }
-bag = bag.filter((it) => PRODUCT.colors.some((c) => c.id === it.color) && PRODUCT.sizes.includes(it.size) && it.qty > 0);
+bag = bag
+  .map((it) => ({ ...it, product: it.product || PRODUCTS[0].slug })) // lines saved before products had slugs
+  .filter((it) => {
+    const pr = productBySlug(it.product);
+    return pr && pr.colors.some((c) => c.id === it.color) && pr.sizes.includes(it.size) && it.qty > 0;
+  });
 
 const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bag)); } catch { /* private mode */ } };
 
@@ -339,18 +381,21 @@ const renderBag = () => {
   cartNote.textContent = DEFAULT_NOTE;
 
   if (!count) {
-    cartBody.innerHTML = '<div class="cart__empty"><p>Your bag is empty.</p><a class="link link--underlined" href="#${PRODUCT.slug}" data-close>Discover the dress</a></div>';
+    cartBody.innerHTML = `<div class="cart__empty"><p>Your bag is empty.</p><a class="link link--underlined" href="#${NEW_IN.id}" data-close>Shop new in</a></div>`;
     return;
   }
 
+  let total = 0;
   cartBody.innerHTML = bag.map((it, i) => {
-    const color = PRODUCT.colors.find((c) => c.id === it.color);
+    const pr = productBySlug(it.product);
+    const color = pr.colors.find((c) => c.id === it.color);
+    total += it.qty * pr.price;
     return `
       <div class="item" style="--i:${i}">
-        <img class="item__img" src="${color.images[0].src}" alt="${color.images[0].alt}">
+        <img class="item__img" src="${color.images[0].src}" alt="${esc(color.images[0].alt)}">
         <div class="item__info">
-          <a class="item__name" href="#${PRODUCT.slug}" data-close>${PRODUCT.name}</a>
-          <p class="item__meta">${color.name} · ${it.size}</p>
+          <a class="item__name" href="#${pr.slug}" data-close>${esc(pr.name)}</a>
+          <p class="item__meta">${esc(color.name)} · ${esc(it.size)}</p>
           <button class="link item__remove" type="button" data-remove="${i}" style="align-self:flex-start">Remove</button>
           <div class="item__row">
             <div class="qty">
@@ -358,12 +403,12 @@ const renderBag = () => {
               <span aria-label="Quantity">${it.qty}</span>
               <button type="button" data-qty="${i}" data-delta="1" aria-label="Increase quantity">+</button>
             </div>
-            <span class="item__price">${money(it.qty * PRODUCT.price)}</span>
+            <span class="item__price">${money(it.qty * pr.price)}</span>
           </div>
         </div>
       </div>`;
   }).join('');
-  $('#cartTotal').textContent = money(count * PRODUCT.price);
+  $('#cartTotal').textContent = money(total);
 };
 
 let lastFocus = null;
@@ -410,6 +455,8 @@ cartBody.addEventListener('click', (e) => {
 });
 
 const addToBag = () => {
+  const pr = state.product;
+  if (!pr) return;
   if (!state.size) {
     sizeHint.textContent = 'Please choose a size';
     if (carousel.matches) sizes.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -418,9 +465,9 @@ const addToBag = () => {
     addBtn.classList.add('is-shake');
     return;
   }
-  const existing = bag.find((it) => it.color === state.color.id && it.size === state.size);
+  const existing = bag.find((it) => it.product === pr.slug && it.color === state.color.id && it.size === state.size);
   if (existing) existing.qty += 1;
-  else bag.push({ color: state.color.id, size: state.size, qty: 1 });
+  else bag.push({ product: pr.slug, color: state.color.id, size: state.size, qty: 1 });
   save();
   renderBag();
 
@@ -434,7 +481,7 @@ const addToBag = () => {
 };
 addBtn.addEventListener('click', addToBag);
 
-/* ───────── Sticky buy bar (small screens) ───────── */
+/* ───────── Sticky buy bar (small screens, product page only) ───────── */
 const buybar = $('#buybar');
 const inView = new Set();
 const updateBar = () => {
@@ -446,7 +493,7 @@ const barIO = new IntersectionObserver((entries) => {
   entries.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
   updateBar();
 }, { rootMargin: '-80px 0px 0px 0px' }); // ignore the strip hidden under the header
-[hero, addBtn, $('.footer')].forEach((el) => barIO.observe(el));
+[addBtn, $('.footer')].forEach((el) => barIO.observe(el));
 $('#buybarBtn').addEventListener('click', addToBag);
 
 $('#checkout').addEventListener('click', () => { cartNote.textContent = CHECKOUT_MESSAGE; });
@@ -460,18 +507,16 @@ const searchIsOpen = () => searchEl.classList.contains('is-open');
 const renderSearch = () => {
   const q = searchInput.value.trim().toLowerCase();
   if (!q) {
-    searchResults.innerHTML = `<p class="eyebrow">Categories</p>${CATEGORIES.map((c) => `<a class="mega__cat" href="#${c.id}">${c.name}</a>`).join('')}`;
+    searchResults.innerHTML = `<p class="eyebrow">Categories</p>${LISTINGS.map((l) => `<a class="mega__cat" href="#${l.id}">${esc(l.name)}</a>`).join('')}`;
     return;
   }
   const hits = PRODUCTS.filter((pr) => {
-    const cat = CATEGORIES.find((c) => c.id === pr.category);
-    return [pr.name, cat ? cat.name : '', ...pr.colors.map((c) => c.name)].join(' ').toLowerCase().includes(q);
+    const cat = categoryOf(pr);
+    return [pr.name, cat ? cat.name : '', pr.description || '', ...pr.colors.map((c) => c.name)].join(' ').toLowerCase().includes(q);
   });
-  const shown = document.createElement('span');
-  shown.textContent = searchInput.value.trim();
   searchResults.innerHTML = hits.length
     ? `<div class="search__grid">${hits.map(cardHTML).join('')}</div>`
-    : `<p class="search__none">No results for “${shown.innerHTML}”.</p>`;
+    : `<p class="search__none">No results for “${esc(searchInput.value.trim())}”.</p>`;
 };
 
 const openSearch = () => {
@@ -539,8 +584,8 @@ addEventListener('keydown', (e) => {
 });
 
 /* ───────── Router ─────────
-   #suisen-dress shows the product page, #dresses / #tops / #bottoms / #knit show
-   a category page; anything else shows the home page (and scrolls to that
+   #<product slug> shows that product's page; #new-in and #<category id> show
+   a listing page; anything else shows the home page (and scrolls to that
    section if the hash names one). */
 const resetReveals = (view) => {
   $$('.reveal, [data-split], .reveal-frame, .frame--hero', view).forEach((el) => {
@@ -549,14 +594,15 @@ const resetReveals = (view) => {
   });
 };
 
-const views = { home: viewHome, category: viewCategory, product: viewProduct };
+const views = { home: viewHome, listing: viewCategory, product: viewProduct };
 let currentPage = 'home';
 let routeTimer;
 const route = (initial = false) => {
   const hash = location.hash.slice(1);
-  const cat = CATEGORIES.find((c) => c.id === hash);
-  const kind = hash === PRODUCT.slug ? 'product' : cat ? 'category' : 'home';
-  const page = kind === 'category' ? `category:${hash}` : kind;
+  const product = productBySlug(hash);
+  const listing = LISTINGS.find((l) => l.id === hash);
+  const kind = product ? 'product' : listing ? 'listing' : 'home';
+  const page = kind === 'home' ? 'home' : `${kind}:${hash}`;
   const switching = page !== currentPage;
   currentPage = page;
 
@@ -565,9 +611,10 @@ const route = (initial = false) => {
       Object.entries(views).forEach(([name, view]) => {
         if (name !== kind && !view.hidden) { resetReveals(view); view.hidden = true; }
       });
-      if (cat) renderCategory(cat.id);
+      if (product) renderProduct(product);
+      if (listing) renderListing(listing);
       views[kind].hidden = false;
-      document.title = kind === 'product' ? `${PRODUCT.name} — SUISEN` : cat ? `${cat.name} — SUISEN` : HOME_TITLE;
+      document.title = product ? `${product.name} — SUISEN` : listing ? `${listing.name} — SUISEN` : HOME_TITLE;
       window.scrollTo({ top: 0, behavior: 'instant' });
       if (kind === 'home' && !document.body.classList.contains('is-loading')) heroTargets.forEach((el) => el.classList.add('is-in'));
     }

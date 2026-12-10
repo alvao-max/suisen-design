@@ -380,15 +380,10 @@ main.is-leaving { opacity: 0; }
 @keyframes detailsIn { from { opacity: 0; transform: translateY(-.5rem); } }
 
 /* ───────────── Editorial ───────────── */
-.editorial {
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(2rem, 8vw, 8rem); align-items: center;
-  padding: clamp(3rem, 8vw, 7rem) var(--pad);
-}
-.editorial__media .frame { max-width: calc((100svh - 6rem) * 3 / 4.4); margin-left: auto; }
-.story__media .frame { max-width: calc((100svh - 6rem) * 3 / 4.4); }
-.editorial__text { display: grid; gap: 1.75rem; justify-items: start; max-width: 30rem; }
-.editorial__text p:not(.eyebrow) { font-size: .875rem; color: #4b4643; max-width: 24rem; }
+.newin { padding-top: clamp(3rem, 6vw, 5rem); }
+.newin__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0 var(--pad); }
+.newin__title { font-weight: 500; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; }
+.newin .catgrid { min-height: 0; padding-bottom: clamp(3.5rem, 8vw, 6rem); }
 
 /* ───────────── Shades ───────────── */
 .shades { padding: clamp(5rem, 12vw, 10rem) var(--pad); }
@@ -456,7 +451,7 @@ main.is-leaving { opacity: 0; }
 
 /* ───────────── Large screens ───────────── */
 @media (min-width: 1700px) {
-  .shop, .editorial, .story { padding-left: max(var(--pad), calc((100vw - 100rem) / 2)); padding-right: max(var(--pad), calc((100vw - 100rem) / 2)); }
+  .shop, .story { padding-left: max(var(--pad), calc((100vw - 100rem) / 2)); padding-right: max(var(--pad), calc((100vw - 100rem) / 2)); }
 }
 
 /* ───────────── Tablet ───────────── */
@@ -516,10 +511,8 @@ main.is-leaving { opacity: 0; }
   .size { height: 3.25rem; }
   .details summary { padding: 1.3rem 0; }
 
-  .editorial, .story { grid-template-columns: 1fr; gap: 2.25rem; }
-  .editorial { padding: 2.5rem 0 4.5rem; }
-  .editorial__media .frame, .story__media .frame { max-width: none; aspect-ratio: 4 / 5.3; }
-  .editorial__text { padding: 0 var(--pad); max-width: none; gap: 1.4rem; }
+  .story { grid-template-columns: 1fr; gap: 2.25rem; }
+  .story__media .frame { max-width: none; aspect-ratio: 4 / 5.3; }
   .display { font-size: 1rem; }
 
   .shades { padding: 1rem 0 4.5rem; }
