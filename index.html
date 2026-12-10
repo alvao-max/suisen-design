@@ -46,15 +46,23 @@
   <div class="scrim scrim--mega" id="megaScrim" hidden></div>
   <div class="mega" id="mega" inert>
     <div class="mega__inner">
-      <div class="mega__nav">
-        <p class="eyebrow">Shop by category</p>
-        <div class="mega__cats" id="megaCats"></div>
-        <div class="mega__links">
-          <a class="link" href="#story">Story</a>
-          <a class="link" href="https://www.instagram.com/suisen_design/" target="_blank" rel="noopener">Instagram</a>
-        </div>
+      <div class="mega__tiles">
+        <a class="tile" href="#suisen-dress" style="--i:0">
+          <div class="frame"><img src="assets/img/dress-bordeaux-front.webp" width="941" height="1672" alt="The Suisen Dress in Bordeaux"></div>
+          <span class="tile__label">The Suisen Dress</span>
+        </a>
+        <a class="tile" href="#story" style="--i:1">
+          <div class="frame"><img src="assets/img/lilies.webp" width="676" height="1200" alt="Pink lilies in warm low light"></div>
+          <span class="tile__label">Our story</span>
+        </a>
       </div>
-      <div class="mega__panel" id="megaPanel" aria-live="polite"></div>
+      <nav class="mega__nav" aria-label="Shop">
+        <div class="mega__cats" id="megaCats"></div>
+        <div class="mega__cats">
+          <a class="mega__cat" href="#story" style="--i:5">Story</a>
+          <a class="mega__cat" href="https://www.instagram.com/suisen_design/" target="_blank" rel="noopener" style="--i:6">Instagram</a>
+        </div>
+      </nav>
     </div>
   </div>
 

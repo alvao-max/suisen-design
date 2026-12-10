@@ -239,10 +239,7 @@ const mega = $('#mega');
 const megaToggle = $('#megaToggle');
 const megaScrim = $('#megaScrim');
 const megaCats = $('#megaCats');
-const megaPanel = $('#megaPanel');
 const canHover = matchMedia('(hover: hover) and (min-width: 861px)');
-let activeCat = null;
-let panelTimer;
 let megaCloseTimer;
 
 const cardHTML = (pr, i) => {
@@ -259,21 +256,6 @@ const cardHTML = (pr, i) => {
 const emptyHTML = (cat) => `<div class="mega__empty"><p>Coming soon</p><span>${cat.name} will arrive with the next pieces.</span></div>`;
 const productsIn = (id) => PRODUCTS.filter((pr) => pr.category === id);
 
-const renderPanel = () => {
-  const items = productsIn(activeCat);
-  megaPanel.innerHTML = items.length ? items.map(cardHTML).join('') : emptyHTML(CATEGORIES.find((c) => c.id === activeCat));
-};
-
-const selectCategory = (id, instant = false) => {
-  if (id === activeCat) return;
-  activeCat = id;
-  $$('.mega__cat', megaCats).forEach((b) => b.setAttribute('aria-current', String(b.dataset.cat === id)));
-  clearTimeout(panelTimer);
-  if (instant || reduceMotion) { megaPanel.classList.remove('is-switching'); renderPanel(); return; }
-  megaPanel.classList.add('is-switching');
-  panelTimer = setTimeout(() => { renderPanel(); megaPanel.classList.remove('is-switching'); }, 350);
-};
-
 CATEGORIES.forEach((c, i) => {
   const count = productsIn(c.id).length;
   const a = document.createElement('a');
@@ -282,8 +264,6 @@ CATEGORIES.forEach((c, i) => {
   a.dataset.cat = c.id;
   a.style.setProperty('--i', i);
   a.innerHTML = `${c.name}${count ? `<small aria-label="${count} ${count === 1 ? 'piece' : 'pieces'}">${count}</small>` : ''}`;
-  a.addEventListener('focus', () => selectCategory(c.id));
-  a.addEventListener('mouseenter', () => { if (canHover.matches) selectCategory(c.id); });
   megaCats.append(a);
 });
 
@@ -303,8 +283,6 @@ const megaIsOpen = () => mega.classList.contains('is-open');
 const openMega = () => {
   clearTimeout(megaCloseTimer);
   if (megaIsOpen()) return;
-  selectCategory(CATEGORIES[0].id, true);
-  renderPanel(); // replay the card entrance
   mega.inert = false;
   megaScrim.hidden = false;
   requestAnimationFrame(() => { mega.classList.add('is-open'); megaScrim.classList.add('is-open'); });
