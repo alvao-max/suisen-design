@@ -4,8 +4,17 @@
    colours, images or sizes.
    ───────────────────────────────────────────── */
 
+// Categories shown as tabs in the collection and as links in the header.
+const CATEGORIES = [
+  { id: 'dresses', name: 'Dresses' },
+  { id: 'tops', name: 'Tops' },
+  { id: 'bottoms', name: 'Bottoms' },
+  { id: 'knit', name: 'Knit' },
+];
+
 const PRODUCT = {
   name: 'The Suisen Dress',
+  category: 'dresses',
   price: 160,
   currency: 'EUR',
   locale: 'en-IE',
@@ -217,6 +226,68 @@ selectColor(state.color.id, true);
 
 // "Shop Bordeaux" / shade tiles pre-select a colour
 $$('[data-pick]').forEach((el) => el.addEventListener('click', () => selectColor(el.dataset.pick)));
+
+/* ───────── Collection: category tabs + grid ───────── */
+const PRODUCTS = [PRODUCT]; // every product listed in the collection grid
+const tabsEl = $('#tabs');
+const gridEl = $('#grid');
+let activeCat = null;
+let gridTimer;
+
+const renderGrid = () => {
+  const cat = CATEGORIES.find((c) => c.id === activeCat);
+  const items = PRODUCTS.filter((pr) => pr.category === activeCat);
+  gridEl.innerHTML = items.length
+    ? items.map((pr, i) => {
+        const imgs = pr.colors[0].images;
+        return `
+        <a class="card" href="#shop" style="--i:${i}">
+          <div class="frame frame--product">
+            <img src="${imgs[0].src}" alt="${imgs[0].alt}" width="941" height="1672" loading="lazy">
+            ${imgs[1] ? `<img src="${imgs[1].src}" alt="" width="941" height="1672" loading="lazy">` : ''}
+          </div>
+          <div class="card__info"><span class="card__name">${pr.name}</span><span class="card__price">${money(pr.price)}</span></div>
+        </a>`;
+      }).join('')
+    : `<div class="grid__empty"><p>Coming soon</p><span>${cat.name} will arrive with the next pieces.</span></div>`;
+};
+
+const selectCategory = (id, instant = false) => {
+  if (!CATEGORIES.some((c) => c.id === id) || id === activeCat) return;
+  activeCat = id;
+  $$('.tab', tabsEl).forEach((t) => {
+    const on = t.dataset.cat === id;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+    if (on && tabsEl.scrollWidth > tabsEl.clientWidth) tabsEl.scrollTo({ left: t.offsetLeft - tabsEl.clientWidth / 2 + t.offsetWidth / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+  clearTimeout(gridTimer);
+  if (instant || reduceMotion) { renderGrid(); return; }
+  gridEl.classList.add('is-switching');
+  gridTimer = setTimeout(() => { renderGrid(); gridEl.classList.remove('is-switching'); }, 400);
+};
+
+CATEGORIES.forEach((c) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'tab';
+  b.dataset.cat = c.id;
+  b.setAttribute('role', 'tab');
+  b.textContent = c.name;
+  b.addEventListener('click', () => selectCategory(c.id));
+  tabsEl.append(b);
+});
+tabsEl.addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const i = CATEGORIES.findIndex((c) => c.id === activeCat);
+  const next = CATEGORIES[(i + (e.key === 'ArrowRight' ? 1 : -1) + CATEGORIES.length) % CATEGORIES.length];
+  selectCategory(next.id);
+  $(`.tab[data-cat="${next.id}"]`, tabsEl).focus();
+});
+selectCategory(CATEGORIES[0].id, true);
+
+// Header category links jump to the collection with that tab open
+$$('[data-cat]:not(.tab)').forEach((el) => el.addEventListener('click', () => selectCategory(el.dataset.cat)));
 
 /* ───────── Bag ───────── */
 const STORAGE_KEY = 'suisen-bag';
