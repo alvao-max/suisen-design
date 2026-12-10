@@ -204,7 +204,7 @@ html:not(.js) .intro { display: none; }
 .hero { position: relative; margin-top: var(--header-h); height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); min-height: 30rem; overflow: hidden; background: var(--photo); }
 .hero__media { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
 .frame--hero { height: 100%; }
-.frame--hero img { object-position: 50% 0; filter: grayscale(1) contrast(1.05) brightness(.88); }
+.frame--hero img { object-position: 50% 0; filter: brightness(.9); }
 .js .frame--hero { clip-path: inset(0 0 100% 0); transition: clip-path 1.9s var(--ease-io); }
 .js .frame--hero.hero__second { transition-delay: .18s; }
 .js .frame--hero.is-in { clip-path: inset(0); }
