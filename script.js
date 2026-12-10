@@ -355,6 +355,7 @@ const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bag)
 const renderBag = () => {
   const count = bag.reduce((n, it) => n + it.qty, 0);
   cartCount.textContent = count;
+  cartCount.parentElement.classList.toggle('is-empty', count === 0);
   cartFoot.hidden = count === 0;
   cartNote.textContent = DEFAULT_NOTE;
 
