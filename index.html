@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SUISEN — Elegant, intentional, feminine designs</title>
+  <meta name="description" content="Suisen — elegant, intentional, feminine designs. Discover the Suisen Dress in Bordeaux and Dove.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="SUISEN">
+  <meta property="og:description" content="Elegant, intentional, feminine designs.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/dress-bordeaux-front.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="is-loading">
+
+  <!-- Intro -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro__word">
+      <span>S</span><span>U</span><span>I</span><span>S</span><span>E</span><span>N</span>
+    </div>
+  </div>
+
+  <a class="skip" href="#shop">Skip to shop</a>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <nav class="header__nav" aria-label="Main">
+      <a class="link" href="#shop">Shop</a>
+      <a class="link" href="#story">Story</a>
+    </nav>
+    <a class="header__logo" href="#top" aria-label="Suisen — home">SUISEN</a>
+    <div class="header__actions">
+      <button class="link" type="button" id="cartOpen" aria-haspopup="dialog" aria-controls="cart">
+        Bag <span class="header__count">(<span id="cartCount">0</span>)</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__text">
+        <p class="eyebrow reveal" style="--d:.1s">Collection 01</p>
+        <h1 class="hero__title" data-split>Elegant, intentional, <em>feminine</em> designs</h1>
+        <div class="hero__cta reveal" style="--d:.7s">
+          <a class="btn" href="#shop"><span>Discover the dress</span></a>
+        </div>
+      </div>
+      <div class="hero__media">
+        <div class="frame frame--hero">
+          <img src="assets/img/dress-bordeaux-front.webp" width="941" height="1672"
+               alt="Model wearing the Suisen Dress in Bordeaux, leaning on a bookshelf" data-parallax="0.06">
+        </div>
+      </div>
+      <a class="hero__scroll reveal" style="--d:1s" href="#shop" aria-label="Scroll to shop"><span></span></a>
+    </section>
+
+    <!-- Shop -->
+    <section class="shop" id="shop">
+      <div class="shop__gallery">
+        <div class="frame frame--product reveal-frame" id="galleryMain">
+          <img class="is-active" id="galleryImg" src="assets/img/dress-bordeaux-front.webp" width="941" height="1672" alt="Suisen Dress in Bordeaux, front">
+        </div>
+        <div class="thumbs" id="galleryThumbs" role="group" aria-label="Product images"></div>
+      </div>
+
+      <div class="shop__panel">
+        <p class="eyebrow reveal">The first piece</p>
+        <h2 class="shop__title" data-split>The Suisen Dress</h2>
+        <p class="shop__price reveal" id="price"></p>
+
+        <p class="shop__desc reveal">
+          A bias-cut mini with soft cap sleeves and a deep scoop neckline. From the front, quiet.
+          From behind, an open back that falls into a single twist at the waist and releases into a fluted hem.
+        </p>
+
+        <div class="option reveal">
+          <div class="option__head">
+            <span class="option__label">Colour</span>
+            <span class="option__value" id="colorName">Bordeaux</span>
+          </div>
+          <div class="swatches" id="swatches" role="radiogroup" aria-label="Colour"></div>
+        </div>
+
+        <div class="option reveal">
+          <div class="option__head">
+            <span class="option__label">Size</span>
+            <span class="option__value" id="sizeHint" aria-live="polite"></span>
+          </div>
+          <div class="sizes" id="sizes" role="radiogroup" aria-label="Size"></div>
+        </div>
+
+        <div class="reveal">
+          <button class="btn btn--solid btn--full" type="button" id="addToBag"><span id="addLabel">Select a size</span></button>
+        </div>
+
+        <div class="details reveal">
+          <details>
+            <summary>Details <i></i></summary>
+            <div class="details__body">
+              <p>Cap sleeves · Deep scoop neck · Open draped back with twist detail · Fluted mini hem · Pull-on, no closures.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Fit <i></i></summary>
+            <div class="details__body">
+              <p>Cut close through the body and skims the hip. Take your usual size; size up for a looser drape.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Shipping &amp; returns <i></i></summary>
+            <div class="details__body">
+              <p>Shipping and returns information will be added here.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial -->
+    <section class="editorial">
+      <div class="editorial__media">
+        <div class="frame frame--tall reveal-frame">
+          <img src="assets/img/dress-bordeaux-back.webp" width="941" height="1672" loading="lazy"
+               alt="Back view of the Suisen Dress showing the open draped back and twist" data-parallax="0.08">
+        </div>
+      </div>
+      <div class="editorial__text">
+        <p class="eyebrow reveal">The back</p>
+        <h2 class="display" data-split>Designed to be seen <em>leaving</em></h2>
+        <p class="reveal">One line of fabric crosses the shoulder, gathers at the waist and lets go. Nothing added that isn't needed.</p>
+        <a class="link link--underlined reveal" href="#shop" data-pick="bordeaux">Shop Bordeaux</a>
+      </div>
+    </section>
+
+    <!-- Colours -->
+    <section class="shades">
+      <header class="shades__head">
+        <p class="eyebrow reveal">Two shades</p>
+        <h2 class="display" data-split>Bordeaux &amp; Dove</h2>
+      </header>
+      <div class="shades__grid">
+        <a class="shade" href="#shop" data-pick="bordeaux">
+          <div class="frame frame--product reveal-frame">
+            <img src="assets/img/dress-bordeaux-front.webp" width="941" height="1672" loading="lazy" alt="Suisen Dress in Bordeaux">
+          </div>
+          <span class="shade__label"><i style="background:#5a2333"></i>Bordeaux</span>
+        </a>
+        <a class="shade" href="#shop" data-pick="dove">
+          <div class="frame frame--product reveal-frame" style="--d:.15s">
+            <img src="assets/img/dress-dove-front.webp" width="941" height="1672" loading="lazy" alt="Suisen Dress in Dove grey">
+          </div>
+          <span class="shade__label"><i style="background:#8d8690"></i>Dove</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="story" id="story">
+      <div class="story__media">
+        <div class="frame frame--tall reveal-frame">
+          <img src="assets/img/lilies.webp" width="676" height="1200" loading="lazy"
+               alt="Pink lilies in warm low light against dark wood" data-parallax="0.08">
+        </div>
+      </div>
+      <div class="story__text">
+        <p class="story__kanji reveal" lang="ja">水仙</p>
+        <p class="story__lead" data-split>Suisen is the Japanese word for narcissus — a flower that asks for very little and still holds the room.</p>
+        <p class="reveal">We make clothes the same way: few pieces, considered slowly, made to be worn often.</p>
+        <a class="link link--underlined reveal" href="https://www.instagram.com/suisen_design/" target="_blank" rel="noopener">Follow @suisen_design</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__word reveal" aria-hidden="true">SUISEN</div>
+    <div class="footer__row">
+      <span>© <span id="year"></span> Suisen</span>
+      <nav aria-label="Footer">
+        <a class="link" href="#shop">Shop</a>
+        <a class="link" href="#story">Story</a>
+        <a class="link" href="https://www.instagram.com/suisen_design/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" inert>
+    <header class="cart__head">
+      <h2 id="cartTitle">Your bag</h2>
+      <button class="link" type="button" id="cartClose">Close</button>
+    </header>
+    <div class="cart__body" id="cartBody"></div>
+    <footer class="cart__foot" id="cartFoot">
+      <div class="cart__total"><span>Subtotal</span><span id="cartTotal"></span></div>
+      <p class="cart__note" id="cartNote">Shipping calculated at checkout.</p>
+      <button class="btn btn--solid btn--full" type="button" id="checkout"><span>Checkout</span></button>
+    </footer>
+  </aside>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
