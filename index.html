@@ -114,11 +114,25 @@
     </section>
     </div>
 
+    <!-- ═════════ Category page ═════════ -->
+    <div class="view view--category" id="viewCategory" hidden>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a class="link" href="#top">Home</a><span aria-hidden="true">/</span>
+        <span aria-current="page" id="catCrumb"></span>
+      </nav>
+      <header class="cat__head">
+        <h1 class="cat__title" id="catTitle"></h1>
+        <span class="cat__count" id="catCount"></span>
+      </header>
+      <nav class="cat__nav" id="catNav" aria-label="Categories"></nav>
+      <div class="catgrid" id="catGrid"></div>
+    </div>
+
     <!-- ═════════ Product page ═════════ -->
     <div class="view view--product" id="viewProduct" hidden>
     <nav class="crumbs" aria-label="Breadcrumb">
       <a class="link" href="#top">Home</a><span aria-hidden="true">/</span>
-      <span>Dresses</span><span aria-hidden="true">/</span>
+      <a class="link" href="#dresses">Dresses</a><span aria-hidden="true">/</span>
       <span aria-current="page">The Suisen Dress</span>
     </nav>
     <section class="shop" id="shop">
@@ -192,7 +206,7 @@
     <div class="footer__row">
       <span>© <span id="year"></span> Suisen</span>
       <nav aria-label="Footer">
-        <a class="link" href="#suisen-dress">Shop</a>
+        <a class="link" href="#dresses">Shop</a>
         <a class="link" href="#story">Story</a>
         <a class="link" href="https://www.instagram.com/suisen_design/" target="_blank" rel="noopener">Instagram</a>
       </nav>

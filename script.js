@@ -4,7 +4,7 @@
    colours, images or sizes.
    ───────────────────────────────────────────── */
 
-// Categories shown in the header's mega menu.
+// Categories shown in the header's mega menu. Each has its own page at #<id>.
 const CATEGORIES = [
   { id: 'dresses', name: 'Dresses' },
   { id: 'tops', name: 'Tops' },
@@ -83,6 +83,7 @@ setTimeout(startHero, reduceMotion ? 0 : 1750);
 const mainEl = $('main');
 const viewHome = $('#viewHome');
 const viewProduct = $('#viewProduct');
+const viewCategory = $('#viewCategory');
 const HOME_TITLE = document.title;
 
 /* ───────── Scroll reveals ───────── */
@@ -244,13 +245,9 @@ let activeCat = null;
 let panelTimer;
 let megaCloseTimer;
 
-const renderPanel = () => {
-  const cat = CATEGORIES.find((c) => c.id === activeCat);
-  const items = PRODUCTS.filter((pr) => pr.category === activeCat);
-  megaPanel.innerHTML = items.length
-    ? items.map((pr, i) => {
-        const imgs = pr.colors[0].images;
-        return `
+const cardHTML = (pr, i) => {
+  const imgs = pr.colors[0].images;
+  return `
         <a class="card" href="#${pr.slug}" style="--i:${i}">
           <div class="frame frame--product">
             <img src="${imgs[0].src}" alt="${imgs[0].alt}" width="941" height="1672">
@@ -258,8 +255,13 @@ const renderPanel = () => {
           </div>
           <div class="card__info"><span class="card__name">${pr.name}</span><span class="card__price">${money(pr.price)}</span></div>
         </a>`;
-      }).join('')
-    : `<div class="mega__empty"><p>Coming soon</p><span>${cat.name} will arrive with the next pieces.</span></div>`;
+};
+const emptyHTML = (cat) => `<div class="mega__empty"><p>Coming soon</p><span>${cat.name} will arrive with the next pieces.</span></div>`;
+const productsIn = (id) => PRODUCTS.filter((pr) => pr.category === id);
+
+const renderPanel = () => {
+  const items = productsIn(activeCat);
+  megaPanel.innerHTML = items.length ? items.map(cardHTML).join('') : emptyHTML(CATEGORIES.find((c) => c.id === activeCat));
 };
 
 const selectCategory = (id, instant = false) => {
@@ -273,18 +275,29 @@ const selectCategory = (id, instant = false) => {
 };
 
 CATEGORIES.forEach((c, i) => {
-  const count = PRODUCTS.filter((pr) => pr.category === c.id).length;
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'mega__cat';
-  b.dataset.cat = c.id;
-  b.style.setProperty('--i', i);
-  b.innerHTML = `${c.name}${count ? `<small aria-label="${count} ${count === 1 ? 'piece' : 'pieces'}">${count}</small>` : ''}`;
-  b.addEventListener('click', () => selectCategory(c.id));
-  b.addEventListener('focus', () => selectCategory(c.id));
-  b.addEventListener('mouseenter', () => { if (canHover.matches) selectCategory(c.id); });
-  megaCats.append(b);
+  const count = productsIn(c.id).length;
+  const a = document.createElement('a');
+  a.className = 'mega__cat';
+  a.href = `#${c.id}`; // opens that category's page
+  a.dataset.cat = c.id;
+  a.style.setProperty('--i', i);
+  a.innerHTML = `${c.name}${count ? `<small aria-label="${count} ${count === 1 ? 'piece' : 'pieces'}">${count}</small>` : ''}`;
+  a.addEventListener('focus', () => selectCategory(c.id));
+  a.addEventListener('mouseenter', () => { if (canHover.matches) selectCategory(c.id); });
+  megaCats.append(a);
 });
+
+/* ───────── Category pages ───────── */
+$('#catNav').innerHTML = CATEGORIES.map((c) => `<a class="link" href="#${c.id}" data-cat="${c.id}">${c.name}</a>`).join('');
+const renderCategory = (id) => {
+  const cat = CATEGORIES.find((c) => c.id === id);
+  const items = productsIn(id);
+  $('#catCrumb').textContent = cat.name;
+  $('#catTitle').textContent = cat.name;
+  $('#catCount').textContent = items.length ? `${items.length} ${items.length === 1 ? 'piece' : 'pieces'}` : '';
+  $$('#catNav a').forEach((a) => (a.dataset.cat === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  $('#catGrid').innerHTML = items.length ? items.map(cardHTML).join('') : emptyHTML(cat);
+};
 
 const megaIsOpen = () => mega.classList.contains('is-open');
 const openMega = () => {
@@ -458,8 +471,9 @@ $('#buybarBtn').addEventListener('click', addToBag);
 $('#checkout').addEventListener('click', () => { cartNote.textContent = CHECKOUT_MESSAGE; });
 
 /* ───────── Router ─────────
-   #suisen-dress shows the product page; anything else shows the home page
-   (and scrolls to that section if the hash names one). */
+   #suisen-dress shows the product page, #dresses / #tops / #bottoms / #knit show
+   a category page; anything else shows the home page (and scrolls to that
+   section if the hash names one). */
 const resetReveals = (view) => {
   $$('.reveal, [data-split], .reveal-frame, .frame--hero', view).forEach((el) => {
     el.classList.remove('is-in');
@@ -467,24 +481,29 @@ const resetReveals = (view) => {
   });
 };
 
+const views = { home: viewHome, category: viewCategory, product: viewProduct };
+let currentPage = 'home';
 let routeTimer;
 const route = (initial = false) => {
   const hash = location.hash.slice(1);
-  const wantProduct = hash === PRODUCT.slug;
-  const next = wantProduct ? viewProduct : viewHome;
-  const prev = wantProduct ? viewHome : viewProduct;
-  const switching = next.hidden;
+  const cat = CATEGORIES.find((c) => c.id === hash);
+  const kind = hash === PRODUCT.slug ? 'product' : cat ? 'category' : 'home';
+  const page = kind === 'category' ? `category:${hash}` : kind;
+  const switching = page !== currentPage;
+  currentPage = page;
 
   const settle = () => {
     if (switching) {
-      resetReveals(prev);
-      prev.hidden = true;
-      next.hidden = false;
-      document.title = wantProduct ? `${PRODUCT.name} — SUISEN` : HOME_TITLE;
+      Object.entries(views).forEach(([name, view]) => {
+        if (name !== kind && !view.hidden) { resetReveals(view); view.hidden = true; }
+      });
+      if (cat) renderCategory(cat.id);
+      views[kind].hidden = false;
+      document.title = kind === 'product' ? `${PRODUCT.name} — SUISEN` : cat ? `${cat.name} — SUISEN` : HOME_TITLE;
       window.scrollTo({ top: 0, behavior: 'instant' });
-      if (!wantProduct && !document.body.classList.contains('is-loading')) heroTargets.forEach((el) => el.classList.add('is-in'));
+      if (kind === 'home' && !document.body.classList.contains('is-loading')) heroTargets.forEach((el) => el.classList.add('is-in'));
     }
-    const target = !wantProduct && hash && hash !== 'top' ? document.getElementById(hash) : null;
+    const target = kind === 'home' && hash && hash !== 'top' ? document.getElementById(hash) : null;
     if (target && switching) target.scrollIntoView({ behavior: 'instant', block: 'start' });
     mainEl.classList.remove('is-leaving');
     requestFrame();
