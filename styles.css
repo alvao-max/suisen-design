@@ -204,7 +204,7 @@ html:not(.js) .intro { display: none; }
 .hero { position: relative; margin-top: var(--header-h); height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); min-height: 30rem; overflow: hidden; background: var(--photo); }
 .hero__media { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
 .frame--hero { height: 100%; }
-.frame--hero img { object-position: 50% 24%; }
+.frame--hero img { object-position: 50% 0; filter: grayscale(1) contrast(1.05) brightness(.88); }
 .js .frame--hero { clip-path: inset(0 0 100% 0); transition: clip-path 1.9s var(--ease-io); }
 .js .frame--hero.hero__second { transition-delay: .18s; }
 .js .frame--hero.is-in { clip-path: inset(0); }
@@ -215,6 +215,8 @@ html:not(.js) .intro { display: none; }
   text-align: center; color: var(--white);
   background: linear-gradient(to bottom, rgba(26, 24, 23, 0) 55%, rgba(26, 24, 23, .4) 100%);
 }
+.hero__logo { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.hero__logoword { display: block; width: clamp(12rem, 34vw, 30rem); }
 .hero__label { font-size: .68rem; font-weight: 500; letter-spacing: .3em; line-height: 1.9; text-transform: uppercase; max-width: 24em; }
 .hero__cta { position: relative; font-size: .66rem; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; padding-bottom: .5rem; }
 .hero__cta::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform-origin: left; transition: transform .7s var(--ease); }
