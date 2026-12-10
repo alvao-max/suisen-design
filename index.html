@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SUISEN — Elegant, intentional, feminine designs</title>
+  <meta name="claude:search" content="A minimal white webshop demo for the fashion label Suisen, with one dress in two colours. Visitors browse product photos, pick a colour and size, and add the dress to a slide-out bag. Elegant serif typography with slow scroll and reveal animations; an online clothing store landing page.">
   <meta name="description" content="Suisen — elegant, intentional, feminine designs. Discover the Suisen Dress in Bordeaux and Dove.">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="SUISEN">
@@ -12,7 +13,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/logo.svg" as="image" type="image/svg+xml">
   <link rel="preload" href="assets/img/dress-bordeaux-front.webp" as="image">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -21,9 +22,7 @@
 
   <!-- Intro -->
   <div class="intro" aria-hidden="true">
-    <div class="intro__word">
-      <span>S</span><span>U</span><span>I</span><span>S</span><span>E</span><span>N</span>
-    </div>
+    <div class="intro__word"><span class="wordmark"></span></div>
   </div>
 
   <a class="skip" href="#shop">Skip to shop</a>
@@ -34,7 +33,7 @@
       <a class="link" href="#shop">Shop</a>
       <a class="link" href="#story">Story</a>
     </nav>
-    <a class="header__logo" href="#top" aria-label="Suisen — home">SUISEN</a>
+    <a class="header__logo" href="#top" aria-label="Suisen — home"><span class="wordmark"></span></a>
     <div class="header__actions">
       <button class="link" type="button" id="cartOpen" aria-haspopup="dialog" aria-controls="cart">
         Bag <span class="header__count">(<span id="cartCount">0</span>)</span>
@@ -66,7 +65,9 @@
     <section class="shop" id="shop">
       <div class="shop__gallery">
         <div class="frame frame--product reveal-frame" id="galleryMain">
-          <img class="is-active" id="galleryImg" src="assets/img/dress-bordeaux-front.webp" width="941" height="1672" alt="Suisen Dress in Bordeaux, front">
+          <div class="slides" id="slides" tabindex="-1">
+            <img class="is-active" src="assets/img/dress-bordeaux-front.webp" width="941" height="1672" alt="Suisen Dress in Bordeaux, front">
+          </div>
         </div>
         <div class="thumbs" id="galleryThumbs" role="group" aria-label="Product images"></div>
       </div>
@@ -181,7 +182,7 @@
 
   <!-- Footer -->
   <footer class="footer">
-    <div class="footer__word reveal" aria-hidden="true">SUISEN</div>
+    <div class="footer__word reveal" aria-hidden="true"><span class="wordmark"></span></div>
     <div class="footer__row">
       <span>© <span id="year"></span> Suisen</span>
       <nav aria-label="Footer">
@@ -191,6 +192,15 @@
       </nav>
     </div>
   </footer>
+
+  <!-- Sticky buy bar (small screens) -->
+  <div class="buybar" id="buybar" inert>
+    <div class="buybar__info">
+      <span class="buybar__name">The Suisen Dress</span>
+      <span class="buybar__meta" id="buybarMeta"></span>
+    </div>
+    <button class="btn btn--solid" type="button" id="buybarBtn"><span id="buybarLabel">Select size</span></button>
+  </div>
 
   <!-- Cart drawer -->
   <div class="scrim" id="scrim" hidden></div>

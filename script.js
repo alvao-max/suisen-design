@@ -125,26 +125,31 @@ const sizeHint = $('#sizeHint');
 
 $('#price').textContent = money(PRODUCT.price);
 
-const showImage = (index) => {
+const slides = $('#slides');
+const carousel = matchMedia('(max-width: 860px)'); // small screens swipe, large screens crossfade
+
+const setActive = (index) => {
   state.image = index;
-  const { src, alt } = state.color.images[index];
-  const current = $('img.is-active', galleryMain);
-  if (current && current.getAttribute('src') !== src) {
-    const next = new Image();
-    next.alt = alt;
-    next.width = 941; next.height = 1672;
-    next.src = src;
-    galleryMain.append(next);
-    const swap = () => {
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        next.classList.add('is-active');
-        current.classList.remove('is-active');
-        setTimeout(() => current.remove(), 1100);
-      }));
-    };
-    next.decode ? next.decode().then(swap, swap) : (next.onload = swap);
-  }
+  $$('img', slides).forEach((im, i) => im.classList.toggle('is-active', i === index));
   $$('.thumb', thumbs).forEach((t, i) => t.setAttribute('aria-pressed', String(i === index)));
+};
+
+const showImage = (index) => {
+  setActive(index);
+  if (carousel.matches) slides.scrollTo({ left: index * slides.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+};
+
+slides.addEventListener('scroll', () => {
+  if (!carousel.matches) return;
+  const i = Math.round(slides.scrollLeft / slides.clientWidth);
+  if (i !== state.image && state.color.images[i]) setActive(i);
+}, { passive: true });
+
+const renderSlides = () => {
+  slides.innerHTML = state.color.images
+    .map((img) => `<img src="${img.src}" alt="${img.alt}" width="941" height="1672" draggable="false">`)
+    .join('');
+  slides.scrollLeft = 0;
 };
 
 const renderThumbs = () => {
@@ -162,18 +167,30 @@ const renderThumbs = () => {
   });
 };
 
-const selectColor = (id) => {
+let switchTimer;
+const selectColor = (id, instant = false) => {
   const color = PRODUCT.colors.find((c) => c.id === id);
-  if (!color) return;
+  if (!color || (color === state.color && !instant)) return;
   state.color = color;
   $('#colorName').textContent = color.name;
   $$('.swatch', swatches).forEach((s) => s.setAttribute('aria-checked', String(s.dataset.id === id)));
-  renderThumbs();
-  showImage(0);
+  updateAddLabel();
+  const swap = () => {
+    renderSlides();
+    renderThumbs();
+    setActive(0);
+    galleryMain.classList.remove('is-switching');
+  };
+  clearTimeout(switchTimer);
+  if (instant || reduceMotion) { swap(); return; }
+  galleryMain.classList.add('is-switching');
+  switchTimer = setTimeout(swap, 450);
 };
 
 const updateAddLabel = () => {
   addLabel.textContent = state.size ? `Add to bag — ${money(PRODUCT.price)}` : 'Select a size';
+  $('#buybarLabel').textContent = state.size ? 'Add to bag' : 'Select size';
+  $('#buybarMeta').textContent = [state.color.name, state.size, money(PRODUCT.price)].filter(Boolean).join(' · ');
 };
 
 PRODUCT.colors.forEach((c) => {
@@ -204,8 +221,7 @@ PRODUCT.sizes.forEach((s) => {
   sizes.append(b);
 });
 
-selectColor(state.color.id);
-updateAddLabel();
+selectColor(state.color.id, true);
 
 // "Shop Bordeaux" / shade tiles pre-select a colour
 $$('[data-pick]').forEach((el) => el.addEventListener('click', () => selectColor(el.dataset.pick)));
@@ -301,9 +317,10 @@ cartBody.addEventListener('click', (e) => {
   renderBag();
 });
 
-addBtn.addEventListener('click', () => {
+const addToBag = () => {
   if (!state.size) {
     sizeHint.textContent = 'Please choose a size';
+    if (carousel.matches) sizes.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
     addBtn.classList.remove('is-shake');
     void addBtn.offsetWidth;
     addBtn.classList.add('is-shake');
@@ -322,7 +339,20 @@ addBtn.addEventListener('click', () => {
   count.classList.add('is-bump');
   setTimeout(updateAddLabel, 1800);
   setTimeout(openCart, 350);
-});
+};
+addBtn.addEventListener('click', addToBag);
+
+/* ───────── Sticky buy bar (small screens) ───────── */
+const buybar = $('#buybar');
+const inView = new Set();
+const barIO = new IntersectionObserver((entries) => {
+  entries.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
+  const show = inView.size === 0;
+  buybar.classList.toggle('is-visible', show);
+  buybar.inert = !show;
+}, { rootMargin: '-80px 0px 0px 0px' }); // ignore the strip hidden under the header
+[hero, addBtn, $('.footer')].forEach((el) => barIO.observe(el));
+$('#buybarBtn').addEventListener('click', addToBag);
 
 $('#checkout').addEventListener('click', () => { cartNote.textContent = CHECKOUT_MESSAGE; });
 
