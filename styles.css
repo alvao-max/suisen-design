@@ -184,11 +184,11 @@ html:not(.js) .intro { display: none; }
   height: var(--header-h);
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   padding: 0 var(--pad);
-  transition: transform .8s var(--ease), background-color .6s ease, border-color .6s ease, opacity 1s ease .2s;
-  border-bottom: 1px solid transparent;
+  background: var(--taupe); color: var(--white);
+  transition: transform .8s var(--ease), opacity 1s ease .2s;
 }
+.header :focus-visible { outline-color: var(--white); }
 .js .is-loading .header { opacity: 0; }
-.header.is-scrolled { background: rgba(255, 255, 255, .88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
 .header.is-hidden { transform: translateY(-100%); }
 .header__nav { display: flex; gap: clamp(1rem, 2.5vw, 2.25rem); }
 .header__logo { display: block; width: 6.6rem; padding: .6rem 0; }
@@ -202,11 +202,12 @@ html:not(.js) .intro { display: none; }
   position: relative;
   display: grid; grid-template-columns: 1fr 1fr;
   min-height: 100vh; min-height: 100svh;
+  padding-top: var(--header-h);
 }
 .hero__text {
   display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
   gap: 1.75rem;
-  padding: calc(var(--header-h) + 2rem) var(--pad) clamp(3rem, 9vh, 6rem);
+  padding: 2rem var(--pad) clamp(3rem, 9vh, 6rem);
 }
 .hero__title {
   font-family: var(--serif); font-weight: 300;
@@ -215,7 +216,7 @@ html:not(.js) .intro { display: none; }
   max-width: 9.5em;
   --d: .25s;
 }
-.hero__media { position: relative; height: 100vh; height: 100svh; }
+.hero__media { position: relative; height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); }
 .frame--hero { height: 100%; }
 .frame--hero img { object-position: 50% 22%; }
 .js .frame--hero { clip-path: inset(0 0 100% 0); transition: clip-path 1.9s var(--ease-io); }
@@ -380,7 +381,7 @@ html:not(.js) .intro { display: none; }
 @media (max-width: 860px) {
   :root { --header-h: 3.5rem; }
   body { font-size: 1.02rem; }
-  .header { background: var(--white); padding-left: max(var(--pad), env(safe-area-inset-left)); padding-right: max(var(--pad), env(safe-area-inset-right)); }
+  .header { padding-left: max(var(--pad), env(safe-area-inset-left)); padding-right: max(var(--pad), env(safe-area-inset-right)); }
   .header__logo { width: 5.6rem; }
   .header__nav { gap: 1.1rem; }
   .link { padding: .9rem 0; }
