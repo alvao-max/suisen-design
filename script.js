@@ -22,7 +22,7 @@ const PRODUCTS = [
     slug: 'suisen-dress',          // the product page lives at #suisen-dress (letters, digits and hyphens only)
     name: 'The Suisen Dress',
     category: 'dresses',           // one of the category ids above
-    price: 160,
+    // price: 160,               // no price shown while this line is off; remove the // to show it again
     comingSoon: true,              // buy button shows "Coming soon" and cannot be pressed; delete this line to open sales
     sizes: ['S', 'M', 'L'],
     description: 'A bias-cut mini with soft cap sleeves and a deep scoop neckline. From the front, quiet. From behind, an open back that falls into a single twist at the waist and releases into a fluted hem.',
@@ -57,6 +57,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money = (n) => new Intl.NumberFormat(SHOP.locale, { style: 'currency', currency: SHOP.currency, minimumFractionDigits: 0 }).format(n);
+const priceText = (pr) => (pr.price != null ? money(pr.price) : ''); // empty when a product has no price yet
 const esc = (t) => { const s = document.createElement('span'); s.textContent = t; return s.innerHTML; };
 const pieces = (n) => `${n} ${n === 1 ? 'piece' : 'pieces'}`;
 
@@ -75,7 +76,7 @@ const cardHTML = (pr, i) => {
         <img src="${imgs[0].src}" alt="${esc(imgs[0].alt)}">
         ${imgs[1] ? `<img src="${imgs[1].src}" alt="">` : ''}
       </div>
-      <div class="card__info"><span class="card__name">${esc(pr.name)}</span><span class="card__price">${money(pr.price)}</span></div>
+      <div class="card__info"><span class="card__name">${esc(pr.name)}</span>${pr.price != null ? `<span class="card__price">${money(pr.price)}</span>` : ''}</div>
     </a>`;
 };
 const emptyHTML = (listing) => `<div class="mega__empty"><p>Coming soon</p><span>${esc(listing.name)} will arrive with the next pieces.</span></div>`;
@@ -219,10 +220,10 @@ const updateAddLabel = () => {
   const soon = Boolean(pr.comingSoon);
   addBtn.disabled = soon;
   $('#buybarBtn').disabled = soon;
-  addLabel.textContent = soon ? 'Coming soon' : state.size ? `Add to bag — ${money(pr.price)}` : 'Select a size';
+  addLabel.textContent = soon ? 'Coming soon' : state.size ? ['Add to bag', priceText(pr)].filter(Boolean).join(' — ') : 'Select a size';
   $('#buybarLabel').textContent = soon ? 'Coming soon' : state.size ? 'Add to bag' : 'Select size';
   $('#buybarName').textContent = pr.name;
-  $('#buybarMeta').textContent = [state.color.name, state.size, money(pr.price)].filter(Boolean).join(' · ');
+  $('#buybarMeta').textContent = [state.color.name, state.size, priceText(pr)].filter(Boolean).join(' · ');
 };
 
 let switchTimer;
@@ -256,7 +257,8 @@ const renderProduct = (pr) => {
   $('#pCrumbName').textContent = pr.name;
   $('#pCat').textContent = cat ? cat.name : '';
   $('#pName').textContent = pr.name;
-  $('#price').textContent = money(pr.price);
+  $('#price').textContent = priceText(pr);
+  $('#price').hidden = pr.price == null;
   $('#pDesc').textContent = pr.description || '';
   $('#pDetails').innerHTML = [...(pr.details || []), ...SHARED_DETAILS]
     .map((d) => `<details><summary>${esc(d.title)} <i></i></summary><div class="details__body"><p>${esc(d.text)}</p></div></details>`)
@@ -378,7 +380,7 @@ bag = bag
   .map((it) => ({ ...it, product: it.product || PRODUCTS[0].slug })) // lines saved before products had slugs
   .filter((it) => {
     const pr = productBySlug(it.product);
-    return pr && pr.colors.some((c) => c.id === it.color) && pr.sizes.includes(it.size) && it.qty > 0;
+    return pr && pr.price != null && !pr.comingSoon && pr.colors.some((c) => c.id === it.color) && pr.sizes.includes(it.size) && it.qty > 0;
   });
 
 const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bag)); } catch { /* private mode */ } };
