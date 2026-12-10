@@ -493,7 +493,7 @@ main.is-leaving { opacity: 0; }
 
   /* Hero: photo and headline share the first screen */
   .hero__media { grid-template-columns: 1fr; }
-  .hero__second { display: none; }
+  .hero__second, .hero__logo { display: none; }
   .hero__overlay { padding-bottom: calc(3.25rem + env(safe-area-inset-bottom)); }
 
   /* Shop: edge-to-edge swipe gallery */
