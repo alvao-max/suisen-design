@@ -522,7 +522,8 @@ main.is-leaving { opacity: 0; }
   .shades__grid { gap: 2px; }
   .shade__label { padding: 0 var(--pad); margin-top: .9rem; }
 
-  .story { padding: 4.5rem var(--pad); }
+  .story { padding: 0 0 4.5rem; }
+  .story__text { padding: 0 var(--pad); }
   .story__lead { font-size: .95rem; }
 
   .footer { padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
