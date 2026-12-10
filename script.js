@@ -20,14 +20,6 @@ const PRODUCT = {
         { src: 'assets/img/dress-bordeaux-back.webp', alt: 'Suisen Dress in Bordeaux, open back' },
       ],
     },
-    {
-      id: 'dove',
-      name: 'Dove',
-      hex: '#8d8690',
-      images: [
-        { src: 'assets/img/dress-dove-front.webp', alt: 'Suisen Dress in Dove grey, front' },
-      ],
-    },
   ],
 };
 
