@@ -138,6 +138,7 @@ const hero = $('.hero');
 const heroTargets = $$('.reveal, [data-split], .frame--hero', hero);
 const startHero = () => {
   document.body.classList.remove('is-loading');
+  document.querySelector('meta[name=theme-color]').content = '#8c7e79'; // back to the header colour after the intro
   heroTargets.forEach((el) => el.classList.add('is-in'));
 };
 setTimeout(startHero, reduceMotion ? 0 : 1750);

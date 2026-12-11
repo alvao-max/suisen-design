@@ -186,7 +186,9 @@ html:not(.js) .intro { display: none; }
   transition: transform .8s var(--ease), opacity 1s ease .2s;
 }
 .header :focus-visible { outline-color: var(--white); }
-.js .is-loading .header { opacity: 0; }
+/* While the intro plays the browser's own bars should read cream, not taupe: hide the header fully and tint the page base. */
+.js .is-loading .header { opacity: 0; visibility: hidden; }
+.js body.is-loading { background: var(--cream); }
 .header.is-hidden { transform: translateY(-100%); }
 .header__logo { display: block; width: 7.2rem; padding: .6rem 0; }
 .header__actions { margin-left: auto; display: flex; align-items: center; }
