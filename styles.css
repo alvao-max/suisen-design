@@ -304,7 +304,7 @@ main.is-leaving { opacity: 0; }
 .view--product, .view--category, .view--story { padding-top: var(--header-h); min-height: 100vh; min-height: 100svh; }
 
 /* Category page */
-.cat__head { display: flex; align-items: baseline; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.5rem) var(--pad) 0; }
+.cat__head { display: flex; align-items: flex-end; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.5rem) var(--pad) 0; }
 .cat__title { font-weight: 400; font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.5; letter-spacing: .16em; text-transform: uppercase; }
 .cat__count { font-size: .62rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 .cat__nav { display: flex; gap: clamp(1.25rem, 2.5vw, 2.25rem); padding: 1rem var(--pad) 0; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
@@ -385,7 +385,7 @@ main.is-leaving { opacity: 0; }
 
 /* ───────────── Editorial ───────────── */
 .newin { padding-top: clamp(3rem, 6vw, 5rem); }
-.newin__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0 var(--pad); }
+.newin__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: 0 var(--pad); }
 .newin__title { font-weight: 500; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; }
 .btn:disabled { cursor: default; pointer-events: none; }
 .recs { border-top: 1px solid var(--line); }
@@ -416,6 +416,8 @@ main.is-leaving { opacity: 0; }
 .story__sign span { display: block; margin-top: .35rem; font-weight: 400; letter-spacing: .18em; color: var(--muted); }
 .story__title { font-weight: 400; font-size: clamp(1.15rem, 1.5vw, 1.45rem); letter-spacing: .12em; text-transform: uppercase; }
 .story__text .btn { margin-top: .25rem; }
+.jp { font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", var(--sans); font-weight: 300; font-size: .85rem; letter-spacing: .4em; color: var(--taupe); margin-bottom: .55rem; }
+.shop__jp { font-size: 1rem; margin-bottom: 0; }
 .story__kanji { font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", var(--sans); font-weight: 300; font-size: 1.15rem; letter-spacing: .4em; color: var(--taupe); }
 .story__lead { font-size: clamp(.95rem, 1.2vw, 1.1rem); line-height: 1.8; letter-spacing: .01em; }
 .story__text > p.reveal:not(.story__kanji):not(.story__lead):not(.story__sign) { font-size: .875rem; color: #4b4643; max-width: 26rem; }

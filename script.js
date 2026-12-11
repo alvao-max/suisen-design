@@ -11,16 +11,17 @@ const SHOP = { currency: 'EUR', locale: 'en-IE' };
 
 // Categories shown in the menu. Each has its own page at #<id>.
 const CATEGORIES = [
-  { id: 'dresses', name: 'Dresses' },
-  { id: 'tops', name: 'Tops' },
-  { id: 'bottoms', name: 'Bottoms' },
-  { id: 'knit', name: 'Knit' },
+  { id: 'dresses', name: 'Dresses', jp: 'ドレス' },   // jp: the Japanese word shown above the title
+  { id: 'tops', name: 'Tops', jp: 'トップス' },
+  { id: 'bottoms', name: 'Bottoms', jp: 'ボトムス' },
+  { id: 'knit', name: 'Knit', jp: 'ニット' },
 ];
 
 const PRODUCTS = [
   {
     slug: 'mori',
     name: 'Mori',
+    jp: '森',                      // Japanese word shown above the name (optional)
     category: 'dresses',
     comingSoon: true,
     sizes: ['S', 'M', 'L'],
@@ -42,6 +43,7 @@ const PRODUCTS = [
   {
     slug: 'yoru',          // the product page lives at #yoru (letters, digits and hyphens only)
     name: 'Yoru',
+    jp: '夜',
     category: 'dresses',           // one of the category ids above
     // price: 160,               // no price shown while this line is off; remove the // to show it again
     comingSoon: true,              // buy button shows "Coming soon" and cannot be pressed; delete this line to open sales
@@ -83,7 +85,7 @@ const esc = (t) => { const s = document.createElement('span'); s.textContent = t
 const pieces = (n) => `${n} ${n === 1 ? 'piece' : 'pieces'}`;
 
 // Listing pages: "New in" shows everything, then one page per category.
-const NEW_IN = { id: 'new-in', name: 'New in' };
+const NEW_IN = { id: 'new-in', name: 'New in', jp: '新着' };
 const LISTINGS = [NEW_IN, ...CATEGORIES];
 const productsIn = (id) => (id === NEW_IN.id ? PRODUCTS : PRODUCTS.filter((pr) => pr.category === id));
 const productBySlug = (slug) => PRODUCTS.find((pr) => pr.slug === slug);
@@ -280,6 +282,8 @@ const renderProduct = (pr) => {
   $('#pCrumbName').textContent = pr.name;
   $('#pCat').textContent = cat ? cat.name : '';
   $('#pName').textContent = pr.name;
+  $('#pJp').textContent = pr.jp || '';
+  $('#pJp').hidden = !pr.jp;
   $('#price').textContent = priceText(pr);
   $('#price').hidden = pr.price == null;
   $('#pDesc').textContent = pr.description || '';
@@ -345,6 +349,7 @@ const renderListing = (listing) => {
   const items = productsIn(listing.id);
   $('#catCrumb').textContent = listing.name;
   $('#catTitle').textContent = listing.name;
+  $('#catJp').textContent = listing.jp || '';
   $('#catCount').textContent = items.length ? pieces(items.length) : '';
   $$('#catNav a').forEach((a) => (a.dataset.cat === listing.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   $('#catGrid').innerHTML = items.length ? items.map(cardHTML).join('') : emptyHTML(listing);
