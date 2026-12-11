@@ -23,7 +23,8 @@
 
 /* ───────────── Base ───────────── */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
+/* The space past the end of the page (under the footer, behind the phone's browser bar) takes the html colour. */
+html { background: var(--taupe); scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--white);
