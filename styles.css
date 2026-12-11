@@ -408,8 +408,9 @@ main.is-leaving { opacity: 0; }
 }
 .story .frame.is-in, html:not(.js) .story .frame { background: #2a1a12; }
 .story__text { display: grid; gap: 1.75rem; justify-items: start; max-width: 38rem; }
-.story--page { background: none; align-items: start; padding-top: clamp(2rem, 5vw, 4rem); }
+.story--page { background: none; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-top: clamp(2rem, 5vw, 4rem); }
 .story--page .story__text { padding-top: clamp(0rem, 4vw, 4rem); }
+.story--page .story__media .frame { aspect-ratio: 863 / 799; max-width: none; }
 .story__title { font-weight: 400; font-size: clamp(1.15rem, 1.5vw, 1.45rem); letter-spacing: .12em; text-transform: uppercase; }
 .story__text .btn { margin-top: .25rem; }
 .story__kanji { font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", var(--sans); font-weight: 300; font-size: 1.15rem; letter-spacing: .4em; color: var(--taupe); }
