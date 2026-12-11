@@ -212,7 +212,6 @@ html:not(.js) .intro { display: none; }
 .frame--hero img[data-parallax] { transform-origin: 50% 0; }
 .frame--hero img { object-position: 50% 0; filter: brightness(.9); }
 .js .frame--hero { clip-path: inset(0 0 100% 0); transition: clip-path 1.9s var(--ease-io); }
-.js .frame--hero.hero__second { transition-delay: .18s; }
 .js .frame--hero.is-in { clip-path: inset(0); }
 .hero__overlay {
   position: absolute; inset: 0;
