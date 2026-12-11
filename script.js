@@ -649,7 +649,7 @@ const route = (initial = false) => {
       if (product) renderProduct(product);
       if (listing) renderListing(listing);
       views[kind].hidden = false;
-      document.title = product ? `${product.name} — SUISEN` : listing ? `${listing.name} — SUISEN` : kind === 'story' ? 'Our story — SUISEN' : HOME_TITLE;
+      document.title = product ? `${product.name} — SUISEN` : listing ? `${listing.name} — SUISEN` : kind === 'story' ? 'My story — SUISEN' : HOME_TITLE;
       window.scrollTo({ top: 0, behavior: 'instant' });
       if (kind === 'home' && !document.body.classList.contains('is-loading')) heroTargets.forEach((el) => el.classList.add('is-in'));
     }
