@@ -27,7 +27,7 @@
 html { background: var(--taupe); scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--white);
+  background: var(--taupe); /* shows past the footer, behind the phone's browser bar; pages are white via main */
   color: var(--ink);
   font-family: var(--sans);
   font-weight: 400;
@@ -300,8 +300,9 @@ html:not(.js) .intro { display: none; }
 .account__note { font-size: .82rem; color: var(--muted); min-height: 1.5em; }
 
 /* ───────────── Views (home / product page) ───────────── */
-main { transition: opacity .45s ease; }
-main.is-leaving { opacity: 0; }
+main { background: var(--white); }
+main > .view { transition: opacity .45s ease; }
+main.is-leaving > .view { opacity: 0; }
 .view[hidden] { display: none; }
 .view--product, .view--category, .view--story { padding-top: var(--header-h); min-height: 100vh; min-height: 100svh; }
 
