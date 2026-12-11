@@ -37,7 +37,7 @@
     <a class="header__logo" href="#top" aria-label="Suisen — home"><span class="wordmark"></span></a>
     <div class="header__actions">
       <a class="link header__wide" href="#new-in">Shop</a>
-      <a class="link header__wide" href="#story">Story</a>
+      <a class="link header__wide" href="#our-story">Story</a>
       <button class="iconbtn" type="button" id="searchOpen" aria-label="Search" aria-haspopup="dialog" aria-controls="search">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.4 15.4 20 20"/></svg>
       </button>
@@ -60,7 +60,7 @@
           <div class="frame"><img src="assets/img/dress-bordeaux-front.webp" width="941" height="1672" alt=""></div>
           <span class="tile__label">New in</span>
         </a>
-        <a class="tile" href="#story" style="--i:1">
+        <a class="tile" href="#our-story" style="--i:1">
           <div class="frame"><img src="assets/img/lilies.webp" width="676" height="1200" alt="Pink lilies in warm low light"></div>
           <span class="tile__label">Our story</span>
         </a>
@@ -68,7 +68,7 @@
       <nav class="mega__nav" aria-label="Shop">
         <div class="mega__cats" id="megaCats"></div>
         <div class="mega__cats">
-          <a class="mega__cat" href="#story" style="--i:6">Story</a>
+          <a class="mega__cat" href="#our-story" style="--i:6">Story</a>
           <a class="mega__cat" href="https://www.instagram.com/suisen_design/" target="_blank" rel="noopener" style="--i:7">Instagram</a>
         </div>
       </nav>
@@ -132,9 +132,33 @@
         <p class="story__kanji reveal" lang="ja">水仙</p>
         <p class="story__lead" data-split>Suisen is the Japanese word for narcissus — a flower that asks for very little and still holds the room.</p>
         <p class="reveal">We make clothes the same way: few pieces, considered slowly, made to be worn often.</p>
+        <a class="btn btn--solid reveal" href="#our-story"><span>Read full story</span></a>
         <a class="link link--underlined reveal" href="https://www.instagram.com/suisen_design/" target="_blank" rel="noopener">Follow @suisen_design</a>
       </div>
     </section>
+    </div>
+
+    <!-- ═════════ Our story page ═════════ -->
+    <div class="view view--story" id="viewStory" hidden>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a class="link" href="#top">Home</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Our story</span>
+      </nav>
+      <section class="story story--page">
+        <div class="story__media">
+          <div class="frame frame--tall reveal-frame">
+            <img src="assets/img/hero-fabric.webp" width="1200" height="1601" loading="lazy" alt="Flowers seen through sheer plum fabric">
+          </div>
+        </div>
+        <div class="story__text">
+          <p class="story__kanji reveal" lang="ja">水仙</p>
+          <h1 class="story__title reveal">Our story</h1>
+          <p class="story__lead reveal">Suisen is the Japanese word for narcissus — a flower that asks for very little and still holds the room.</p>
+          <p class="reveal">We make clothes the same way: few pieces, considered slowly, made to be worn often.</p>
+          <p class="reveal">Suisen is made in Sweden.</p>
+          <a class="link link--underlined reveal" href="#new-in">Shop new in</a>
+        </div>
+      </section>
     </div>
 
     <!-- ═════════ Category page ═════════ -->
@@ -214,7 +238,7 @@
       <span>© <span id="year"></span> Suisen · Made in Sweden</span>
       <nav aria-label="Footer">
         <a class="link" href="#new-in">Shop</a>
-        <a class="link" href="#story">Story</a>
+        <a class="link" href="#our-story">Story</a>
         <a class="link" href="https://www.instagram.com/suisen_design/" target="_blank" rel="noopener">Instagram</a>
       </nav>
     </div>

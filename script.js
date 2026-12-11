@@ -145,6 +145,8 @@ const mainEl = $('main');
 const viewHome = $('#viewHome');
 const viewProduct = $('#viewProduct');
 const viewCategory = $('#viewCategory');
+const viewStory = $('#viewStory');
+const STORY_PAGE = 'our-story';
 const HOME_TITLE = document.title;
 
 /* ───────── Scroll reveals ───────── */
@@ -618,7 +620,7 @@ addEventListener('keydown', (e) => {
 
 /* ───────── Router ─────────
    #<product slug> shows that product's page; #new-in and #<category id> show
-   a listing page; anything else shows the home page (and scrolls to that
+   a listing page; #our-story shows the full story page; anything else shows the home page (and scrolls to that
    section if the hash names one). */
 const resetReveals = (view) => {
   $$('.reveal, [data-split], .reveal-frame, .frame--hero', view).forEach((el) => {
@@ -627,14 +629,14 @@ const resetReveals = (view) => {
   });
 };
 
-const views = { home: viewHome, listing: viewCategory, product: viewProduct };
+const views = { home: viewHome, listing: viewCategory, product: viewProduct, story: viewStory };
 let currentPage = 'home';
 let routeTimer;
 const route = (initial = false) => {
   const hash = location.hash.slice(1);
   const product = productBySlug(hash);
   const listing = LISTINGS.find((l) => l.id === hash);
-  const kind = product ? 'product' : listing ? 'listing' : 'home';
+  const kind = product ? 'product' : listing ? 'listing' : hash === STORY_PAGE ? 'story' : 'home';
   const page = kind === 'home' ? 'home' : `${kind}:${hash}`;
   const switching = page !== currentPage;
   currentPage = page;
@@ -647,7 +649,7 @@ const route = (initial = false) => {
       if (product) renderProduct(product);
       if (listing) renderListing(listing);
       views[kind].hidden = false;
-      document.title = product ? `${product.name} — SUISEN` : listing ? `${listing.name} — SUISEN` : HOME_TITLE;
+      document.title = product ? `${product.name} — SUISEN` : listing ? `${listing.name} — SUISEN` : kind === 'story' ? 'Our story — SUISEN' : HOME_TITLE;
       window.scrollTo({ top: 0, behavior: 'instant' });
       if (kind === 'home' && !document.body.classList.contains('is-loading')) heroTargets.forEach((el) => el.classList.add('is-in'));
     }
