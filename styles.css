@@ -554,9 +554,9 @@ main.is-leaving { opacity: 0; }
     padding: .7rem var(--pad) calc(.7rem + env(safe-area-inset-bottom));
     background: rgba(255, 255, 255, .94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     border-top: 1px solid var(--line);
-    transform: translateY(105%); transition: transform .8s var(--ease);
+    transform: translateY(105%); visibility: hidden; transition: transform .8s var(--ease), visibility 0s .8s;
   }
-  .buybar.is-visible { transform: none; }
+  .buybar.is-visible { transform: none; visibility: visible; transition: transform .8s var(--ease), visibility 0s; }
   .buybar__info { display: grid; line-height: 1.25; min-width: 0; }
   .buybar__name { font-size: .66rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .buybar__meta { font-size: .78rem; color: var(--muted); }

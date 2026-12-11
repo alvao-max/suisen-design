@@ -141,6 +141,11 @@ const startHero = () => {
   heroTargets.forEach((el) => el.classList.add('is-in'));
 };
 setTimeout(startHero, reduceMotion ? 0 : 1750);
+// Take the intro overlay out of the page once it has played, so no invisible
+// full-screen layer is left for the browser to tint its toolbars with.
+const intro = $('.intro');
+intro.addEventListener('animationend', () => intro.remove());
+setTimeout(() => intro.remove(), 4000);
 
 /* ───────── Views ───────── */
 const mainEl = $('main');
