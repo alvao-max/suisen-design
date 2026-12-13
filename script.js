@@ -328,6 +328,34 @@ onFrame();
 /* ───────── Home: New in ───────── */
 $('#homeGrid').innerHTML = PRODUCTS.slice(0, 2).map(cardHTML).join(''); // the two newest; the rest are behind "View all"
 
+/* ───────── Reviews ─────────
+   Real customer reviews only. To add one, give the product a list like:
+     reviews: [
+       { name: 'Anna L.', rating: 5, date: '2027-03', size: 'M', title: 'Optional headline', text: 'What she wrote.' },
+     ],
+   Until a product has reviews, the section says that none have been written yet. */
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.6l6.1-.8z" fill="FILL" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+const starsHTML = (rating, large = false) =>
+  `<span class="stars${large ? ' stars--lg' : ''}" role="img" aria-label="${rating} out of 5">${[1, 2, 3, 4, 5].map((n) => STAR.replace('FILL', n <= Math.round(rating) ? 'currentColor' : 'none')).join('')}</span>`;
+const reviewDate = (d) => { const t = new Date(`${d}-01`); return Number.isNaN(t.getTime()) ? '' : t.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }); };
+const renderReviews = (pr) => {
+  const list = pr.reviews || [];
+  if (!list.length) {
+    $('#reviewsSummary').innerHTML = '';
+    $('#reviewsList').innerHTML = `<div class="reviews__empty"><p>No reviews yet.</p><span>${esc(pr.name)} has not been reviewed. Once it has been worn, you will be able to read what customers think of it here.</span></div>`;
+    return;
+  }
+  const avg = list.reduce((sum, r) => sum + r.rating, 0) / list.length;
+  $('#reviewsSummary').innerHTML = `<span class="reviews__avg">${avg.toFixed(1)}</span>${starsHTML(avg, true)}<span class="reviews__count">${list.length} ${list.length === 1 ? 'review' : 'reviews'}</span>`;
+  $('#reviewsList').innerHTML = list.map((r) => `
+    <article class="review">
+      ${starsHTML(r.rating)}
+      ${r.title ? `<h3 class="review__title">${esc(r.title)}</h3>` : ''}
+      <p class="review__text">${esc(r.text)}</p>
+      <p class="review__meta">${[r.name, r.size ? `Size ${r.size}` : '', r.date ? reviewDate(r.date) : ''].filter(Boolean).map(esc).join(' · ')}</p>
+    </article>`).join('');
+};
+
 /* ───────── Product page (one template, filled from PRODUCTS) ───────── */
 const state = { product: null, color: null, size: null, image: 0 };
 const galleryMain = $('#galleryMain');
@@ -463,6 +491,7 @@ const renderProduct = (pr) => {
   const recs = [...others.filter((o) => o.category === pr.category), ...others.filter((o) => o.category !== pr.category)].slice(0, 4);
   $('#recs').hidden = recs.length === 0;
   $('#recGrid').innerHTML = recs.map(cardHTML).join('');
+  renderReviews(pr);
 
   selectColor(pr.colors[0].id, true);
 };
