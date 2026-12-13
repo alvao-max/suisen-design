@@ -1268,3 +1268,40 @@ $('#year').textContent = new Date().getFullYear();
   addEventListener('hashchange', close);
   addEventListener('resize', () => { if (!zoom.hidden && zoomed) fit(); });
 })();
+
+/* ───────── Phone browser bars follow the hero ─────────
+   Safari does not let a page draw under the clock; it fills that strip with the
+   page's background colour. While the home hero is at the top of the screen,
+   that colour follows the top edge of the film (or photo), so the strip blends
+   into the picture instead of sitting on it as a taupe band. */
+(() => {
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name=theme-color]');
+  const video = $('#heroVideo');
+  const cv = document.createElement('canvas'); cv.width = 1; cv.height = 1;
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  const PHOTO_TOP = [118, 75, 35]; // top edge of the hero photograph
+  const SHADE = 0.72;              // the header lays a soft 28% shadow over the top of the hero
+  let last = '';
+  const set = (c) => {
+    if (c === last) return;
+    last = c;
+    root.style.background = c; document.body.style.background = c;
+    if (c) meta.content = c; else if (!document.body.classList.contains('is-loading')) meta.content = '#8c7e79';
+  };
+  const tick = () => {
+    const on = document.body.classList.contains('is-home') && !document.body.classList.contains('is-loading')
+      && scrollY <= 40 && !header.classList.contains('is-mega') && !header.classList.contains('is-mega-lock');
+    if (!on) { set(''); return; }
+    let rgb = PHOTO_TOP;
+    if ($('.hero__slide.is-active')?.dataset.slide === 'video') {
+      try {
+        if (video.readyState < 2 || !video.videoWidth) return; // keep the current colour until a frame is ready
+        ctx.drawImage(video, 0, 0, video.videoWidth, Math.max(2, video.videoHeight * 0.01), 0, 0, 1, 1);
+        rgb = ctx.getImageData(0, 0, 1, 1).data;
+      } catch (e) { return; }
+    }
+    set(`rgb(${Math.round(rgb[0] * SHADE)}, ${Math.round(rgb[1] * SHADE)}, ${Math.round(rgb[2] * SHADE)})`);
+  };
+  setInterval(tick, 250);
+})();
