@@ -14,6 +14,7 @@ const CATEGORIES = [
   { id: 'silk-modal', name: 'Silk modal', jp: 'シルクモダール' }, // jp: the Japanese word shown above the title
   { id: 'knit', name: 'Knit', jp: 'ニット' },
   { id: 'bamboo', name: 'Bamboo', jp: 'バンブー' },
+  { id: 'jewellery', name: 'Jewellery', jp: 'ジュエリー' },
 ];
 
 // Collections shown under "Collections" in the menu. Each has its own page at #<id>.
