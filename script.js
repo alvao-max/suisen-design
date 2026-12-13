@@ -324,7 +324,27 @@ addEventListener('resize', requestFrame);
 onFrame();
 
 /* ───────── Home: New in ───────── */
-$('#homeGrid').innerHTML = PRODUCTS.slice(0, 2).map(cardHTML).join(''); // the two newest; the rest are behind "View all"
+$('#homeGrid').innerHTML = PRODUCTS.map(cardHTML).join(''); // two in view at a time; the arrows (or a swipe) bring the next ones
+(() => {
+  const track = $('#homeGrid'), prev = $('#duoPrev'), next = $('#duoNext');
+  const step = () => { // one card plus the gap
+    const cards = track.children;
+    return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+  };
+  const sync = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    prev.disabled = track.scrollLeft < 4;
+    next.disabled = track.scrollLeft > max - 4;
+    $('#homeDuo').classList.toggle('is-static', max < 4);
+  };
+  const go = (dir) => track.scrollBy({ left: dir * step() * 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  track.addEventListener('scroll', sync, { passive: true });
+  addEventListener('resize', sync);
+  addEventListener('load', sync);
+  sync();
+})();
 
 /* ───────── Reviews ─────────
    Real customer reviews only. To add one, give the product a list like:
