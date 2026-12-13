@@ -84,9 +84,9 @@ const PRODUCTS = [
     price: 111,
     comingSoon: true,
     sizes: ['S', 'M', 'L'],
-    description: 'A sleeveless knitted column dress with a high round neck. A row of buttons runs down the front between small keyhole openings, and a high slit opens the skirt at one side.',
+    description: 'A sleeveless knitted column dress with a high round neck. A row of buttons runs down the front between small keyhole openings, and a high slit opens the skirt at one side. From behind, a racer back frames a teardrop opening.',
     details: [
-      { title: 'Details', text: 'Open-work knit · High round neck · Buttoned keyhole front · High side slit · Midi length.' },
+      { title: 'Details', text: 'Open-work knit · High round neck · Buttoned keyhole front · High side slit · Racer back with teardrop opening · Midi length.' },
     ],
     colors: [
       {
@@ -95,6 +95,7 @@ const PRODUCTS = [
         hex: '#1b1917',
         images: [
           { src: 'assets/img/kiku-black-front.webp', alt: 'Kiku dress in Black, front' },
+          { src: 'assets/img/kiku-black-back.webp', alt: 'Kiku dress in Black, racer back with teardrop opening' },
         ],
       },
     ],
