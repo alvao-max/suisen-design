@@ -842,3 +842,80 @@ route(true);
 
 renderBag();
 $('#year').textContent = new Date().getFullYear();
+
+/* ───────── Product photo zoom ─────────
+   Press a product photo to open it full screen; press again to zoom in
+   (move the mouse, or drag on a phone, to look around); press once more to zoom out. */
+(() => {
+  const zoom = $('#zoom');
+  const img = $('#zoomImg');
+  const FACTOR = 2.2;
+  let images = [];
+  let at = 0;
+  let zoomed = false;
+
+  const fit = () => {
+    zoomed = false;
+    zoom.classList.remove('is-zoomed');
+    img.style.width = '';
+    img.style.height = '';
+    zoom.scrollTo(0, 0);
+  };
+  const showImage = (i) => {
+    at = (i + images.length) % images.length;
+    fit();
+    img.src = images[at].src;
+    img.alt = images[at].alt;
+  };
+  const zoomIn = (e) => {
+    if (!img.naturalWidth) return;
+    const W = zoom.clientWidth;
+    const H = zoom.clientHeight;
+    const scale = Math.min(W / img.naturalWidth, H / img.naturalHeight);
+    const fw = img.naturalWidth * scale;
+    const fh = img.naturalHeight * scale;
+    // where on the photo the press landed, 0–1
+    const px = Math.min(1, Math.max(0, (e.clientX - (W - fw) / 2) / fw));
+    const py = Math.min(1, Math.max(0, (e.clientY - (H - fh) / 2) / fh));
+    zoomed = true;
+    zoom.classList.add('is-zoomed');
+    img.style.width = `${fw * FACTOR}px`;
+    img.style.height = `${fh * FACTOR}px`;
+    zoom.scrollTo(px * fw * FACTOR - e.clientX, py * fh * FACTOR - e.clientY);
+  };
+  const open = () => {
+    if (!state.color) return;
+    images = state.color.images;
+    zoom.classList.toggle('is-single', images.length < 2);
+    zoom.hidden = false;
+    document.body.classList.add('is-locked');
+    showImage(state.image);
+    $('#zoomClose').focus({ preventScroll: true });
+  };
+  const close = () => {
+    if (zoom.hidden) return;
+    zoom.hidden = true;
+    document.body.classList.remove('is-locked');
+    setActive(at); // leave the gallery on the photo that was being viewed
+  };
+
+  slides.addEventListener('click', open);
+  img.addEventListener('click', (e) => (zoomed ? fit() : zoomIn(e)));
+  zoom.addEventListener('click', (e) => { if (e.target === zoom) close(); });
+  // With a mouse, the zoomed photo follows the pointer
+  zoom.addEventListener('mousemove', (e) => {
+    if (!zoomed || !matchMedia('(hover: hover)').matches) return;
+    zoom.scrollTo((e.clientX / zoom.clientWidth) * (zoom.scrollWidth - zoom.clientWidth), (e.clientY / zoom.clientHeight) * (zoom.scrollHeight - zoom.clientHeight));
+  });
+  $('#zoomClose').addEventListener('click', close);
+  $('#zoomPrev').addEventListener('click', () => showImage(at - 1));
+  $('#zoomNext').addEventListener('click', () => showImage(at + 1));
+  addEventListener('keydown', (e) => {
+    if (zoom.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft' && images.length > 1) showImage(at - 1);
+    if (e.key === 'ArrowRight' && images.length > 1) showImage(at + 1);
+  });
+  addEventListener('hashchange', close);
+  addEventListener('resize', () => { if (!zoom.hidden && zoomed) fit(); });
+})();

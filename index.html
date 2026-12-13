@@ -52,6 +52,20 @@
     </div>
   </header>
 
+  <!-- Product photo zoom -->
+  <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Enlarged product photo" hidden>
+    <img id="zoomImg" alt="" draggable="false">
+    <button class="zoom__btn zoom__close" type="button" id="zoomClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="zoom__btn zoom__prev" type="button" id="zoomPrev" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
+    </button>
+    <button class="zoom__btn zoom__next" type="button" id="zoomNext" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+    </button>
+  </div>
+
   <!-- Mega menu -->
   <div class="scrim scrim--mega" id="megaScrim" hidden></div>
   <div class="mega" id="mega" inert>

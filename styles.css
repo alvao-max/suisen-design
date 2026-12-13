@@ -370,6 +370,20 @@ main.is-leaving > .view { opacity: 0; }
 .shop__gallery .frame { grid-column: 2; grid-row: 1; }
 .slides { position: absolute; inset: 0; transition: opacity .45s ease; outline: 0; }
 .is-switching .slides { opacity: 0; }
+.slides { cursor: zoom-in; }
+
+/* Product photo zoom: press a photo to open it large, press again to zoom in */
+.zoom { position: fixed; inset: 0; z-index: 120; background: var(--white); overflow: auto; overscroll-behavior: contain; cursor: zoom-in; scrollbar-width: none; animation: fadeIn .35s ease; }
+.zoom::-webkit-scrollbar { display: none; }
+.zoom[hidden] { display: none; }
+.zoom img { display: block; width: 100%; height: 100%; max-width: none; margin: 0 auto; object-fit: contain; user-select: none; -webkit-user-select: none; }
+.zoom.is-zoomed { cursor: zoom-out; }
+.zoom__btn { position: fixed; z-index: 1; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: rgba(255, 255, 255, .85); color: var(--ink); cursor: pointer; }
+.zoom__close { top: max(1rem, env(safe-area-inset-top)); right: 1rem; }
+.zoom__prev, .zoom__next { top: 50%; transform: translateY(-50%); }
+.zoom__prev { left: 1rem; }
+.zoom__next { right: 1rem; }
+.zoom.is-single .zoom__prev, .zoom.is-single .zoom__next { display: none; }
 .slides img { position: absolute; inset: 0; opacity: 0; }
 .slides img.is-active { opacity: 1; }
 .thumbs { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: .75rem; }
