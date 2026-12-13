@@ -130,6 +130,7 @@ const PRODUCTS = [
     name: 'Aoi',
     jp: '葵',
     category: 'jewellery',
+    price: 77,
     comingSoon: true,
     sizes: [],                     // no sizes: the size picker is hidden (jewellery)
     description: 'A single sculpted drop, shaped like a closed petal and tapering to a fine point. It hangs close to the ear on a slim hook, in gold-plated silver with a soft brushed finish.',
@@ -152,6 +153,7 @@ const PRODUCTS = [
     name: 'Yuri',
     jp: '百合',
     category: 'jewellery',
+    price: 77,
     comingSoon: true,
     sizes: [],
     description: 'A small closed flower bud at the end of a long, fine curved wire. It threads through the ear and sways lightly below the lobe, with a soft brushed finish.',
@@ -174,6 +176,7 @@ const PRODUCTS = [
     name: 'Koi',
     jp: '鯉',
     category: 'jewellery',
+    price: 77,
     comingSoon: true,
     sizes: [],
     description: 'A small koi swimming up the earlobe, with finely engraved fins and a curved, flowing tail. A quiet detail that shows when the hair is tucked back.',
