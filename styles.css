@@ -230,6 +230,7 @@ html.is-intro, .js body.is-loading { background: var(--cream); }
 .hero__media { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
 .frame--hero { height: 100%; }
 .hero__second img { object-position: 50% 50% !important; }
+.frame--hero img.hero__main { object-position: 64% 50%; transform-origin: 64% 50%; }
 .frame--hero img[data-parallax] { transform-origin: 50% 0; }
 .frame--hero img { object-position: 50% 0; filter: brightness(.9); }
 .hero__overlay {
