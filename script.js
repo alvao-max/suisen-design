@@ -30,6 +30,7 @@ const PRODUCTS = [
     jp: '梅',
     category: 'dresses',
     collection: 'collection-2027',
+    price: 115,
     comingSoon: true,
     sizes: ['S', 'M', 'L'],
     description: 'A satin mini with a high boat neckline and short cap sleeves. From the front, covered and clean. From behind, a deep scooped open back.',
@@ -54,7 +55,7 @@ const PRODUCTS = [
     jp: '菫',
     category: 'dresses',           // one of the category ids above
     collection: 'collection-2027',
-    // price: 160,               // no price shown while this line is off; remove the // to show it again
+    price: 115,                  // in euros; put // in front of this line to hide the price
     comingSoon: true,              // buy button shows "Coming soon" and cannot be pressed; delete this line to open sales
     sizes: ['S', 'M', 'L'],
     description: 'A bias-cut mini with soft cap sleeves and a deep scoop neckline. From the front, quiet. From behind, an open back that falls into a single twist at the waist and releases into a fluted hem.',
@@ -151,7 +152,76 @@ const startHero = () => {
   document.documentElement.classList.remove('is-intro');
   document.querySelector('meta[name=theme-color]').content = '#8c7e79'; // back to the header colour after the intro
   heroTargets.forEach((el) => el.classList.add('is-in'));
+  heroSlides.start();
 };
+
+/* Hero slides: the film plays through once, then the photographs hold for a
+   few seconds, then round again. The dots (or a swipe) switch by hand. */
+const heroSlides = (() => {
+  const slides = $$('.hero__slide', hero);
+  const dots = $$('#heroDots button');
+  const video = $('#heroVideo');
+  const PHOTO_MS = 6000;      // how long the photographs stay
+  const FALLBACK_MS = 7000;   // if the browser will not play the film, hold its still frame this long
+  let index = 0;
+  let timer;
+  let started = false;
+  let onScreen = true;
+
+  const tall = matchMedia('(max-width: 860px)');
+  const setSource = () => {
+    const kind = tall.matches ? 'tall' : 'wide';
+    if (video.dataset.kind === kind) return;
+    video.dataset.kind = kind;
+    const poster = video.dataset[kind === 'tall' ? 'posterTall' : 'posterWide'];
+    video.poster = poster;
+    video.style.backgroundImage = `url("${poster}")`;
+    video.src = video.dataset[kind];
+  };
+  setSource();
+  tall.addEventListener('change', () => { setSource(); if (started && index === 0) run(); });
+
+  const active = () => started && onScreen && !document.hidden && !hero.closest('.view').hidden;
+  const run = () => {
+    clearTimeout(timer);
+    if (!active()) { video.pause(); return; }
+    if (index === 0) {
+      if (reduceMotion) return; // show the still frame, no autoplay
+      video.play().catch(() => { timer = setTimeout(() => show(1), FALLBACK_MS); });
+    } else {
+      video.pause();
+      if (!reduceMotion) timer = setTimeout(() => show(0), PHOTO_MS);
+    }
+  };
+  const show = (i) => {
+    index = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => s.classList.toggle('is-active', n === index));
+    dots.forEach((d, n) => { d.classList.toggle('is-active', n === index); d.setAttribute('aria-pressed', String(n === index)); });
+    if (index === 0) video.currentTime = 0;
+    run();
+  };
+
+  video.addEventListener('ended', () => show(1));
+  dots.forEach((d, n) => d.addEventListener('click', () => show(n)));
+
+  // Swipe left / right on touch screens
+  let x0 = null;
+  let y0 = 0;
+  hero.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  hero.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    const dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) show(index + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // Only run while the hero is actually being looked at
+  new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; run(); }, { threshold: 0.15 }).observe(hero);
+  document.addEventListener('visibilitychange', run);
+
+  return { start: () => { started = true; run(); }, refresh: run };
+})();
 setTimeout(startHero, reduceMotion ? 0 : 1750);
 // Take the intro overlay out of the page once it has played, so no invisible
 // full-screen layer is left for the browser to tint its toolbars with.
@@ -705,6 +775,7 @@ const route = (initial = false) => {
     const target = kind === 'home' && hash && hash !== 'top' ? document.getElementById(hash) : null;
     if (target && switching) target.scrollIntoView({ behavior: 'instant', block: 'start' });
     document.body.classList.toggle('is-home', kind === 'home'); // the header is see-through over the hero
+    heroSlides.refresh();
     mainEl.classList.remove('is-leaving');
     requestFrame();
     updateBar();

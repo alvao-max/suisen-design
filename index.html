@@ -16,8 +16,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/logo.svg" as="image" type="image/svg+xml">
-  <link rel="preload" href="assets/img/hero-seated.webp" as="image">
-  <link rel="preload" href="assets/img/hero-fabric.webp" as="image" media="(min-width: 861px)">
+  <link rel="preload" href="assets/img/hero-video-tall.webp" as="image" media="(max-width: 860px)">
+  <link rel="preload" href="assets/img/hero-video-wide.webp" as="image" media="(min-width: 861px)">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js', 'is-intro'); document.querySelector('meta[name=theme-color]').content = '#fbf8ef'; /* cream while the intro plays */</script>
 </head>
@@ -94,10 +94,18 @@
     <div class="view" id="viewHome">
 
     <!-- Hero -->
-    <section class="hero">
-      <div class="hero__media">
+    <section class="hero" id="hero">
+      <!-- Slide 1: film. The wide file plays on desktop, the tall one on phones (set in script.js). -->
+      <div class="hero__slide is-active" data-slide="video">
+        <video class="hero__video" id="heroVideo" muted playsinline preload="none"
+               data-wide="assets/video/hero-wide.mp4" data-tall="assets/video/hero-tall.mp4"
+               data-poster-wide="assets/img/hero-video-wide.webp" data-poster-tall="assets/img/hero-video-tall.webp"
+               aria-label="Film: a model in a white Suisen dress walks out to a terrace above the sea at sunset"></video>
+      </div>
+      <!-- Slide 2: photographs -->
+      <div class="hero__slide hero__media" data-slide="photo">
         <div class="frame frame--hero">
-          <img class="hero__main" src="assets/img/hero-seated.webp" width="1135" height="1386"
+          <img class="hero__main" src="assets/img/hero-seated.webp" width="1135" height="1386" fetchpriority="low"
                alt="Model in a Suisen dress, seated by a small table against a wood-panelled wall" data-parallax="0.05">
         </div>
         <div class="frame frame--hero hero__second">
@@ -109,6 +117,10 @@
         <h1 class="hero__label reveal" style="--d:.6s">Elegant, intentional, feminine designs</h1>
         <span class="hero__cta reveal" style="--d:.9s">Shop new in</span>
       </a>
+      <div class="hero__dots" id="heroDots" role="group" aria-label="Hero slides">
+        <button type="button" class="is-active" aria-label="Show film" aria-pressed="true"><i></i></button>
+        <button type="button" aria-label="Show photographs" aria-pressed="false"><i></i></button>
+      </div>
     </section>
 
     <!-- New in -->
