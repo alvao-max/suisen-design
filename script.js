@@ -336,6 +336,10 @@ const syncRail = () => {
 }));
 $('#recGrid').addEventListener('scroll', syncRail, { passive: true });
 addEventListener('resize', syncRail);
+$('#ratingLink').addEventListener('click', () => {
+  const y = $('#reviews').getBoundingClientRect().top + scrollY - (document.querySelector('header')?.offsetHeight || 64);
+  scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
 const syncReviews = () => {
   const list = $('#reviewsList');
   const max = list.scrollWidth - list.clientWidth;
@@ -346,7 +350,8 @@ const syncReviews = () => {
 [['#revPrev', -1], ['#revNext', 1]].forEach(([sel, dir]) => $(sel).addEventListener('click', () => {
   const list = $('#reviewsList');
   const cards = list.children;
-  const step = cards.length > 1 ? (cards[1].offsetLeft - cards[0].offsetLeft) * 2 : list.clientWidth;
+  const one = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : list.clientWidth;
+  const step = one * Math.max(1, Math.round(list.clientWidth / one));
   list.scrollBy({ left: dir * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }));
 $('#reviewsList').addEventListener('scroll', syncReviews, { passive: true });
@@ -573,10 +578,13 @@ const renderReviews = (pr) => {
   const list = real.length ? real : (SAMPLE_ON ? SAMPLE_REVIEWS.map((r) => (pr.sizes.length ? r : { ...r, size: '' })) : []);
   if (!list.length) {
     $('#reviewsSummary').innerHTML = '';
+    $('#ratingLink').hidden = true;
     $('#reviewsList').innerHTML = `<div class="reviews__empty"><p>No reviews yet.</p><span>${esc(pr.name)} has not been reviewed. Once it has been worn, you will be able to read what customers think of it here.</span></div>`;
     return;
   }
   const avg = list.reduce((sum, r) => sum + r.rating, 0) / list.length;
+  $('#ratingLink').hidden = false;
+  $('#ratingLink').innerHTML = `${avg.toFixed(1)} <span aria-hidden="true">·</span> <u>${list.length} ${list.length === 1 ? 'review' : 'reviews'}</u>`;
   $('#reviewsSummary').innerHTML = `<span class="reviews__avg">${avg.toFixed(1)}</span>${starsHTML(avg, true)}<span class="reviews__count">${list.length} ${list.length === 1 ? 'review' : 'reviews'}</span>`;
   $('#reviewsList').innerHTML = list.map((r) => `
     <article class="review">
