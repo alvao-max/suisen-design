@@ -30,7 +30,7 @@ const PRODUCTS = [
     jp: '梅',
     category: 'silk-modal',
     collection: 'collection-2027',
-    price: 115,
+    price: 111,
     comingSoon: true,
     sizes: ['S', 'M', 'L'],
     description: 'A satin mini with a high boat neckline and short cap sleeves. From the front, covered and clean. From behind, a deep scooped open back.',
@@ -55,7 +55,7 @@ const PRODUCTS = [
     jp: '菫',
     category: 'bamboo',
     collection: 'collection-2027',
-    price: 115,                  // in euros; put // in front of this line to hide the price
+    price: 111,                  // in euros; put // in front of this line to hide the price
     comingSoon: true,              // buy button shows "Coming soon" and cannot be pressed; delete this line to open sales
     sizes: ['S', 'M', 'L'],
     description: 'A bias-cut mini with soft cap sleeves and a deep scoop neckline. From the front, quiet. From behind, an open back that falls into a single twist at the waist and releases into a fluted hem.',
@@ -81,7 +81,7 @@ const PRODUCTS = [
     jp: '蓮',
     category: 'knit',              // one of the category ids above; add alsoIn: ['silk-modal'] to list a piece under a second one
     collection: 'collection-2027',
-    price: 115,
+    price: 111,
     comingSoon: true,
     sizes: ['S', 'M', 'L'],
     description: 'A fine rib-knit maxi with a deep V neckline and a close, floor-length line. From behind, wide straps cross over an open keyhole back.',
@@ -106,7 +106,7 @@ const PRODUCTS = [
     jp: '蘭',
     category: 'silk-modal',
     collection: 'collection-2027',
-    price: 115,
+    price: 111,
     comingSoon: true,
     sizes: ['S', 'M', 'L'],
     description: 'A satin slip mini with a soft cowl neckline on fine straps. From behind, the straps cross to a single bar above a low draped open back.',
