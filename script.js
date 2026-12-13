@@ -342,6 +342,12 @@ setTimeout(startHero, reduceMotion ? 0 : 1750);
 // Take the intro overlay out of the page once it has played, so no invisible
 // full-screen layer is left for the browser to tint its toolbars with.
 const intro = $('.intro');
+// The overlay is positioned in the page, not the window, so follow the scroll position:
+// after a reload the browser restores the old scroll and the logo would sit too high.
+const introFollow = () => { if (intro.isConnected) intro.style.top = `${window.scrollY}px`; else removeEventListener('scroll', introFollow); };
+addEventListener('scroll', introFollow, { passive: true });
+addEventListener('load', introFollow);
+introFollow();
 intro.addEventListener('animationend', (e) => { if (e.target === intro) intro.remove(); }); // only its own slide-out, not the logo's animation
 setTimeout(() => intro.remove(), 4000);
 
