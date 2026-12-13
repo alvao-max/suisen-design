@@ -99,7 +99,7 @@ const cardHTML = (pr, i) => {
         <img src="${imgs[0].src}" alt="${esc(imgs[0].alt)}">
         ${imgs[1] ? `<img src="${imgs[1].src}" alt="">` : ''}
       </div>
-      <div class="card__info"><span class="card__name">${esc(pr.name)}</span>${pr.price != null ? `<span class="card__price">${money(pr.price)}</span>` : ''}</div>
+      <div class="card__info"><span class="card__name">${esc(pr.name)}</span>${pr.price != null ? `<span class="card__price">${money(pr.price)}</span>` : ''}<span class="card__view">View</span></div>
     </a>`;
 };
 const emptyHTML = (listing) => `<div class="mega__empty"><p>Coming soon</p><span>${esc(listing.name)} will arrive with the next pieces.</span></div>`;
