@@ -183,14 +183,18 @@ html:not(.js) .intro { display: none; }
   display: flex; align-items: center; gap: clamp(.5rem, 1.5vw, 1.25rem);
   padding: 0 calc(var(--pad) - .6rem);
   background: var(--taupe); color: var(--white);
-  transition: transform .8s var(--ease), opacity 1s ease .2s;
+  transition: transform .8s var(--ease), opacity 1s ease .2s, background-color .5s ease;
 }
+/* Home: see-through over the hero until the page is scrolled or the menu opens */
+.header::before { content: ""; position: absolute; inset: 0 0 -2rem; z-index: -1; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, .28), transparent); opacity: 0; transition: opacity .5s ease; }
+.is-home .header:not(.is-scrolled):not(.is-mega):not(.is-mega-lock) { background-color: transparent; }
+.is-home .header:not(.is-scrolled):not(.is-mega):not(.is-mega-lock)::before { opacity: 1; }
 .header :focus-visible { outline-color: var(--white); }
 /* While the intro plays the browser's own bars should read cream, not taupe: hide the header fully and tint the page base. */
 .js .is-loading .header { opacity: 0; visibility: hidden; }
 html.is-intro, .js body.is-loading { background: var(--cream); }
 .header.is-hidden { transform: translateY(-100%); }
-.header__logo { display: block; width: 7.2rem; padding: .6rem 0; }
+.header__logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: block; width: 8rem; padding: .6rem 0; }
 .header__actions { margin-left: auto; display: flex; align-items: center; }
 .header__actions .link { margin-right: clamp(1rem, 2.2vw, 2rem); }
 .iconbtn { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
@@ -205,7 +209,7 @@ html.is-intro, .js body.is-loading { background: var(--cream); }
 @keyframes bump { 30% { transform: translateY(-4px); } }
 
 /* ───────────── Hero: full-bleed photography with the headline laid over it ───────────── */
-.hero { position: relative; margin-top: var(--header-h); height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); min-height: 30rem; overflow: hidden; background: var(--photo); }
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 30rem; overflow: hidden; background: var(--photo); }
 .hero__media { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
 .frame--hero { height: 100%; }
 .hero__second img { object-position: 50% 50% !important; }
@@ -247,6 +251,15 @@ html.is-intro, .js body.is-loading { background: var(--cream); }
   color: var(--ink);
   transition: color .5s var(--ease);
 }
+.mega__toggle { cursor: pointer; align-items: center; }
+.mega__toggle i { position: relative; width: .6rem; height: .6rem; }
+.mega__toggle i::before, .mega__toggle i::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: currentColor; transition: transform .5s var(--ease); }
+.mega__toggle i::after { transform: rotate(90deg); }
+.mega__toggle[aria-expanded="true"] i::after { transform: rotate(0); }
+.mega__sub { display: grid; justify-items: start; padding: 0 0 .6rem 1.1rem; animation: megaIn .6s var(--ease) both; }
+.mega__sub[hidden] { display: none; }
+.mega__sublink { font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; line-height: 2.9; color: #4b4643; transition: color .5s var(--ease); }
+@media (hover: hover) { .mega__sublink:hover { color: var(--ink); } .mega__nav:hover .mega__sublink:not(:hover) { color: #b9b3ae; } }
 .mega__cat small { font-size: .58rem; font-weight: 500; letter-spacing: .1em; color: var(--muted); transform: translateY(-.7em); }
 @media (hover: hover) { .mega__nav:hover .mega__cat:not(:hover) { color: #b9b3ae; } }
 .mega.is-open .mega__cat, .mega.is-open .tile { animation: megaIn 1.1s var(--ease) both; animation-delay: calc(.12s + var(--i) * 70ms); }
@@ -492,7 +505,8 @@ main.is-leaving > .view { opacity: 0; }
   :root { --header-h: 3.5rem; }
   body { font-size: .9rem; }
   .header { padding-left: max(calc(var(--pad) - .7rem), env(safe-area-inset-left)); padding-right: max(calc(var(--pad) - .7rem), env(safe-area-inset-right)); gap: .35rem; }
-  .header__logo { width: 5.8rem; }
+  .header__logo { width: 5.4rem; }
+  .header__actions .iconbtn { width: 2.4rem; }
   .iconbtn { width: 2.5rem; }
   .header__wide { display: none; }
 

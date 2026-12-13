@@ -17,12 +17,19 @@ const CATEGORIES = [
   { id: 'knit', name: 'Knit', jp: 'ニット' },
 ];
 
+// Collections shown under "Collections" in the menu. Each has its own page at #<id>.
+// To add one, add a line here and set collection: '<id>' on its products. The first is listed first.
+const COLLECTIONS = [
+  { id: 'collection-2027', name: '2027 Collection', jp: 'コレクション' },
+];
+
 const PRODUCTS = [
   {
     slug: 'mori',
     name: 'Mori',
     jp: '森',                      // Japanese word shown above the name (optional)
     category: 'dresses',
+    collection: 'collection-2027',   // one of the collection ids above (optional)
     comingSoon: true,
     sizes: ['S', 'M', 'L'],
     description: 'A satin mini with a deep plunging neckline that falls into soft drapes at the waist, short cap sleeves and an asymmetric hem.',
@@ -45,6 +52,7 @@ const PRODUCTS = [
     name: 'Yoru',
     jp: '夜',
     category: 'dresses',           // one of the category ids above
+    collection: 'collection-2027',
     // price: 160,               // no price shown while this line is off; remove the // to show it again
     comingSoon: true,              // buy button shows "Coming soon" and cannot be pressed; delete this line to open sales
     sizes: ['S', 'M', 'L'],
@@ -86,8 +94,9 @@ const pieces = (n) => `${n} ${n === 1 ? 'piece' : 'pieces'}`;
 
 // Listing pages: "New in" shows everything, then one page per category.
 const NEW_IN = { id: 'new-in', name: 'New in', jp: '新着' };
-const LISTINGS = [NEW_IN, ...CATEGORIES];
-const productsIn = (id) => (id === NEW_IN.id ? PRODUCTS : PRODUCTS.filter((pr) => pr.category === id));
+const SHOP_NAV = [NEW_IN, ...CATEGORIES];                    // shown in the menu and on listing pages
+const LISTINGS = [NEW_IN, ...COLLECTIONS, ...CATEGORIES];    // every listing page
+const productsIn = (id) => (id === NEW_IN.id ? PRODUCTS : PRODUCTS.filter((pr) => pr.category === id || pr.collection === id));
 const productBySlug = (slug) => PRODUCTS.find((pr) => pr.slug === slug);
 const categoryOf = (pr) => CATEGORIES.find((c) => c.id === pr.category);
 
@@ -345,13 +354,20 @@ const megaCats = $('#megaCats');
 const canHover = matchMedia('(hover: hover) and (min-width: 861px)');
 let megaCloseTimer;
 
-megaCats.innerHTML = LISTINGS.map((l, i) => {
+megaCats.innerHTML = `
+  <button class="mega__cat mega__toggle" type="button" id="megaCollToggle" aria-expanded="false" aria-controls="megaColl" style="--i:0">Collections<i aria-hidden="true"></i></button>
+  <div class="mega__sub" id="megaColl" hidden>${COLLECTIONS.map((c) => `<a class="mega__sublink" href="#${c.id}">${esc(c.name)}</a>`).join('')}</div>
+` + SHOP_NAV.map((l, i) => {
   const count = l.id === NEW_IN.id ? 0 : productsIn(l.id).length;
-  return `<a class="mega__cat" href="#${l.id}" style="--i:${i}">${esc(l.name)}${count ? `<small aria-label="${pieces(count)}">${count}</small>` : ''}</a>`;
+  return `<a class="mega__cat" href="#${l.id}" style="--i:${i + 1}">${esc(l.name)}${count ? `<small aria-label="${pieces(count)}">${count}</small>` : ''}</a>`;
 }).join('');
+const megaCollToggle = $('#megaCollToggle');
+const megaColl = $('#megaColl');
+const setCollections = (open) => { megaColl.hidden = !open; megaCollToggle.setAttribute('aria-expanded', String(open)); };
+megaCollToggle.addEventListener('click', () => setCollections(megaColl.hidden));
 
 /* ───────── Listing pages: New in + one per category ───────── */
-$('#catNav').innerHTML = LISTINGS.map((l) => `<a class="link" href="#${l.id}" data-cat="${l.id}">${esc(l.name)}</a>`).join('');
+$('#catNav').innerHTML = SHOP_NAV.map((l) => `<a class="link" href="#${l.id}" data-cat="${l.id}">${esc(l.name)}</a>`).join('');
 const renderListing = (listing) => {
   const items = productsIn(listing.id);
   $('#catCrumb').textContent = listing.name;
@@ -384,6 +400,7 @@ const closeMega = () => {
   header.classList.remove('is-mega');
   megaToggle.setAttribute('aria-expanded', 'false');
   document.body.classList.remove('is-locked');
+  setTimeout(() => { if (!megaIsOpen()) setCollections(false); }, 700);
   setTimeout(() => { if (!megaIsOpen() && !searchIsOpen()) megaScrim.hidden = true; }, 800);
 };
 const closeMegaSoon = () => { clearTimeout(megaCloseTimer); megaCloseTimer = setTimeout(closeMega, 280); };
@@ -554,7 +571,7 @@ const searchIsOpen = () => searchEl.classList.contains('is-open');
 const renderSearch = () => {
   const q = searchInput.value.trim().toLowerCase();
   if (!q) {
-    searchResults.innerHTML = `<p class="eyebrow">Categories</p>${LISTINGS.map((l) => `<a class="mega__cat" href="#${l.id}">${esc(l.name)}</a>`).join('')}`;
+    searchResults.innerHTML = `<p class="eyebrow">Categories</p>${SHOP_NAV.map((l) => `<a class="mega__cat" href="#${l.id}">${esc(l.name)}</a>`).join('')}`;
     return;
   }
   const hits = PRODUCTS.filter((pr) => {
@@ -667,6 +684,7 @@ const route = (initial = false) => {
     }
     const target = kind === 'home' && hash && hash !== 'top' ? document.getElementById(hash) : null;
     if (target && switching) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    document.body.classList.toggle('is-home', kind === 'home'); // the header is see-through over the hero
     mainEl.classList.remove('is-leaving');
     requestFrame();
     updateBar();
