@@ -68,7 +68,7 @@ const PRODUCTS = [
         name: 'Black',
         hex: '#1b1917',
         images: [
-          { src: 'assets/img/kiku-black-front.webp', alt: 'Kiku dress in Black, front' },
+          { src: 'assets/img/kiku-black-front-2.webp', alt: 'Kiku dress in Black, front' },
           { src: 'assets/img/kiku-black-back.webp', alt: 'Kiku dress in Black, racer back with teardrop opening' },
         ],
       },
