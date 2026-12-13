@@ -195,7 +195,7 @@ const PRODUCTS = [
 
 // The same for every product, shown under its own details.
 const SHARED_DETAILS = [
-  { title: 'Shipping & returns', text: 'Shipping and returns information will be added here.' },
+  { title: 'Shipping & returns', text: 'The shop is not open for orders yet. Shipping and returns details will be published before the first pieces go on sale.' },
 ];
 
 // Shown in the bag when "Checkout" is pressed, until a payment provider is connected.
@@ -211,6 +211,52 @@ const esc = (t) => { const s = document.createElement('span'); s.textContent = t
 const pieces = (n) => `${n} ${n === 1 ? 'piece' : 'pieces'}`;
 
 // Listing pages: "New in" shows everything, then one page per category.
+// Information pages linked from the footer. Each lives at #<id>.
+// blocks: { h: 'optional heading', p: 'paragraph' }. Plain text only; [text](#link) or [text](https://…) makes a link.
+const INSTAGRAM = '[@suisen_design](https://www.instagram.com/suisen_design/)';
+const INFO_PAGES = [
+  { id: 'contact', name: 'Contact', jp: 'お問い合わせ', blocks: [
+    { p: `Questions about a piece, a size or the label? Write to me on Instagram, ${INSTAGRAM}. I read every message myself.` },
+    { p: 'An email address for orders and customer care will be added here when the shop opens.' },
+  ] },
+  { id: 'shipping', name: 'Shipping', jp: '配送', blocks: [
+    { p: 'The shop is not open for orders yet. Every piece is currently marked “Coming soon”.' },
+    { p: 'Shipping destinations, costs and delivery times will be published here before the first pieces go on sale.' },
+  ] },
+  { id: 'returns', name: 'Returns', jp: '返品', blocks: [
+    { p: 'The shop is not open for orders yet, so there is nothing to return at the moment.' },
+    { p: 'The full returns and exchange policy will be published here before the first pieces go on sale.' },
+  ] },
+  { id: 'size-guide', name: 'Size guide', jp: 'サイズガイド', blocks: [
+    { p: 'Clothing is made in three sizes: S, M and L. Jewellery is one size.' },
+    { p: `A measurement chart for each size will be added here. Until then, you are welcome to ask me about fit on Instagram, ${INSTAGRAM}.` },
+  ] },
+  { id: 'faq', name: 'FAQ', jp: 'よくある質問', blocks: [
+    { h: 'When can I order?', p: `Soon. The pieces are shown as “Coming soon” until the shop opens. Follow ${INSTAGRAM} to hear when it does.` },
+    { h: 'Where are the pieces made?', p: 'Suisen is made in Sweden.' },
+    { h: 'Which sizes do you make?', p: 'Clothing comes in S, M and L. See the [size guide](#size-guide).' },
+    { h: 'Which currency are prices in?', p: 'Prices are shown in euro (EUR).' },
+    { h: 'Who is behind Suisen?', p: 'I am. You can read [my story](#our-story).' },
+  ] },
+  { id: 'terms', name: 'Terms of service', jp: '利用規約', blocks: [
+    { p: 'The shop is not open for orders yet, so nothing can be bought on this site at the moment.' },
+    { p: 'The terms of sale will be published here before the first pieces go on sale.' },
+  ] },
+  { id: 'privacy', name: 'Privacy', jp: 'プライバシー', blocks: [
+    { p: 'This site does not take orders or create accounts yet, and it does not use analytics or advertising trackers.' },
+    { p: 'If you put a piece in your bag, that list is saved only in your own browser so it is still there when you come back. It is not sent anywhere.' },
+    { p: 'A full privacy policy will be published here before the shop opens for orders.' },
+  ] },
+];
+const infoText = (t) => esc(t).replace(/\[([^\]]+)\]\((#[\w-]+|https:\/\/[^)\s]+)\)/g, (m, label, href) =>
+  `<a class="link link--underlined" href="${href}"${href[0] === '#' ? '' : ' target="_blank" rel="noopener"'}>${label}</a>`);
+const renderInfo = (pg) => {
+  $('#infoCrumb').textContent = pg.name;
+  $('#infoJp').textContent = pg.jp;
+  $('#infoTitle').textContent = pg.name;
+  $('#infoBody').innerHTML = pg.blocks.map((b) => `${b.h ? `<h2>${esc(b.h)}</h2>` : ''}<p>${infoText(b.p)}</p>`).join('');
+};
+
 const NEW_IN = { id: 'new-in', name: 'New in', jp: '新着' };
 const SHOP_NAV = [NEW_IN, ...CATEGORIES];                    // shown in the menu and on listing pages
 const LISTINGS = [NEW_IN, ...COLLECTIONS, ...CATEGORIES];    // every listing page
@@ -910,7 +956,7 @@ addEventListener('keydown', (e) => {
 
 /* ───────── Router ─────────
    #<product slug> shows that product's page; #new-in and #<category id> show
-   a listing page; #our-story shows the full story page; anything else shows the home page (and scrolls to that
+   a listing page; #our-story shows the full story page; #contact, #shipping etc. show an information page; anything else shows the home page (and scrolls to that
    section if the hash names one). */
 const resetReveals = (view) => {
   $$('.reveal, [data-split], .reveal-frame, .frame--hero', view).forEach((el) => {
@@ -919,14 +965,15 @@ const resetReveals = (view) => {
   });
 };
 
-const views = { home: viewHome, listing: viewCategory, product: viewProduct, story: viewStory };
+const views = { home: viewHome, listing: viewCategory, product: viewProduct, story: viewStory, info: $('#viewInfo') };
 let currentPage = 'home';
 let routeTimer;
 const route = (initial = false) => {
   const hash = location.hash.slice(1);
   const product = productBySlug(hash);
   const listing = LISTINGS.find((l) => l.id === hash);
-  const kind = product ? 'product' : listing ? 'listing' : hash === STORY_PAGE ? 'story' : 'home';
+  const info = INFO_PAGES.find((pg) => pg.id === hash);
+  const kind = product ? 'product' : listing ? 'listing' : info ? 'info' : hash === STORY_PAGE ? 'story' : 'home';
   const page = kind === 'home' ? 'home' : `${kind}:${hash}`;
   const switching = page !== currentPage;
   currentPage = page;
@@ -938,8 +985,9 @@ const route = (initial = false) => {
       });
       if (product) renderProduct(product);
       if (listing) renderListing(listing);
+      if (info) renderInfo(info);
       views[kind].hidden = false;
-      document.title = product ? `${product.name} — SUISEN` : listing ? `${listing.name} — SUISEN` : kind === 'story' ? 'My story — SUISEN' : HOME_TITLE;
+      document.title = product ? `${product.name} — SUISEN` : listing ? `${listing.name} — SUISEN` : info ? `${info.name} — SUISEN` : kind === 'story' ? 'My story — SUISEN' : HOME_TITLE;
       window.scrollTo({ top: 0, behavior: 'instant' });
       if (kind === 'home' && !document.body.classList.contains('is-loading')) heroTargets.forEach((el) => el.classList.add('is-in'));
     }

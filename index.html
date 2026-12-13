@@ -173,6 +173,17 @@
     </div>
 
     <!-- ═════════ Story page ═════════ -->
+    <div class="view view--info" id="viewInfo" hidden>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a class="link" href="#top">Home</a><span aria-hidden="true">/</span>
+        <span aria-current="page" id="infoCrumb"></span>
+      </nav>
+      <article class="info">
+        <header class="info__head"><p class="jp" id="infoJp" lang="ja"></p><h1 class="info__title" id="infoTitle"></h1></header>
+        <div class="info__body" id="infoBody"></div>
+      </article>
+    </div>
+
     <div class="view view--story" id="viewStory" hidden>
       <nav class="crumbs" aria-label="Breadcrumb">
         <a class="link" href="#top">Home</a><span aria-hidden="true">/</span>
@@ -281,14 +292,35 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="footer__word reveal" aria-hidden="true"><span class="wordmark"></span></div>
-    <div class="footer__row">
-      <span>© <span id="year"></span> Suisen · Made in Sweden</span>
-      <nav aria-label="Footer">
-        <a class="link" href="#new-in">Shop</a>
-        <a class="link" href="#our-story">Story</a>
+    <nav class="footer__cols" aria-label="Footer">
+      <div class="footer__col">
+        <h2>Suisen</h2>
+        <a class="link" href="#our-story">My story</a>
+        <a class="link" href="#contact">Contact</a>
+      </div>
+      <div class="footer__col">
+        <h2>Customer care</h2>
+        <a class="link" href="#shipping">Shipping</a>
+        <a class="link" href="#returns">Returns</a>
+        <a class="link" href="#size-guide">Size guide</a>
+        <a class="link" href="#faq">FAQ</a>
+      </div>
+      <div class="footer__col">
+        <h2>Shop</h2>
+        <a class="link" href="#new-in">New in</a>
+        <a class="link" href="#collection-2027">2027 Collection</a>
+      </div>
+      <div class="footer__col">
+        <h2>Follow</h2>
         <a class="link" href="https://www.instagram.com/suisen_design/" target="_blank" rel="noopener">Instagram</a>
-      </nav>
-    </div>
+      </div>
+      <div class="footer__col">
+        <h2>Legal</h2>
+        <a class="link" href="#terms">Terms of service</a>
+        <a class="link" href="#privacy">Privacy</a>
+      </div>
+    </nav>
+    <p class="footer__copy">© <span id="year"></span> Suisen · Made in Sweden</p>
   </footer>
 
   <!-- Sticky buy bar (small screens) -->
