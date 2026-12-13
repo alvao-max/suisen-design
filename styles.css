@@ -438,7 +438,7 @@ main.is-leaving > .view { opacity: 0; }
 
 /* ───────────── Editorial ───────────── */
 .newin { padding-top: clamp(3rem, 6vw, 5rem); }
-.newin__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: 0 var(--pad); }
+.newin__head { display: flex; align-items: flex-end; align-items: last baseline; justify-content: space-between; gap: 1rem; padding: 0 var(--pad); margin-bottom: clamp(1rem, 2vw, 1.5rem); }
 .newin__title { font-weight: 500; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; }
 .btn:disabled { cursor: default; pointer-events: none; }
 .recs { border-top: 1px solid var(--line); }
