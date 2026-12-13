@@ -476,6 +476,18 @@ main.is-leaving > .view { opacity: 0; }
 .catgrid[data-duo] .card__info { flex-direction: column; align-items: center; gap: .15rem; margin-top: 1.1rem; text-align: center; }
 .catgrid[data-duo] .card__name { font-size: .75rem; font-weight: 600; }
 
+/* ───────────── Home categories ───────────── */
+.cats { padding: clamp(1rem, 3vw, 2.5rem) var(--pad) clamp(4.5rem, 9vw, 7.5rem); }
+.cats__head { text-align: center; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+.cats__grid { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: clamp(.75rem, 1.5vw, 1.5rem); max-width: 84rem; margin: 0 auto; }
+.cat { display: block; }
+.cat .frame img { transition: transform 1.8s var(--ease); }
+.cat__label { display: grid; justify-items: center; gap: .1rem; margin-top: 1.1rem; text-align: center; }
+.cat__label .jp { margin-bottom: .2rem; font-size: .7rem; }
+.cat__name { position: relative; font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; padding-bottom: .35rem; }
+.cat__name::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease); }
+@media (hover: hover) { .cat:hover .frame img { transform: scale(1.04); } .cat:hover .cat__name::after { transform: scaleX(1); } }
+
 /* ───────────── Shades ───────────── */
 .shades { padding: clamp(5rem, 12vw, 10rem) var(--pad); }
 .shades__head { text-align: center; display: grid; gap: 1.25rem; margin-bottom: clamp(2.5rem, 6vw, 5rem); }
@@ -585,6 +597,8 @@ main.is-leaving > .view { opacity: 0; }
   .catgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2px; padding-left: 0; padding-right: 0; min-height: 50vh; }
   .catgrid .card__info { padding: 0 .75rem; }
   .duo { --duo-gap: 2px; max-width: none; width: auto; }
+  .cats { padding-left: 0; padding-right: 0; }
+  .cats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2px; }
   .duo__arrow { width: 2.4rem; color: #fff; filter: drop-shadow(0 0 6px rgba(0, 0, 0, .45)); }
   .duo__arrow--prev { right: auto; left: 0; margin: 0; }
   .duo__arrow--next { left: auto; right: 0; margin: 0; }
