@@ -164,21 +164,21 @@ const PRODUCTS = [
     ],
     colors: [
       {
-        id: 'white',
-        name: 'White',
-        hex: '#f1ece3',
-        images: [
-          { src: 'assets/img/suzuran-white-front.webp', alt: 'Suzuran dress in White, front' },
-          { src: 'assets/img/suzuran-white-back.webp', alt: 'Suzuran dress in White, open back' },
-        ],
-      },
-      {
         id: 'sand',
         name: 'Sand',
         hex: '#9a8a86',
         images: [
           { src: 'assets/img/suzuran-sand-front.webp', alt: 'Suzuran dress in Sand, front' },
           { src: 'assets/img/suzuran-sand-back.webp', alt: 'Suzuran dress in Sand, open back' },
+        ],
+      },
+      {
+        id: 'white',
+        name: 'White',
+        hex: '#f1ece3',
+        images: [
+          { src: 'assets/img/suzuran-white-front.webp', alt: 'Suzuran dress in White, front' },
+          { src: 'assets/img/suzuran-white-back.webp', alt: 'Suzuran dress in White, open back' },
         ],
       },
     ],
