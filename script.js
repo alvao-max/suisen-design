@@ -418,7 +418,6 @@ const renderProduct = (pr) => {
   $('#pCrumbCat').textContent = cat ? cat.name : NEW_IN.name;
   $('#pCrumbCat').href = `#${cat ? cat.id : NEW_IN.id}`;
   $('#pCrumbName').textContent = pr.name;
-  $('#pCat').textContent = cat ? cat.name : '';
   $('#pName').textContent = pr.name;
   $('#pJp').textContent = pr.jp || '';
   $('#pJp').hidden = !pr.jp;
