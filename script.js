@@ -189,7 +189,7 @@ const PRODUCTS = [
         name: 'Gold',
         hex: '#c9a56a',
         images: [
-          { src: 'assets/img/koi-gold-ear.webp', alt: 'Koi earring in Gold, worn' },
+          { src: 'assets/img/koi-gold-close.webp', alt: 'Koi earring in Gold, worn' },
         ],
       },
     ],
