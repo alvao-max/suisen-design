@@ -126,6 +126,30 @@ const PRODUCTS = [
     ],
   },
   {
+    slug: 'tsubaki',
+    name: 'Tsubaki',
+    jp: '椿',
+    category: 'silk-modal',
+    collection: 'collection-2027',
+    price: 111,
+    comingSoon: true,
+    sizes: ['S', 'M', 'L'],
+    description: 'A bias-cut slip dress with a soft cowl neckline on fine straps. It skims the body and falls to a midi hem that moves as you walk.',
+    details: [
+      { title: 'Details', text: 'Cowl neckline · Fine shoulder straps · Bias cut · Midi length.' },
+    ],
+    colors: [
+      {
+        id: 'pearl',
+        name: 'Pearl',
+        hex: '#ece6da',
+        images: [
+          { src: 'assets/img/tsubaki-pearl-front.webp', alt: 'Tsubaki dress in Pearl, front' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'aoi',
     name: 'Aoi',
     jp: '葵',
