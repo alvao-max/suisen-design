@@ -132,9 +132,9 @@ const PRODUCTS = [
     category: 'jewellery',
     comingSoon: true,
     sizes: [],                     // no sizes: the size picker is hidden (jewellery)
-    description: 'A single sculpted drop, shaped like a closed petal and tapering to a fine point. It hangs close to the ear on a slim hook, with a soft brushed finish.',
+    description: 'A single sculpted drop, shaped like a closed petal and tapering to a fine point. It hangs close to the ear on a slim hook, in gold-plated silver with a soft brushed finish.',
     details: [
-      { title: 'Details', text: 'Single petal-shaped drop · Brushed finish · Sold as a pair.' },
+      { title: 'Details', text: 'Gold-plated silver · Single petal-shaped drop · Brushed finish · Sold as a pair.' },
     ],
     colors: [
       {
