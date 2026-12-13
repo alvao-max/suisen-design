@@ -126,34 +126,12 @@ const PRODUCTS = [
     ],
   },
   {
-    slug: 'yuri',
-    name: 'Yuri',
-    jp: '百合',
-    category: 'jewellery',
-    comingSoon: true,
-    sizes: [],                     // no sizes: the size picker is hidden (jewellery)
-    description: 'Earrings shaped like two closed lily buds, hanging side by side from a fine curved wire. A soft brushed finish catches the light quietly.',
-    details: [
-      { title: 'Details', text: 'Two bud-shaped drops · Brushed finish · Sold as a pair.' },
-    ],
-    colors: [
-      {
-        id: 'gold',
-        name: 'Gold',
-        hex: '#c9a56a',
-        images: [
-          { src: 'assets/img/yuri-gold-ear.webp', alt: 'Yuri earring in Gold, worn' },
-        ],
-      },
-    ],
-  },
-  {
     slug: 'aoi',
     name: 'Aoi',
     jp: '葵',
     category: 'jewellery',
     comingSoon: true,
-    sizes: [],
+    sizes: [],                     // no sizes: the size picker is hidden (jewellery)
     description: 'A single sculpted drop, shaped like a closed petal and tapering to a fine point. It hangs close to the ear on a slim hook, with a soft brushed finish.',
     details: [
       { title: 'Details', text: 'Single petal-shaped drop · Brushed finish · Sold as a pair.' },
