@@ -444,6 +444,13 @@ main.is-leaving > .view { opacity: 0; }
 .newin__title { font-weight: 500; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; }
 .btn:disabled { cursor: default; pointer-events: none; }
 .recs { border-top: 1px solid var(--line); }
+.rail { display: flex; gap: clamp(.75rem, 1.5vw, 1.5rem); padding: clamp(1.5rem, 3vw, 2.5rem) var(--pad) clamp(4rem, 8vw, 6rem); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--pad); scrollbar-width: none; overscroll-behavior-x: contain; }
+.rail::-webkit-scrollbar { display: none; }
+.rail .card { flex: 0 0 calc((100% - 3 * clamp(.75rem, 1.5vw, 1.5rem)) / 4); width: auto; max-width: none; scroll-snap-align: start; }
+.rail__arrows { display: flex; gap: .5rem; }
+.rail__arrows[hidden] { display: none; }
+.rail__arrow { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; color: var(--ink); transition: opacity .4s var(--ease); }
+.rail__arrow:disabled { opacity: .25; pointer-events: none; }
 
 /* ───────────── Reviews (product page) ───────────── */
 .reviews { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(2rem, 6vw, 6rem); padding: clamp(3rem, 6vw, 5rem) var(--pad) clamp(5rem, 10vw, 8rem); border-top: 1px solid var(--line); background: var(--cream); }
@@ -589,6 +596,9 @@ main.is-leaving > .view { opacity: 0; }
   .catgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2px; padding-left: 0; padding-right: 0; min-height: 50vh; }
   .catgrid .card__info { padding: 0 .75rem; }
   .catgrid[data-home] { gap: 1.75rem 2px; }
+  .rail { gap: 2px; padding-left: 0; padding-right: 0; scroll-padding-left: 0; }
+  .rail .card { flex-basis: 44%; }
+  .rail .card__info { padding: 0 .75rem; }
   .footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem 1rem; }
   .footer__col { gap: 0; }
   .footer__col h2 { margin-bottom: .5rem; }

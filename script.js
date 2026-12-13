@@ -318,6 +318,21 @@ const renderInfo = (pg) => {
   $('#infoBody').innerHTML = pg.blocks.map((b) => `${b.h ? `<h2>${esc(b.h)}</h2>` : ''}<p>${infoText(b.p)}</p>`).join('');
 };
 
+// "You may also like": a sideways rail with arrows (a swipe or trackpad scroll works too).
+const syncRail = () => {
+  const rail = $('#recGrid');
+  const max = rail.scrollWidth - rail.clientWidth;
+  $('#recPrev').disabled = rail.scrollLeft < 4;
+  $('#recNext').disabled = rail.scrollLeft > max - 4;
+  $('.rail__arrows').hidden = max < 4;
+};
+[['#recPrev', -1], ['#recNext', 1]].forEach(([sel, dir]) => $(sel).addEventListener('click', () => {
+  const rail = $('#recGrid');
+  rail.scrollBy({ left: dir * rail.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}));
+$('#recGrid').addEventListener('scroll', syncRail, { passive: true });
+addEventListener('resize', syncRail);
+
 const NEW_IN = { id: 'new-in', name: 'New in', jp: '新着' };
 const SHOP_NAV = [NEW_IN, ...CATEGORIES];                    // shown in the menu and on listing pages
 const LISTINGS = [NEW_IN, ...COLLECTIONS, ...CATEGORIES];    // every listing page
@@ -669,9 +684,11 @@ const renderProduct = (pr) => {
 
   // Recommendations: other designs, same category first.
   const others = PRODUCTS.filter((o) => o !== pr);
-  const recs = [...others.filter((o) => o.category === pr.category), ...others.filter((o) => o.category !== pr.category)].slice(0, 4);
+  const recs = [...others.filter((o) => o.category === pr.category), ...others.filter((o) => o.category !== pr.category)].slice(0, 10);
   $('#recs').hidden = recs.length === 0;
   $('#recGrid').innerHTML = recs.map(cardHTML).join('');
+  $('#recGrid').scrollLeft = 0;
+  syncRail();
   renderReviews(pr);
 
   selectColor(pr.colors[0].id, true);
@@ -1030,6 +1047,7 @@ const route = (initial = false) => {
       if (listing) renderListing(listing);
       if (info) renderInfo(info);
       views[kind].hidden = false;
+      syncRail();
       document.title = product ? `${product.name} — SUISEN` : listing ? `${listing.name} — SUISEN` : info ? `${info.name} — SUISEN` : kind === 'story' ? 'My story — SUISEN' : HOME_TITLE;
       window.scrollTo({ top: 0, behavior: 'instant' });
       if (kind === 'home' && !document.body.classList.contains('is-loading')) heroTargets.forEach((el) => el.classList.add('is-in'));
