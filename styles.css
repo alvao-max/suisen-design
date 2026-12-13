@@ -352,7 +352,7 @@ main.is-leaving > .view { opacity: 0; }
 .cat__nav .link::after { bottom: -1px; }
 .cat__nav .link[aria-current="page"] { color: var(--ink); }
 .cat__nav .link[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
-.catgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem) clamp(.75rem, 1.5vw, 1.5rem); padding: clamp(1.5rem, 3vw, 2.5rem) var(--pad) clamp(5rem, 10vw, 8rem); min-height: 55vh; }
+.catgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem) clamp(.75rem, 1.5vw, 1.5rem); padding: clamp(1.5rem, 3vw, 2.5rem) var(--pad) clamp(5rem, 10vw, 8rem); min-height: 55vh; }
 .catgrid .card { width: auto; max-width: none; }
 .catgrid .mega__empty { grid-column: 1 / -1; }
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: 1.75rem var(--pad) 0; font-size: .68rem; font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
