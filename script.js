@@ -25,6 +25,32 @@ const COLLECTIONS = [
 
 const PRODUCTS = [
   {
+    slug: 'hasu',
+    name: 'Hasu',
+    jp: '蓮',
+    category: 'dresses',
+    alsoIn: ['knit'],              // extra categories this piece is also listed under (optional)
+    collection: 'collection-2027',
+    price: 115,
+    comingSoon: true,
+    sizes: ['S', 'M', 'L'],
+    description: 'A fine rib-knit maxi with a deep V neckline and a close, floor-length line. From behind, wide straps cross over an open keyhole back.',
+    details: [
+      { title: 'Details', text: 'Fine rib knit · Deep V neckline · Crossed straps over an open back · Floor length.' },
+    ],
+    colors: [
+      {
+        id: 'ivory',
+        name: 'Ivory',
+        hex: '#e3d3b8',
+        images: [
+          { src: 'assets/img/hasu-ivory-front.webp', alt: 'Hasu knit dress in Ivory, front' },
+          { src: 'assets/img/hasu-ivory-back.webp', alt: 'Hasu knit dress in Ivory, crossed open back' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'ran',
     name: 'Ran',
     jp: '蘭',
@@ -123,7 +149,7 @@ const pieces = (n) => `${n} ${n === 1 ? 'piece' : 'pieces'}`;
 const NEW_IN = { id: 'new-in', name: 'New in', jp: '新着' };
 const SHOP_NAV = [NEW_IN, ...CATEGORIES];                    // shown in the menu and on listing pages
 const LISTINGS = [NEW_IN, ...COLLECTIONS, ...CATEGORIES];    // every listing page
-const productsIn = (id) => (id === NEW_IN.id ? PRODUCTS : PRODUCTS.filter((pr) => pr.category === id || pr.collection === id));
+const productsIn = (id) => (id === NEW_IN.id ? PRODUCTS : PRODUCTS.filter((pr) => pr.category === id || pr.collection === id || (pr.alsoIn || []).includes(id)));
 const productBySlug = (slug) => PRODUCTS.find((pr) => pr.slug === slug);
 const categoryOf = (pr) => CATEGORIES.find((c) => c.id === pr.category);
 
