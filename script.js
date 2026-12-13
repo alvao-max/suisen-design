@@ -25,9 +25,9 @@ const COLLECTIONS = [
 
 const PRODUCTS = [
   {
-    slug: 'tsuki',
-    name: 'Tsuki',
-    jp: '月',
+    slug: 'ume',
+    name: 'Ume',
+    jp: '梅',
     category: 'dresses',
     collection: 'collection-2027',
     comingSoon: true,
@@ -42,16 +42,16 @@ const PRODUCTS = [
         name: 'Plum',
         hex: '#5c3a45',
         images: [
-          { src: 'assets/img/tsuki-plum-front.webp', alt: 'Tsuki dress in Plum, front' },
-          { src: 'assets/img/tsuki-plum-back.webp', alt: 'Tsuki dress in Plum, open back' },
+          { src: 'assets/img/tsuki-plum-front.webp', alt: 'Ume dress in Plum, front' },
+          { src: 'assets/img/tsuki-plum-back.webp', alt: 'Ume dress in Plum, open back' },
         ],
       },
     ],
   },
   {
-    slug: 'yoru',          // the product page lives at #yoru (letters, digits and hyphens only)
-    name: 'Yoru',
-    jp: '夜',
+    slug: 'sumire',        // the product page lives at #sumire (letters, digits and hyphens only)
+    name: 'Sumire',
+    jp: '菫',
     category: 'dresses',           // one of the category ids above
     collection: 'collection-2027',
     // price: 160,               // no price shown while this line is off; remove the // to show it again
@@ -68,8 +68,8 @@ const PRODUCTS = [
         name: 'Bordeaux',
         hex: '#5a2333',
         images: [
-          { src: 'assets/img/dress-bordeaux-front.webp', alt: 'Yoru dress in Bordeaux, front' },
-          { src: 'assets/img/dress-bordeaux-back.webp', alt: 'Yoru dress in Bordeaux, open back' },
+          { src: 'assets/img/dress-bordeaux-front.webp', alt: 'Sumire dress in Bordeaux, front' },
+          { src: 'assets/img/dress-bordeaux-back.webp', alt: 'Sumire dress in Bordeaux, open back' },
         ],
       },
     ],
