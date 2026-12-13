@@ -537,8 +537,25 @@ const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5
 const starsHTML = (rating, large = false) =>
   `<span class="stars${large ? ' stars--lg' : ''}" role="img" aria-label="${rating} out of 5">${[1, 2, 3, 4, 5].map((n) => STAR.replace('FILL', n <= Math.round(rating) ? 'currentColor' : 'none')).join('')}</span>`;
 const reviewDate = (d) => { const t = new Date(`${d}-01`); return Number.isNaN(t.getTime()) ? '' : t.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }); };
+/* Sample reviews — placeholder text for looking at the layout only. They are
+   NOT real customer reviews, so on the public domain they show only when the
+   address has ?reviews=sample in it. Delete this block (and SAMPLE use below)
+   when no longer needed. */
+const SAMPLE_REVIEWS = [
+  { rating: 5, title: 'Even more beautiful in person', text: 'The fabric is so soft and falls perfectly. I wore it to a wedding and felt elegant the whole evening without having to adjust anything.', name: 'Sample A.', size: 'S', date: '2026-11' },
+  { rating: 5, title: 'My new favourite', text: 'Simple, well cut and very comfortable. It looks just as good with heels as with flat sandals, and the colour is exactly as in the photos.', name: 'Sample B.', size: 'M', date: '2026-10' },
+  { rating: 4, title: 'Lovely quality', text: 'Beautifully made and the fit is true to size. I would have liked it a touch longer, but I am tall. Would order again.', name: 'Sample C.', size: 'M', date: '2026-10' },
+  { rating: 5, title: 'Worth it', text: 'You can tell it is made with care. The seams are neat, it does not crease in a bag and I have had many compliments.', name: 'Sample D.', size: 'L', date: '2026-09' },
+];
+const SAMPLE_ON = (() => {
+  try {
+    if (new URLSearchParams(location.search).get('reviews') === 'sample') sessionStorage.setItem('suisen-sample-reviews', '1');
+    return !/(^|\.)suisendesign\.com$/.test(location.hostname) || sessionStorage.getItem('suisen-sample-reviews') === '1';
+  } catch (e) { return false; }
+})();
 const renderReviews = (pr) => {
-  const list = pr.reviews || [];
+  const real = pr.reviews || [];
+  const list = real.length ? real : (SAMPLE_ON ? SAMPLE_REVIEWS.map((r) => (pr.sizes.length ? r : { ...r, size: '' })) : []);
   if (!list.length) {
     $('#reviewsSummary').innerHTML = '';
     $('#reviewsList').innerHTML = `<div class="reviews__empty"><p>No reviews yet.</p><span>${esc(pr.name)} has not been reviewed. Once it has been worn, you will be able to read what customers think of it here.</span></div>`;
