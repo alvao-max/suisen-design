@@ -11,10 +11,9 @@ const SHOP = { currency: 'EUR', locale: 'en-IE' };
 
 // Categories shown in the menu. Each has its own page at #<id>.
 const CATEGORIES = [
-  { id: 'dresses', name: 'Dresses', jp: 'ドレス' },   // jp: the Japanese word shown above the title
-  { id: 'tops', name: 'Tops', jp: 'トップス' },
-  { id: 'bottoms', name: 'Bottoms', jp: 'ボトムス' },
+  { id: 'silk', name: 'Silk', jp: 'シルク' },       // jp: the Japanese word shown above the title
   { id: 'knit', name: 'Knit', jp: 'ニット' },
+  { id: 'bamboo', name: 'Bamboo', jp: 'バンブー' },
 ];
 
 // Collections shown under "Collections" in the menu. Each has its own page at #<id>.
@@ -28,8 +27,7 @@ const PRODUCTS = [
     slug: 'hasu',
     name: 'Hasu',
     jp: '蓮',
-    category: 'dresses',
-    alsoIn: ['knit'],              // extra categories this piece is also listed under (optional)
+    category: 'knit',              // one of the category ids above; add alsoIn: ['silk'] to list a piece under a second one
     collection: 'collection-2027',
     price: 115,
     comingSoon: true,
@@ -54,7 +52,7 @@ const PRODUCTS = [
     slug: 'ran',
     name: 'Ran',
     jp: '蘭',
-    category: 'dresses',
+    category: 'silk',
     collection: 'collection-2027',
     price: 115,
     comingSoon: true,
@@ -79,7 +77,7 @@ const PRODUCTS = [
     slug: 'ume',
     name: 'Ume',
     jp: '梅',
-    category: 'dresses',
+    category: 'silk',
     collection: 'collection-2027',
     price: 115,
     comingSoon: true,
@@ -104,7 +102,7 @@ const PRODUCTS = [
     slug: 'sumire',        // the product page lives at #sumire (letters, digits and hyphens only)
     name: 'Sumire',
     jp: '菫',
-    category: 'dresses',           // one of the category ids above
+    category: 'silk',
     collection: 'collection-2027',
     price: 115,                  // in euros; put // in front of this line to hide the price
     comingSoon: true,              // buy button shows "Coming soon" and cannot be pressed; delete this line to open sales
