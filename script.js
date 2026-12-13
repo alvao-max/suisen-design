@@ -308,7 +308,7 @@ const INFO_PAGES = [
   ] },
   { id: 'privacy', name: 'Privacy', jp: 'プライバシー', blocks: [
     { p: 'This site does not take orders or create accounts yet, and it does not use analytics or advertising trackers.' },
-    ...(NOTIFY_ENDPOINT ? [{ p: 'If you press “Notify me” and leave your email address, it is sent to me through the form service Formspree together with the name of the piece. I use it only to tell you when that piece is available. Write to me on Instagram if you want it removed.' }] : []),
+    ...(NOTIFY_ENDPOINT ? [{ p: 'If you press “Notify me” and leave your email address, it is sent to me through the form service Formspree together with the name of the piece. I use it only to tell you when that piece is available. If you sign up for the first-order offer, your email address is sent to me the same way, and I use it only to send you the code and news about the shop opening. Write to me on Instagram if you want your address removed.' }] : []),
     { p: 'If you put a piece in your bag, that list is saved only in your own browser so it is still there when you come back. It is not sent anywhere.' },
     { p: 'A full privacy policy will be published here before the shop opens for orders.' },
   ] },
@@ -923,6 +923,63 @@ notify.addEventListener('submit', async (e) => {
     notifyNote.textContent = 'That did not go through. Please try again in a moment.';
   }
 });
+
+/* ───────── First-order offer pop-up ─────────
+   Shown once per visitor (remembered in their browser), a few seconds after the intro.
+   Sign-ups go to the same form as "Notify me", marked "First order 10%". */
+(() => {
+  const promo = $('#promo');
+  const KEY = 'suisen-offer';
+  let seen = false;
+  try { seen = Boolean(localStorage.getItem(KEY)); } catch { /* private mode */ }
+  if (!NOTIFY_ENDPOINT || seen) return;
+  const remember = (v) => { try { localStorage.setItem(KEY, v); } catch { /* private mode */ } };
+  const note = $('#promoNote');
+  let lastFocus = null;
+  const close = () => {
+    promo.classList.remove('is-open');
+    document.documentElement.classList.remove('is-promo');
+    setTimeout(() => { promo.hidden = true; }, 600);
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  };
+  const open = () => {
+    // not on top of the menu, bag, search, member area or a zoomed photo
+    if (document.querySelector('.cart.is-open, .search.is-open, .mega.is-open') || !$('#zoom').hidden) { setTimeout(open, 8000); return; }
+    lastFocus = document.activeElement;
+    promo.hidden = false;
+    document.documentElement.classList.add('is-promo');
+    requestAnimationFrame(() => requestAnimationFrame(() => promo.classList.add('is-open')));
+    remember('seen');
+  };
+  setTimeout(open, reduceMotion ? 6000 : 9000);
+  $('#promoClose').addEventListener('click', close);
+  $('#promoNo').addEventListener('click', close);
+  promo.addEventListener('click', (e) => { if (e.target === promo) close(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !promo.hidden) close(); });
+  $('#promoForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = $('#promoEmail').value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { note.textContent = 'Please enter a valid email address.'; return; }
+    $('#promoSend').disabled = true;
+    note.textContent = 'Sending…';
+    try {
+      const res = await fetch(NOTIFY_ENDPOINT, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, list: 'First order 10%', _subject: 'First order 10%: new sign-up' }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      remember('joined');
+      $('#promoFields').hidden = true;
+      $('#promoTitle').textContent = 'Thank you';
+      $('#promoText').textContent = 'You are on the list. Your 10% code will arrive by email when the shop opens.';
+      note.textContent = '';
+    } catch {
+      $('#promoSend').disabled = false;
+      note.textContent = 'That did not go through. Please try again in a moment.';
+    }
+  });
+})();
 
 const addToBag = () => {
   const pr = state.product;

@@ -443,6 +443,28 @@ main.is-leaving > .view { opacity: 0; }
 .newin__head { display: flex; align-items: flex-end; align-items: last baseline; justify-content: space-between; gap: 1rem; padding: 0 var(--pad); margin-bottom: clamp(1rem, 2vw, 1.5rem); }
 .newin__title { font-weight: 500; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; }
 .btn:disabled { cursor: default; pointer-events: none; }
+/* ───────────── First-order offer ───────────── */
+.promo { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; padding: 1.25rem; background: rgba(26, 24, 23, 0); transition: background .7s ease; overflow-y: auto; }
+.promo[hidden] { display: none; }
+.promo.is-open { background: rgba(26, 24, 23, .42); }
+.promo__card { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); width: min(100%, 46rem); background: var(--white); opacity: 0; transform: translateY(1.25rem); transition: opacity .7s var(--ease), transform .9s var(--ease); }
+.promo.is-open .promo__card { opacity: 1; transform: none; }
+.promo__media { background: var(--photo); min-height: 26rem; }
+.promo__media img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
+.promo__body { display: grid; align-content: center; gap: 1.1rem; padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3.5vw, 2.75rem); }
+.promo__body .jp { margin-bottom: 0; }
+.promo__title { font-weight: 400; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; }
+.promo__text { font-size: .9rem; line-height: 1.75; color: #4b4643; }
+.promo__fields { display: grid; gap: 1.1rem; justify-items: start; margin-top: .4rem; }
+.promo__fields[hidden] { display: none; }
+.promo__fields .field, .promo__fields .btn { width: 100%; }
+.promo__note { font-size: .82rem; color: var(--muted); min-height: 1.4em; }
+.promo__close { position: absolute; top: .6rem; right: .6rem; z-index: 1; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; color: var(--ink); }
+@media (max-width: 640px) {
+  .promo__card { grid-template-columns: 1fr; }
+  .promo__media { display: none; }
+  .promo__body { padding: 3rem 1.5rem 2rem; }
+}
 .notify { display: grid; gap: 1rem; margin-top: 1.5rem; }
 .notify[hidden] { display: none; }
 .notify__intro { font-size: .9rem; line-height: 1.7; color: #4b4643; }

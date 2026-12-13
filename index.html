@@ -55,6 +55,25 @@
   </header>
 
   <!-- Product photo zoom -->
+  <!-- First-order offer: shown once to new visitors, a few seconds after the intro -->
+  <div class="promo" id="promo" role="dialog" aria-modal="true" aria-labelledby="promoTitle" hidden>
+    <div class="promo__card">
+      <button class="promo__close" type="button" id="promoClose" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="promo__media"><img src="assets/img/hero-seated.webp" alt="" loading="lazy"></div>
+      <form class="promo__body" id="promoForm" novalidate>
+        <p class="jp" lang="ja">ようこそ</p>
+        <h2 class="promo__title" id="promoTitle">10% off your first order</h2>
+        <p class="promo__text" id="promoText">Leave your email and I will send you a code for 10% off your first order when the shop opens.</p>
+        <div class="promo__fields" id="promoFields">
+          <label class="field"><span>Email</span><input type="email" name="email" id="promoEmail" autocomplete="email" inputmode="email" required></label>
+          <button class="btn btn--solid btn--full" type="submit" id="promoSend"><span>Get 10% off</span></button>
+          <button class="link link--underlined" type="button" id="promoNo">No thanks</button>
+        </div>
+        <p class="promo__note" id="promoNote" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
   <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Enlarged product photo" hidden>
     <img id="zoomImg" alt="" draggable="false">
     <button class="zoom__btn zoom__close" type="button" id="zoomClose" aria-label="Close">
