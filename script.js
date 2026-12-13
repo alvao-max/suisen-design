@@ -126,31 +126,6 @@ const PRODUCTS = [
     ],
   },
   {
-    slug: 'ran',
-    name: 'Ran',
-    jp: '蘭',
-    category: 'silk-modal',
-    collection: 'collection-2027',
-    price: 111,
-    comingSoon: true,
-    sizes: ['S', 'M', 'L'],
-    description: 'A satin slip mini with a soft cowl neckline on fine straps. From behind, the straps cross to a single bar above a low draped open back.',
-    details: [
-      { title: 'Details', text: 'Cowl neckline · Fine shoulder straps · Low draped open back with strap detail · Flared mini hem.' },
-    ],
-    colors: [
-      {
-        id: 'champagne',
-        name: 'Champagne',
-        hex: '#d9c3ab',
-        images: [
-          { src: 'assets/img/ran-champagne-front.webp', alt: 'Ran dress in Champagne, front' },
-          { src: 'assets/img/ran-champagne-back.webp', alt: 'Ran dress in Champagne, open back' },
-        ],
-      },
-    ],
-  },
-  {
     slug: 'aoi',
     name: 'Aoi',
     jp: '葵',
