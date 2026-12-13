@@ -24,56 +24,6 @@ const COLLECTIONS = [
 
 const PRODUCTS = [
   {
-    slug: 'hasu',
-    name: 'Hasu',
-    jp: '蓮',
-    category: 'knit',              // one of the category ids above; add alsoIn: ['silk-modal'] to list a piece under a second one
-    collection: 'collection-2027',
-    price: 115,
-    comingSoon: true,
-    sizes: ['S', 'M', 'L'],
-    description: 'A fine rib-knit maxi with a deep V neckline and a close, floor-length line. From behind, wide straps cross over an open keyhole back.',
-    details: [
-      { title: 'Details', text: 'Fine rib knit · Deep V neckline · Crossed straps over an open back · Floor length.' },
-    ],
-    colors: [
-      {
-        id: 'ivory',
-        name: 'Ivory',
-        hex: '#e3d3b8',
-        images: [
-          { src: 'assets/img/hasu-ivory-front.webp', alt: 'Hasu knit dress in Ivory, front' },
-          { src: 'assets/img/hasu-ivory-back.webp', alt: 'Hasu knit dress in Ivory, crossed open back' },
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'ran',
-    name: 'Ran',
-    jp: '蘭',
-    category: 'silk-modal',
-    collection: 'collection-2027',
-    price: 115,
-    comingSoon: true,
-    sizes: ['S', 'M', 'L'],
-    description: 'A satin slip mini with a soft cowl neckline on fine straps. From behind, the straps cross to a single bar above a low draped open back.',
-    details: [
-      { title: 'Details', text: 'Cowl neckline · Fine shoulder straps · Low draped open back with strap detail · Flared mini hem.' },
-    ],
-    colors: [
-      {
-        id: 'champagne',
-        name: 'Champagne',
-        hex: '#d9c3ab',
-        images: [
-          { src: 'assets/img/ran-champagne-front.webp', alt: 'Ran dress in Champagne, front' },
-          { src: 'assets/img/ran-champagne-back.webp', alt: 'Ran dress in Champagne, open back' },
-        ],
-      },
-    ],
-  },
-  {
     slug: 'ume',
     name: 'Ume',
     jp: '梅',
@@ -120,6 +70,56 @@ const PRODUCTS = [
         images: [
           { src: 'assets/img/dress-bordeaux-front.webp', alt: 'Sumire dress in Bordeaux, front' },
           { src: 'assets/img/dress-bordeaux-back.webp', alt: 'Sumire dress in Bordeaux, open back' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'hasu',
+    name: 'Hasu',
+    jp: '蓮',
+    category: 'knit',              // one of the category ids above; add alsoIn: ['silk-modal'] to list a piece under a second one
+    collection: 'collection-2027',
+    price: 115,
+    comingSoon: true,
+    sizes: ['S', 'M', 'L'],
+    description: 'A fine rib-knit maxi with a deep V neckline and a close, floor-length line. From behind, wide straps cross over an open keyhole back.',
+    details: [
+      { title: 'Details', text: 'Fine rib knit · Deep V neckline · Crossed straps over an open back · Floor length.' },
+    ],
+    colors: [
+      {
+        id: 'ivory',
+        name: 'Ivory',
+        hex: '#e3d3b8',
+        images: [
+          { src: 'assets/img/hasu-ivory-front.webp', alt: 'Hasu knit dress in Ivory, front' },
+          { src: 'assets/img/hasu-ivory-back.webp', alt: 'Hasu knit dress in Ivory, crossed open back' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ran',
+    name: 'Ran',
+    jp: '蘭',
+    category: 'silk-modal',
+    collection: 'collection-2027',
+    price: 115,
+    comingSoon: true,
+    sizes: ['S', 'M', 'L'],
+    description: 'A satin slip mini with a soft cowl neckline on fine straps. From behind, the straps cross to a single bar above a low draped open back.',
+    details: [
+      { title: 'Details', text: 'Cowl neckline · Fine shoulder straps · Low draped open back with strap detail · Flared mini hem.' },
+    ],
+    colors: [
+      {
+        id: 'champagne',
+        name: 'Champagne',
+        hex: '#d9c3ab',
+        images: [
+          { src: 'assets/img/ran-champagne-front.webp', alt: 'Ran dress in Champagne, front' },
+          { src: 'assets/img/ran-champagne-back.webp', alt: 'Ran dress in Champagne, open back' },
         ],
       },
     ],
