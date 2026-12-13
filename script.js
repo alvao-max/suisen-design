@@ -76,6 +76,30 @@ const PRODUCTS = [
     ],
   },
   {
+    slug: 'kiku',
+    name: 'Kiku',
+    jp: '菊',
+    category: 'knit',
+    collection: 'collection-2027',
+    price: 111,
+    comingSoon: true,
+    sizes: ['S', 'M', 'L'],
+    description: 'A sleeveless knitted column dress with a high round neck. A row of buttons runs down the front between small keyhole openings, and a high slit opens the skirt at one side.',
+    details: [
+      { title: 'Details', text: 'Open-work knit · High round neck · Buttoned keyhole front · High side slit · Midi length.' },
+    ],
+    colors: [
+      {
+        id: 'black',
+        name: 'Black',
+        hex: '#1b1917',
+        images: [
+          { src: 'assets/img/kiku-black-front.webp', alt: 'Kiku dress in Black, front' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'hasu',
     name: 'Hasu',
     jp: '蓮',
