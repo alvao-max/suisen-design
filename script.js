@@ -49,29 +49,6 @@ const PRODUCTS = [
     ],
   },
   {
-    slug: 'mori',
-    name: 'Mori',
-    jp: '森',                      // Japanese word shown above the name (optional)
-    category: 'dresses',
-    collection: 'collection-2027',   // one of the collection ids above (optional)
-    comingSoon: true,
-    sizes: ['S', 'M', 'L'],
-    description: 'A satin mini with a deep plunging neckline that falls into soft drapes at the waist, short cap sleeves and an asymmetric hem.',
-    details: [
-      { title: 'Details', text: 'Deep V neckline · Draped front · Cap sleeves · Asymmetric mini hem.' },
-    ],
-    colors: [
-      {
-        id: 'plum',
-        name: 'Plum',
-        hex: '#5c3a45',
-        images: [
-          { src: 'assets/img/drape-dress-plum-front.webp', alt: 'Mori dress in Plum, front' },
-        ],
-      },
-    ],
-  },
-  {
     slug: 'yoru',          // the product page lives at #yoru (letters, digits and hyphens only)
     name: 'Yoru',
     jp: '夜',
@@ -132,7 +109,7 @@ const cardHTML = (pr, i) => {
         <img src="${imgs[0].src}" alt="${esc(imgs[0].alt)}">
         ${imgs[1] ? `<img src="${imgs[1].src}" alt="">` : ''}
       </div>
-      <div class="card__info"><span class="card__name">${esc(pr.name)}</span>${pr.price != null ? `<span class="card__price">${money(pr.price)}</span>` : ''}<span class="card__view">View</span></div>
+      <div class="card__info"><span class="card__name">${esc(pr.name)}</span>${pr.price != null ? `<span class="card__price">${money(pr.price)}</span>` : ''}</div>
     </a>`;
 };
 const emptyHTML = (listing) => `<div class="mega__empty"><p>Coming soon</p><span>${esc(listing.name)} will arrive with the next pieces.</span></div>`;
