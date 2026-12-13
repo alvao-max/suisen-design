@@ -443,6 +443,14 @@ main.is-leaving > .view { opacity: 0; }
 .newin__head { display: flex; align-items: flex-end; align-items: last baseline; justify-content: space-between; gap: 1rem; padding: 0 var(--pad); margin-bottom: clamp(1rem, 2vw, 1.5rem); }
 .newin__title { font-weight: 500; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; }
 .btn:disabled { cursor: default; pointer-events: none; }
+.notify { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.notify[hidden] { display: none; }
+.notify__intro { font-size: .9rem; line-height: 1.7; color: #4b4643; }
+.notify__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: end; }
+.notify__row .btn { height: 3rem; padding: 0 1.75rem; }
+.notify__note { font-size: .82rem; color: var(--muted); min-height: 1.5em; }
+.notify.is-done .notify__row, .notify.is-done .notify__intro { display: none; }
+.notify.is-done .notify__note { font-size: .9rem; color: var(--ink); }
 .recs { border-top: 1px solid var(--line); }
 .rail { display: flex; gap: clamp(.75rem, 1.5vw, 1.5rem); padding: clamp(1.5rem, 3vw, 2.5rem) var(--pad) clamp(4rem, 8vw, 6rem); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--pad); scrollbar-width: none; overscroll-behavior-x: contain; }
 .rail::-webkit-scrollbar { display: none; }

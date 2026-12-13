@@ -260,6 +260,9 @@ const SHARED_DETAILS = [
 ];
 
 // Shown in the bag when "Checkout" is pressed, until a payment provider is connected.
+// "Notify me": where sign-ups are sent. Paste the Formspree form link here, e.g. 'https://formspree.io/f/abcdwxyz'.
+// While this is empty the buttons keep saying "Coming soon" and no email field is shown, so no address is ever lost.
+const NOTIFY_ENDPOINT = '';
 const CHECKOUT_MESSAGE = 'Online checkout is opening soon. To order now, message us on Instagram @suisen_design.';
 
 /* ───────── Helpers ───────── */
@@ -305,6 +308,7 @@ const INFO_PAGES = [
   ] },
   { id: 'privacy', name: 'Privacy', jp: 'プライバシー', blocks: [
     { p: 'This site does not take orders or create accounts yet, and it does not use analytics or advertising trackers.' },
+    ...(NOTIFY_ENDPOINT ? [{ p: 'If you press “Notify me” and leave your email address, it is sent to me through the form service Formspree together with the name of the piece. I use it only to tell you when that piece is available. Write to me on Instagram if you want it removed.' }] : []),
     { p: 'If you put a piece in your bag, that list is saved only in your own browser so it is still there when you come back. It is not sent anywhere.' },
     { p: 'A full privacy policy will be published here before the shop opens for orders.' },
   ] },
@@ -604,10 +608,11 @@ const updateAddLabel = () => {
   const pr = state.product;
   if (!pr) return;
   const soon = Boolean(pr.comingSoon);
-  addBtn.disabled = soon;
-  $('#buybarBtn').disabled = soon;
-  addLabel.textContent = soon ? 'Coming soon' : state.size ? ['Add to bag', priceText(pr)].filter(Boolean).join(' — ') : 'Select a size';
-  $('#buybarLabel').textContent = soon ? 'Coming soon' : state.size ? 'Add to bag' : 'Select size';
+  const soonLabel = NOTIFY_ENDPOINT ? 'Notify me' : 'Coming soon';
+  addBtn.disabled = soon && !NOTIFY_ENDPOINT;
+  $('#buybarBtn').disabled = soon && !NOTIFY_ENDPOINT;
+  addLabel.textContent = soon ? soonLabel : state.size ? ['Add to bag', priceText(pr)].filter(Boolean).join(' — ') : 'Select a size';
+  $('#buybarLabel').textContent = soon ? soonLabel : state.size ? 'Add to bag' : 'Select size';
   $('#buybarName').textContent = pr.name;
   $('#buybarMeta').textContent = [state.color.name, state.size, priceText(pr)].filter(Boolean).join(' · ');
 };
@@ -664,6 +669,7 @@ const renderProduct = (pr) => {
     swatches.append(b);
   });
 
+  resetNotify();
   sizes.innerHTML = '';
   sizes.closest('.option').hidden = pr.sizes.length === 0;
   pr.sizes.forEach((s) => {
@@ -885,9 +891,43 @@ cartBody.addEventListener('click', (e) => {
   renderBag();
 });
 
+/* ───────── Notify me (pieces that are not on sale yet) ───────── */
+const notify = $('#notify');
+const notifyNote = $('#notifyNote');
+const resetNotify = () => { notify.hidden = true; notify.classList.remove('is-done'); notify.reset(); notifyNote.textContent = ''; $('#notifySend').disabled = false; };
+const openNotify = () => {
+  const pr = state.product;
+  $('#notifyIntro').textContent = `Leave your email and I will write to you when ${pr.name} is available.`;
+  notify.hidden = false;
+  notify.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+  $('#notifyEmail').focus({ preventScroll: true });
+};
+notify.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const pr = state.product;
+  const email = $('#notifyEmail').value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { notifyNote.textContent = 'Please enter a valid email address.'; return; }
+  $('#notifySend').disabled = true;
+  notifyNote.textContent = 'Sending…';
+  try {
+    const res = await fetch(NOTIFY_ENDPOINT, {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, piece: pr.name, colour: state.color.name, size: state.size || '', _subject: `Notify me: ${pr.name}` }),
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    notify.classList.add('is-done');
+    notifyNote.textContent = `Thank you. I will email you when ${pr.name} is available.`;
+  } catch {
+    $('#notifySend').disabled = false;
+    notifyNote.textContent = 'That did not go through. Please try again in a moment.';
+  }
+});
+
 const addToBag = () => {
   const pr = state.product;
-  if (!pr || pr.comingSoon) return;
+  if (!pr) return;
+  if (pr.comingSoon) { if (NOTIFY_ENDPOINT) openNotify(); return; }
   if (!state.size) {
     sizeHint.textContent = 'Please choose a size';
     if (carousel.matches) sizes.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });

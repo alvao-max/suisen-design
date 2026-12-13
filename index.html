@@ -259,6 +259,14 @@
 
         <div class="reveal">
           <button class="btn btn--solid btn--full" type="button" id="addToBag"><span id="addLabel">Select a size</span></button>
+          <form class="notify" id="notify" hidden novalidate>
+            <p class="notify__intro" id="notifyIntro"></p>
+            <div class="notify__row">
+              <label class="field"><span>Email</span><input type="email" name="email" id="notifyEmail" autocomplete="email" inputmode="email" required></label>
+              <button class="btn btn--solid" type="submit" id="notifySend"><span>Send</span></button>
+            </div>
+            <p class="notify__note" id="notifyNote" aria-live="polite"></p>
+          </form>
         </div>
 
         <div class="details reveal" id="pDetails"></div>
