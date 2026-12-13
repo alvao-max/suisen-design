@@ -398,20 +398,6 @@ onFrame();
 
 /* ───────── Home: New in ───────── */
 $('#homeGrid').innerHTML = PRODUCTS.map(cardHTML).join(''); // two in view at a time; the arrows (or a swipe) bring the next ones
-// Home: one tile per category, pictured by its first piece. Categories without pieces yet are left out.
-(() => {
-  const tiles = CATEGORIES.map((c) => ({ c, pr: productsIn(c.id)[0] })).filter((t) => t.pr);
-  $('#homeCatsSection').hidden = tiles.length === 0;
-  $('#homeCats').style.setProperty('--n', tiles.length);
-  $('#homeCats').innerHTML = tiles.map(({ c, pr }) => {
-    const img = pr.colors[0].images[0];
-    return `
-    <a class="cat" href="#${c.id}">
-      <div class="frame frame--product"><img src="${img.src}" alt="" loading="lazy"></div>
-      <span class="cat__label"><span class="jp" lang="ja">${esc(c.jp)}</span><span class="cat__name">${esc(c.name)}</span></span>
-    </a>`;
-  }).join('');
-})();
 (() => {
   const track = $('#homeGrid'), prev = $('#duoPrev'), next = $('#duoNext');
   const step = () => { // one card plus the gap
