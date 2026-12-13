@@ -262,7 +262,7 @@ const SHARED_DETAILS = [
 // Shown in the bag when "Checkout" is pressed, until a payment provider is connected.
 // "Notify me": where sign-ups are sent. Paste the Formspree form link here, e.g. 'https://formspree.io/f/abcdwxyz'.
 // While this is empty the buttons keep saying "Coming soon" and no email field is shown, so no address is ever lost.
-const NOTIFY_ENDPOINT = '';
+const NOTIFY_ENDPOINT = 'https://formspree.io/f/xbgyoype';
 const CHECKOUT_MESSAGE = 'Online checkout is opening soon. To order now, message us on Instagram @suisen_design.';
 
 /* ───────── Helpers ───────── */
