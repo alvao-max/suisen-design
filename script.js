@@ -143,8 +143,8 @@ const PRODUCTS = [
         name: 'Pearl',
         hex: '#ece6da',
         images: [
-          { src: 'assets/img/tsubaki-pearl-back-2.webp', alt: 'Tsubaki dress, low open back with fine crossed straps' },
-          { src: 'assets/img/tsubaki-pearl-front.webp', alt: 'Tsubaki dress in Pearl, front' },
+          { src: 'assets/img/tsubaki-pearl-back-3.webp', alt: 'Tsubaki dress, low open back with fine crossed straps' },
+          { src: 'assets/img/tsubaki-pearl-front-2.webp', alt: 'Tsubaki dress in Pearl, front' },
         ],
       },
     ],
