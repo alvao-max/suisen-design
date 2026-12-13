@@ -151,6 +151,31 @@ const PRODUCTS = [
     ],
   },
   {
+    slug: 'suzuran',
+    name: 'Suzuran',
+    jp: '鈴蘭',
+    category: 'bamboo',
+    collection: 'collection-2027',
+    price: 111,
+    comingSoon: true,
+    sizes: ['S', 'M', 'L'],
+    description: 'A close-fitting halter midi with a deep V neckline. From behind, a single strap runs down the bare back to a low scooped waist, and a slit opens the hem.',
+    details: [
+      { title: 'Details', text: 'Halter neck · Deep V neckline · Open back with centre strap · Back slit · Midi length.' },
+    ],
+    colors: [
+      {
+        id: 'white',
+        name: 'White',
+        hex: '#f1ece3',
+        images: [
+          { src: 'assets/img/suzuran-white-front.webp', alt: 'Suzuran dress in White, front' },
+          { src: 'assets/img/suzuran-white-back.webp', alt: 'Suzuran dress in White, open back' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'aoi',
     name: 'Aoi',
     jp: '葵',
