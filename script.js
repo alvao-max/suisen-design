@@ -25,6 +25,30 @@ const COLLECTIONS = [
 
 const PRODUCTS = [
   {
+    slug: 'tsuki',
+    name: 'Tsuki',
+    jp: '月',
+    category: 'dresses',
+    collection: 'collection-2027',
+    comingSoon: true,
+    sizes: ['S', 'M', 'L'],
+    description: 'A satin mini with a high boat neckline and short cap sleeves. From the front, covered and clean. From behind, a deep scooped open back.',
+    details: [
+      { title: 'Details', text: 'Boat neckline · Cap sleeves · Deep scooped open back · Mini length.' },
+    ],
+    colors: [
+      {
+        id: 'plum',
+        name: 'Plum',
+        hex: '#5c3a45',
+        images: [
+          { src: 'assets/img/tsuki-plum-front.webp', alt: 'Tsuki dress in Plum, front' },
+          { src: 'assets/img/tsuki-plum-back.webp', alt: 'Tsuki dress in Plum, open back' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'mori',
     name: 'Mori',
     jp: '森',                      // Japanese word shown above the name (optional)
