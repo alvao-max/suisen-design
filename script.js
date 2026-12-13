@@ -147,6 +147,28 @@ const PRODUCTS = [
       },
     ],
   },
+  {
+    slug: 'yuri',
+    name: 'Yuri',
+    jp: '百合',
+    category: 'jewellery',
+    comingSoon: true,
+    sizes: [],
+    description: 'A small closed flower bud at the end of a long, fine curved wire. It threads through the ear and sways lightly below the lobe, with a soft brushed finish.',
+    details: [
+      { title: 'Details', text: 'Bud-shaped drop on a long threader wire · Brushed finish · Sold as a pair.' },
+    ],
+    colors: [
+      {
+        id: 'gold',
+        name: 'Gold',
+        hex: '#c9a56a',
+        images: [
+          { src: 'assets/img/yuri-gold-ear.webp', alt: 'Yuri earring in Gold, worn' },
+        ],
+      },
+    ],
+  },
 ];
 
 // The same for every product, shown under its own details.
