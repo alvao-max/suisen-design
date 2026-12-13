@@ -179,6 +179,7 @@ const PRODUCTS = [
         hex: '#9a8a86',
         images: [
           { src: 'assets/img/suzuran-sand-front.webp', alt: 'Suzuran dress in Sand, front' },
+          { src: 'assets/img/suzuran-sand-back.webp', alt: 'Suzuran dress in Sand, open back' },
         ],
       },
     ],
