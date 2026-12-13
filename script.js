@@ -53,7 +53,7 @@ const PRODUCTS = [
     slug: 'sumire',        // the product page lives at #sumire (letters, digits and hyphens only)
     name: 'Sumire',
     jp: '菫',
-    category: 'silk-modal',
+    category: 'bamboo',
     collection: 'collection-2027',
     price: 115,                  // in euros; put // in front of this line to hide the price
     comingSoon: true,              // buy button shows "Coming soon" and cannot be pressed; delete this line to open sales
