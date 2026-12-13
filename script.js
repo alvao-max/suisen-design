@@ -169,6 +169,28 @@ const PRODUCTS = [
       },
     ],
   },
+  {
+    slug: 'koi',
+    name: 'Koi',
+    jp: '鯉',
+    category: 'jewellery',
+    comingSoon: true,
+    sizes: [],
+    description: 'A small koi swimming up the earlobe, with finely engraved fins and a curved, flowing tail. A quiet detail that shows when the hair is tucked back.',
+    details: [
+      { title: 'Details', text: 'Koi-shaped stud · Engraved fin and tail detail · Sold as a pair.' },
+    ],
+    colors: [
+      {
+        id: 'gold',
+        name: 'Gold',
+        hex: '#c9a56a',
+        images: [
+          { src: 'assets/img/koi-gold-ear.webp', alt: 'Koi earring in Gold, worn' },
+        ],
+      },
+    ],
+  },
 ];
 
 // The same for every product, shown under its own details.
