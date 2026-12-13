@@ -50,6 +50,31 @@ const PRODUCTS = [
     ],
   },
   {
+    slug: 'kiku',
+    name: 'Kiku',
+    jp: '菊',
+    category: 'knit',
+    collection: 'collection-2027',
+    price: 111,
+    comingSoon: true,
+    sizes: ['S', 'M', 'L'],
+    description: 'A sleeveless knitted column dress with a high round neck. A row of buttons runs down the front between small keyhole openings, and a high slit opens the skirt at one side. From behind, a racer back frames a teardrop opening.',
+    details: [
+      { title: 'Details', text: 'Open-work knit · High round neck · Buttoned keyhole front · High side slit · Racer back with teardrop opening · Midi length.' },
+    ],
+    colors: [
+      {
+        id: 'black',
+        name: 'Black',
+        hex: '#1b1917',
+        images: [
+          { src: 'assets/img/kiku-black-front.webp', alt: 'Kiku dress in Black, front' },
+          { src: 'assets/img/kiku-black-back.webp', alt: 'Kiku dress in Black, racer back with teardrop opening' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'sumire',        // the product page lives at #sumire (letters, digits and hyphens only)
     name: 'Sumire',
     jp: '菫',
@@ -71,31 +96,6 @@ const PRODUCTS = [
         images: [
           { src: 'assets/img/dress-bordeaux-front.webp', alt: 'Sumire dress in Bordeaux, front' },
           { src: 'assets/img/dress-bordeaux-back.webp', alt: 'Sumire dress in Bordeaux, open back' },
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'kiku',
-    name: 'Kiku',
-    jp: '菊',
-    category: 'knit',
-    collection: 'collection-2027',
-    price: 111,
-    comingSoon: true,
-    sizes: ['S', 'M', 'L'],
-    description: 'A sleeveless knitted column dress with a high round neck. A row of buttons runs down the front between small keyhole openings, and a high slit opens the skirt at one side. From behind, a racer back frames a teardrop opening.',
-    details: [
-      { title: 'Details', text: 'Open-work knit · High round neck · Buttoned keyhole front · High side slit · Racer back with teardrop opening · Midi length.' },
-    ],
-    colors: [
-      {
-        id: 'black',
-        name: 'Black',
-        hex: '#1b1917',
-        images: [
-          { src: 'assets/img/kiku-black-front.webp', alt: 'Kiku dress in Black, front' },
-          { src: 'assets/img/kiku-black-back.webp', alt: 'Kiku dress in Black, racer back with teardrop opening' },
         ],
       },
     ],
