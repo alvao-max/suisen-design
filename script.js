@@ -95,7 +95,6 @@ const PRODUCTS = [
         hex: '#5a2333',
         images: [
           { src: 'assets/img/dress-bordeaux-front.webp', alt: 'Sumire dress in Bordeaux, front' },
-          { src: 'assets/img/dress-bordeaux-back.webp', alt: 'Sumire dress in Bordeaux, open back' },
         ],
       },
     ],
