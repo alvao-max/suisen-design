@@ -134,9 +134,9 @@ const PRODUCTS = [
     price: 111,
     comingSoon: true,
     sizes: ['S', 'M', 'L'],
-    description: 'A bias-cut slip dress with a soft cowl neckline on fine straps. It skims the body and falls to a midi hem that moves as you walk.',
+    description: 'A bias-cut slip dress with a soft cowl neckline on fine straps. It skims the body and falls to a midi hem that moves as you walk. From behind, the fine straps meet in a single line above a low open back.',
     details: [
-      { title: 'Details', text: 'Cowl neckline · Fine shoulder straps · Bias cut · Midi length.' },
+      { title: 'Details', text: 'Cowl neckline · Fine shoulder straps · Low open back · Bias cut · Midi length.' },
     ],
     colors: [
       {
@@ -144,6 +144,7 @@ const PRODUCTS = [
         name: 'Pearl',
         hex: '#ece6da',
         images: [
+          { src: 'assets/img/tsubaki-pearl-back.webp', alt: 'Tsubaki dress, low open back with fine crossed straps' },
           { src: 'assets/img/tsubaki-pearl-front.webp', alt: 'Tsubaki dress in Pearl, front' },
         ],
       },
