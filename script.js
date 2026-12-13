@@ -38,11 +38,11 @@ const PRODUCTS = [
     ],
     colors: [
       {
-        id: 'olive',
-        name: 'Olive',
-        hex: '#7d7a1e',
+        id: 'plum',
+        name: 'Plum',
+        hex: '#5c3a45',
         images: [
-          { src: 'assets/img/drape-dress-olive-front.webp', alt: 'Mori dress in Olive, front' },
+          { src: 'assets/img/drape-dress-plum-front.webp', alt: 'Mori dress in Plum, front' },
         ],
       },
     ],
