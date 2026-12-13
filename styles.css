@@ -208,7 +208,7 @@ html.is-intro, .js body.is-loading { background: var(--cream); }
   .header #megaToggle { display: none; }
 }
 /* Room for every category beside the centred logo; narrower windows fold them under "Shop" */
-@media (min-width: 980px) {
+@media (min-width: 1100px) {
   .hnav__flat { display: block; }
   .hnav__shop { display: none; }
 }
