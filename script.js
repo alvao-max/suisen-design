@@ -336,6 +336,21 @@ const syncRail = () => {
 }));
 $('#recGrid').addEventListener('scroll', syncRail, { passive: true });
 addEventListener('resize', syncRail);
+const syncReviews = () => {
+  const list = $('#reviewsList');
+  const max = list.scrollWidth - list.clientWidth;
+  $('#revPrev').disabled = list.scrollLeft < 4;
+  $('#revNext').disabled = list.scrollLeft > max - 4;
+  $('#revArrows').hidden = max < 4;
+};
+[['#revPrev', -1], ['#revNext', 1]].forEach(([sel, dir]) => $(sel).addEventListener('click', () => {
+  const list = $('#reviewsList');
+  const cards = list.children;
+  const step = cards.length > 1 ? (cards[1].offsetLeft - cards[0].offsetLeft) * 2 : list.clientWidth;
+  list.scrollBy({ left: dir * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}));
+$('#reviewsList').addEventListener('scroll', syncReviews, { passive: true });
+addEventListener('resize', syncReviews);
 
 const NEW_IN = { id: 'new-in', name: 'New in', jp: '新着' };
 const SHOP_NAV = [NEW_IN, ...CATEGORIES];                    // shown in the menu and on listing pages
@@ -712,6 +727,7 @@ const renderProduct = (pr) => {
   $('#recGrid').innerHTML = recs.map(cardHTML).join('');
   $('#recGrid').scrollLeft = 0;
   syncRail();
+  syncReviews();
   renderReviews(pr);
 
   selectColor(pr.colors[0].id, true);
@@ -1162,6 +1178,7 @@ const route = (initial = false) => {
       if (info) renderInfo(info);
       views[kind].hidden = false;
       syncRail();
+  syncReviews();
       document.title = product ? `${product.name} — SUISEN` : listing ? `${listing.name} — SUISEN` : info ? `${info.name} — SUISEN` : kind === 'story' ? 'My story — SUISEN' : HOME_TITLE;
       window.scrollTo({ top: 0, behavior: 'instant' });
       if (kind === 'home' && !document.body.classList.contains('is-loading')) heroTargets.forEach((el) => el.classList.add('is-in'));

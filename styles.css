@@ -486,14 +486,16 @@ main.is-leaving > .view { opacity: 0; }
 .reviews { padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(3.5rem, 7vw, 5.5rem); border-top: 1px solid var(--line); }
 .reviews__side { display: flex; align-items: last baseline; justify-content: space-between; gap: 1.5rem; padding: 0 var(--pad); }
 .reviews__summary { display: flex; align-items: center; gap: .7rem; }
+.reviews__arrows { display: flex; gap: .5rem; margin-left: .8rem; }
+.reviews__arrows[hidden] { display: none; }
 .reviews__avg, .reviews__count { font-size: .66rem; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .reviews__avg { color: var(--ink); }
 .stars { display: inline-flex; gap: .16rem; color: var(--ink); }
 .stars svg { width: .62rem; height: .62rem; }
 .stars--lg svg { width: .7rem; height: .7rem; }
-.reviews__list { display: flex; gap: clamp(1.5rem, 3vw, 3rem); padding: clamp(1.5rem, 3vw, 2.25rem) var(--pad) 0; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--pad); scrollbar-width: none; overscroll-behavior-x: contain; }
+.reviews__list { display: flex; gap: var(--pad); padding: clamp(1.5rem, 3vw, 2.25rem) var(--pad) 0; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--pad); scrollbar-width: none; overscroll-behavior-x: contain; }
 .reviews__list::-webkit-scrollbar { display: none; }
-.review { flex: 0 0 calc((100% - 3 * clamp(1.5rem, 3vw, 3rem)) / 4); min-width: 15rem; display: grid; gap: .6rem; align-content: start; scroll-snap-align: start; }
+.review { flex: 0 0 calc((100% - var(--pad)) / 2); min-width: 0; display: grid; gap: .6rem; align-content: start; scroll-snap-align: start; }
 .review__title { font-size: .66rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
 .review__text { font-size: .76rem; line-height: 1.75; color: #4b4643; }
 .review__meta { margin-top: .2rem; font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
@@ -643,7 +645,8 @@ main.is-leaving > .view { opacity: 0; }
   .hero__overlay { padding-bottom: calc(3.25rem + env(safe-area-inset-bottom)); }
   .hero__dots { bottom: calc(.9rem + env(safe-area-inset-bottom)); }
 
-  .review { flex-basis: 72%; min-width: 0; }
+  .review { flex-basis: 72%; }
+  .reviews__arrows { display: none; }
   /* Shop: edge-to-edge swipe gallery */
   .crumbs { padding-top: 1rem; gap: .5rem; font-size: .62rem; }
   .crumbs .link { padding: .5rem 0; }
