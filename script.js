@@ -1057,6 +1057,7 @@ const updateBar = () => {
   const show = inView.size === 0 && !viewProduct.hidden;
   buybar.classList.toggle('is-visible', show);
   buybar.inert = !show;
+  document.documentElement.classList.toggle('has-buybar', show);
 };
 const barIO = new IntersectionObserver((entries) => {
   entries.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
