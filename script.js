@@ -25,6 +25,31 @@ const COLLECTIONS = [
 
 const PRODUCTS = [
   {
+    slug: 'ran',
+    name: 'Ran',
+    jp: '蘭',
+    category: 'dresses',
+    collection: 'collection-2027',
+    price: 115,
+    comingSoon: true,
+    sizes: ['S', 'M', 'L'],
+    description: 'A satin slip mini with a soft cowl neckline on fine straps. From behind, the straps cross to a single bar above a low draped open back.',
+    details: [
+      { title: 'Details', text: 'Cowl neckline · Fine shoulder straps · Low draped open back with strap detail · Flared mini hem.' },
+    ],
+    colors: [
+      {
+        id: 'champagne',
+        name: 'Champagne',
+        hex: '#d9c3ab',
+        images: [
+          { src: 'assets/img/ran-champagne-front.webp', alt: 'Ran dress in Champagne, front' },
+          { src: 'assets/img/ran-champagne-back.webp', alt: 'Ran dress in Champagne, open back' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'ume',
     name: 'Ume',
     jp: '梅',
@@ -275,7 +300,7 @@ addEventListener('resize', requestFrame);
 onFrame();
 
 /* ───────── Home: New in ───────── */
-$('#homeGrid').innerHTML = PRODUCTS.slice(0, 4).map(cardHTML).join('');
+$('#homeGrid').innerHTML = PRODUCTS.slice(0, 2).map(cardHTML).join(''); // the two newest; the rest are behind "View all"
 
 /* ───────── Product page (one template, filled from PRODUCTS) ───────── */
 const state = { product: null, color: null, size: null, image: 0 };
