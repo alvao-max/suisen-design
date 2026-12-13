@@ -361,6 +361,25 @@ megaCats.innerHTML = `
   const count = l.id === NEW_IN.id ? 0 : productsIn(l.id).length;
   return `<a class="mega__cat" href="#${l.id}" style="--i:${i + 1}">${esc(l.name)}${count ? `<small aria-label="${pieces(count)}">${count}</small>` : ''}</a>`;
 }).join('');
+
+// The same menu, written straight into the header on wide screens
+$('#headerNav').innerHTML = `
+  <div class="hnav__item">
+    <button class="link" type="button" aria-haspopup="true" aria-expanded="false">Collections</button>
+    <div class="hnav__drop">${COLLECTIONS.map((c) => `<a href="#${c.id}">${esc(c.name)}</a>`).join('')}</div>
+  </div>
+  <div class="hnav__item hnav__shop">
+    <button class="link" type="button" aria-haspopup="true" aria-expanded="false">Shop</button>
+    <div class="hnav__drop">${SHOP_NAV.map((l) => `<a href="#${l.id}">${esc(l.name)}</a>`).join('')}</div>
+  </div>` + SHOP_NAV.map((l) => `<a class="link hnav__flat" href="#${l.id}">${esc(l.name)}</a>`).join('');
+$$('.hnav__item').forEach((item) => {
+  const btn = $('button', item);
+  const set = (open) => { item.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); };
+  btn.addEventListener('click', () => { item.classList.remove('is-closed'); set(!item.classList.contains('is-open')); });
+  item.addEventListener('mouseleave', () => { item.classList.remove('is-closed'); set(false); });
+  item.addEventListener('focusout', (e) => { if (!item.contains(e.relatedTarget)) set(false); });
+  $('.hnav__drop', item).addEventListener('click', (e) => { if (e.target.closest('a')) { set(false); item.classList.add('is-closed'); document.activeElement.blur(); } });
+});
 const megaCollToggle = $('#megaCollToggle');
 const megaColl = $('#megaColl');
 const setCollections = (open) => { megaColl.hidden = !open; megaCollToggle.setAttribute('aria-expanded', String(open)); };
