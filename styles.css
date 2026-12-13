@@ -406,7 +406,8 @@ main.is-leaving > .view { opacity: 0; }
 
 .shop__panel { position: sticky; top: calc(var(--header-h) + 2rem); max-width: 34rem; display: grid; gap: 1.75rem; }
 .shop__title { font-weight: 400; font-size: clamp(1.15rem, 1.5vw, 1.45rem); line-height: 1.35; letter-spacing: .12em; text-transform: uppercase; margin-top: -.9rem; }
-.shop__price { font-size: .95rem; margin-top: -1.2rem; }
+.shop__pricerow { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: -1.2rem; }
+.shop__price { font-size: .95rem; }
 .shop__desc { color: #4b4643; }
 
 .option__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .9rem; }
@@ -483,7 +484,7 @@ main.is-leaving > .view { opacity: 0; }
 .rail__arrow:disabled { opacity: .25; pointer-events: none; }
 
 /* ───────────── Reviews (product page) ───────────── */
-.shop__rating { display: block; justify-self: start; align-self: flex-start; text-align: left; margin-top: -1.3rem; padding: .2rem 0; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.shop__rating { display: block; padding: .2rem 0; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .shop__rating[hidden] { display: none; }
 .shop__rating u { text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .shop__rating:hover { color: var(--ink); }
