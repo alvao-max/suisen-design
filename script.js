@@ -650,11 +650,7 @@ const updateAddLabel = () => {
   const soon = Boolean(pr.comingSoon);
   const soonLabel = NOTIFY_ENDPOINT ? 'Notify me' : 'Coming soon';
   addBtn.disabled = soon && !NOTIFY_ENDPOINT;
-  $('#buybarBtn').disabled = soon && !NOTIFY_ENDPOINT;
   addLabel.textContent = soon ? soonLabel : state.size ? ['Add to bag', priceText(pr)].filter(Boolean).join(' — ') : 'Select a size';
-  $('#buybarLabel').textContent = soon ? soonLabel : state.size ? 'Add to bag' : 'Select size';
-  $('#buybarName').textContent = pr.name;
-  $('#buybarMeta').textContent = [state.color.name, state.size, priceText(pr)].filter(Boolean).join(' · ');
 };
 
 let switchTimer;
@@ -1050,21 +1046,6 @@ const addToBag = () => {
 };
 addBtn.addEventListener('click', addToBag);
 
-/* ───────── Sticky buy bar (small screens, product page only) ───────── */
-const buybar = $('#buybar');
-const inView = new Set();
-const updateBar = () => {
-  const show = inView.size === 0 && !viewProduct.hidden;
-  buybar.classList.toggle('is-visible', show);
-  buybar.inert = !show;
-  document.documentElement.classList.toggle('has-buybar', show);
-};
-const barIO = new IntersectionObserver((entries) => {
-  entries.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
-  updateBar();
-}, { rootMargin: '-80px 0px 0px 0px' }); // ignore the strip hidden under the header
-[addBtn, $('.footer')].forEach((el) => barIO.observe(el));
-$('#buybarBtn').addEventListener('click', addToBag);
 
 $('#checkout').addEventListener('click', () => { cartNote.textContent = CHECKOUT_MESSAGE; });
 
@@ -1198,7 +1179,6 @@ const route = (initial = false) => {
     heroSlides.refresh();
     mainEl.classList.remove('is-leaving');
     requestFrame();
-    updateBar();
   };
 
   clearTimeout(routeTimer);
