@@ -205,8 +205,8 @@ const PRODUCTS = [
         name: 'Sand',
         hex: '#9a8a86',
         images: [
-          { src: 'assets/img/suzuran-sand-front.webp', alt: 'Suzuran dress in Sand, front' },
-          { src: 'assets/img/suzuran-sand-back-2.webp', alt: 'Suzuran dress in Sand, open back' },
+          { src: 'assets/img/suzuran-sand-front-2.webp', alt: 'Suzuran dress in Sand, front' },
+          { src: 'assets/img/suzuran-sand-back-3.webp', alt: 'Suzuran dress in Sand, open back' },
           { src: 'assets/img/suzuran-sand-detail-back-3.webp', alt: 'Suzuran dress in Sand worn outdoors, close-up of the open back with centre strap and sheer side panels' },
         ],
       },
