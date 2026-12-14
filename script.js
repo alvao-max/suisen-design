@@ -93,8 +93,8 @@ const PRODUCTS = [
         name: 'Mauve',
         hex: '#5a464a',
         images: [
-          { src: 'assets/img/fuji-mauve-front.webp', alt: 'Fuji dress in Mauve, front' },
-          { src: 'assets/img/fuji-mauve-back.webp', alt: 'Fuji dress in Mauve, open back' },
+          { src: 'assets/img/fuji-mauve-front-2.webp', alt: 'Fuji dress in Mauve, front' },
+          { src: 'assets/img/fuji-mauve-back-2.webp', alt: 'Fuji dress in Mauve, open back' },
         ],
       },
     ],
