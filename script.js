@@ -207,6 +207,7 @@ const PRODUCTS = [
         images: [
           { src: 'assets/img/suzuran-sand-front-2.webp', alt: 'Suzuran dress in Sand, front' },
           { src: 'assets/img/suzuran-sand-back-3.webp', alt: 'Suzuran dress in Sand, open back' },
+          { src: 'assets/img/suzuran-sand-detail-front.webp', alt: 'Suzuran dress in Sand, close-up of the halter V neckline with sheer panel' },
           { src: 'assets/img/suzuran-sand-detail-back-3.webp', alt: 'Suzuran dress in Sand worn outdoors, close-up of the open back with centre strap and sheer side panels' },
         ],
       },
