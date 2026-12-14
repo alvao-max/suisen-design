@@ -39,12 +39,12 @@ const PRODUCTS = [
     ],
     colors: [
       {
-        id: 'plum',
-        name: 'Plum',
+        id: 'mulberry',
+        name: 'Mulberry',
         hex: '#5c3a45',
         images: [
-          { src: 'assets/img/tsuki-plum-front.webp', alt: 'Ume dress in Plum, front' },
-          { src: 'assets/img/tsuki-plum-back.webp', alt: 'Ume dress in Plum, open back' },
+          { src: 'assets/img/tsuki-plum-front.webp', alt: 'Ume dress in Mulberry, front' },
+          { src: 'assets/img/tsuki-plum-back.webp', alt: 'Ume dress in Mulberry, open back' },
         ],
       },
     ],
