@@ -164,6 +164,15 @@ const PRODUCTS = [
     ],
     colors: [
       {
+        id: 'mulberry',
+        name: 'Mulberry',
+        hex: '#5a3230',
+        images: [
+          { src: 'assets/img/tsubaki-mulberry-front.webp', alt: 'Tsubaki dress in Mulberry, front' },
+          { src: 'assets/img/tsubaki-mulberry-back.webp', alt: 'Tsubaki dress in Mulberry, low open back' },
+        ],
+      },
+      {
         id: 'pearl',
         name: 'Pearl',
         hex: '#ece6da',
