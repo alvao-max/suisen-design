@@ -561,7 +561,7 @@ onFrame();
 
 /* ───────── Home: New in ───────── */
 // Home: the newest clothing in rows; jewellery is left out here. The rest is behind "View all".
-$('#homeGrid').innerHTML = PRODUCTS.filter((pr) => pr.category !== 'jewellery').slice(0, 6).map(cardHTML).join('');
+$('#homeGrid').innerHTML = PRODUCTS.filter((pr) => pr.category !== 'jewellery' && pr.slug !== 'sumire').slice(0, 6).map(cardHTML).join('');
 
 /* ───────── Reviews ─────────
    Real customer reviews only. To add one, give the product a list like:
