@@ -383,9 +383,10 @@ $('#reviewsList').addEventListener('scroll', syncReviews, { passive: true });
 addEventListener('resize', syncReviews);
 
 const NEW_IN = { id: 'new-in', name: 'New in', jp: '新着' };
+const VIEW_ALL = { id: 'all', name: 'View all', jp: 'すべて' }; // only in the row of links on listing pages
 const SHOP_NAV = [NEW_IN, ...CATEGORIES];                    // shown in the menu and on listing pages
-const LISTINGS = [NEW_IN, ...COLLECTIONS, ...CATEGORIES];    // every listing page
-const productsIn = (id) => (id === NEW_IN.id ? PRODUCTS : PRODUCTS.filter((pr) => pr.category === id || pr.collection === id || (pr.alsoIn || []).includes(id)));
+const LISTINGS = [NEW_IN, ...COLLECTIONS, ...CATEGORIES, VIEW_ALL];    // every listing page
+const productsIn = (id) => (id === NEW_IN.id || id === VIEW_ALL.id ? PRODUCTS : PRODUCTS.filter((pr) => pr.category === id || pr.collection === id || (pr.alsoIn || []).includes(id)));
 const productBySlug = (slug) => PRODUCTS.find((pr) => pr.slug === slug);
 const categoryOf = (pr) => CATEGORIES.find((c) => c.id === pr.category);
 
@@ -802,7 +803,7 @@ const setCollections = (open) => { megaColl.hidden = !open; megaCollToggle.setAt
 megaCollToggle.addEventListener('click', () => setCollections(megaColl.hidden));
 
 /* ───────── Listing pages: New in + one per category ───────── */
-$('#catNav').innerHTML = SHOP_NAV.map((l) => `<a class="link" href="#${l.id}" data-cat="${l.id}">${esc(l.name)}</a>`).join('');
+$('#catNav').innerHTML = [...SHOP_NAV, VIEW_ALL].map((l) => `<a class="link" href="#${l.id}" data-cat="${l.id}">${esc(l.name)}</a>`).join('');
 const renderListing = (listing) => {
   const items = productsIn(listing.id);
   $('#catCrumb').textContent = listing.name;
