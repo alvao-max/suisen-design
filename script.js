@@ -45,6 +45,9 @@ const PRODUCTS = [
         images: [
           { src: 'assets/img/tsuki-plum-front.webp', alt: 'Ume dress in Mulberry, front' },
           { src: 'assets/img/tsuki-plum-back.webp', alt: 'Ume dress in Mulberry, open back' },
+          { src: 'assets/img/ume-detail-neck.webp', alt: 'Ume dress, close-up of the boat neckline and cap sleeve' },
+          { src: 'assets/img/ume-detail-drape.webp', alt: 'Ume dress, close-up of the draped satin at the waist' },
+          { src: 'assets/img/ume-detail-back.webp', alt: 'Ume dress, close-up of the scooped open back' },
         ],
       },
     ],
