@@ -195,9 +195,9 @@ const PRODUCTS = [
     price: 111,
     comingSoon: true,
     sizes: ['S', 'M', 'L'],
-    description: 'A close-fitting halter midi with a deep V neckline. From behind, a single strap runs down the bare back to a low scooped waist, and a slit opens the hem.',
+    description: 'A close-fitting halter midi with a deep V neckline, softened by a sheer panel at its point. From behind, a single strap runs down the bare back to a low scooped waist framed by sheer panels, and a slit opens the hem.',
     details: [
-      { title: 'Details', text: 'Halter neck · Deep V neckline · Open back with centre strap · Back slit · Midi length.' },
+      { title: 'Details', text: 'Halter neck · Deep V neckline with sheer panel · Open back with centre strap · Sheer side panels at the waist · Back slit · Midi length.' },
     ],
     colors: [
       {
