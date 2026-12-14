@@ -75,6 +75,31 @@ const PRODUCTS = [
     ],
   },
   {
+    slug: 'fuji',
+    name: 'Fuji',
+    jp: '藤',
+    category: 'knit',
+    collection: 'collection-2027',
+    price: 111,
+    comingSoon: true,
+    sizes: ['S', 'M', 'L'],
+    description: 'A fitted rib-knit mini dress with a deep plunging neckline and elbow-length sleeves gathered into ribbed cuffs. From behind, a wide cut-out opens the back from shoulder to waist.',
+    details: [
+      { title: 'Details', text: 'Rib knit · Plunging V neckline · Elbow-length sleeves with ribbed cuffs · Open back cut-out · Mini length.' },
+    ],
+    colors: [
+      {
+        id: 'mauve',
+        name: 'Mauve',
+        hex: '#5a464a',
+        images: [
+          { src: 'assets/img/fuji-mauve-front.webp', alt: 'Fuji dress in Mauve, front' },
+          { src: 'assets/img/fuji-mauve-back.webp', alt: 'Fuji dress in Mauve, open back' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'sumire',        // the product page lives at #sumire (letters, digits and hyphens only)
     name: 'Sumire',
     jp: '菫',
