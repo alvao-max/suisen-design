@@ -19,7 +19,7 @@
   <link rel="preload" href="assets/logo.svg" as="image" type="image/svg+xml">
   <link rel="preload" href="assets/img/hero-video-tall.webp" as="image" media="(max-width: 860px)">
   <link rel="preload" href="assets/img/hero-video-wide.webp" as="image" media="(min-width: 861px)">
-  <link rel="stylesheet" href="styles.css?v=1218j">
+  <link rel="stylesheet" href="styles.css?v=1218k">
   <script>document.documentElement.classList.add('js', 'is-intro');</script>
 </head>
 <body class="is-loading">
@@ -136,7 +136,8 @@
                data-poster-wide="assets/img/hero-video-wide.webp" data-poster-tall="assets/img/hero-video-tall.webp"
                aria-label="Film: a model in a white Suisen dress walks out to a terrace above the sea at sunset"></video>
       </div>
-      <!-- Slide 2: photographs -->
+      <!-- Slide 2: photographs. Parked for now: move this slide and the dots out of the <template> tags to bring them back. -->
+      <template>
       <div class="hero__slide hero__media" data-slide="photo">
         <div class="frame frame--hero">
           <img class="hero__main" src="assets/img/hero-seated.webp" width="1135" height="1386" fetchpriority="low"
@@ -147,14 +148,17 @@
                alt="Flowers seen through sheer plum fabric" data-parallax="0.05">
         </div>
       </div>
+      </template>
       <a class="hero__overlay" href="#new-in">
         <h1 class="hero__label reveal" style="--d:.6s">Elegant, intentional, feminine designs</h1>
         <span class="hero__cta reveal" style="--d:.9s">Shop new in</span>
       </a>
+      <template>
       <div class="hero__dots" id="heroDots" role="group" aria-label="Hero slides">
         <button type="button" class="is-active" aria-label="Show film" aria-pressed="true"><i></i></button>
         <button type="button" aria-label="Show photographs" aria-pressed="false"><i></i></button>
       </div>
+      </template>
     </section>
 
     <!-- New in -->
@@ -421,6 +425,6 @@
     </div>
   </aside>
 
-  <script src="script.js?v=1218j" defer></script>
+  <script src="script.js?v=1218k" defer></script>
 </body>
 </html>
