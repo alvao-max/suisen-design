@@ -1298,3 +1298,20 @@ $('#year').textContent = new Date().getFullYear();
   addEventListener('hashchange', close);
   addEventListener('resize', () => { if (!zoom.hidden && zoomed) fit(); });
 })();
+
+/* Take the hidden header out of the page after it slides away; slide it back in when it returns */
+(() => {
+  const h = document.querySelector('.header');
+  if (!h) return;
+  let timer;
+  new MutationObserver(() => {
+    const hidden = h.classList.contains('is-hidden');
+    if (hidden && !timer && !h.classList.contains('is-gone')) {
+      timer = setTimeout(() => { timer = 0; if (h.classList.contains('is-hidden')) h.classList.add('is-gone'); }, 850);
+    } else if (!hidden) {
+      clearTimeout(timer); timer = 0;
+      if (h.classList.contains('is-gone')) { h.classList.remove('is-gone'); h.classList.add('is-returning'); }
+    }
+  }).observe(h, { attributes: true, attributeFilter: ['class'] });
+  h.addEventListener('animationend', (e) => { if (e.animationName === 'headerIn') h.classList.remove('is-returning'); });
+})();

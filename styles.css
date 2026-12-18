@@ -728,3 +728,8 @@ main.is-leaving > .view { opacity: 0; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .frame img[data-parallax] { transform: none; }
 }
+
+/* Hidden header leaves the page entirely once it has slid away, so nothing taupe sits at the top edge for the phone's status strip to pick up */
+.header.is-gone { display: none; }
+.header.is-returning { animation: headerIn .8s var(--ease) both; }
+@keyframes headerIn { from { transform: translateY(-100%); } to { transform: none; } }
