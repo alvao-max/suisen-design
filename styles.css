@@ -201,7 +201,7 @@ html:not(.js) .intro { display: none; }
 .js .is-loading .header { opacity: 0; visibility: hidden; }
 html.is-intro, .js body.is-loading { background: var(--cream); }
 /* Hidden on the way down: fully gone, so the phone's status strip shows the page through it instead of a taupe band */
-.header.is-hidden { transform: translateY(-100%); visibility: hidden; transition: transform .8s var(--ease), opacity 1s ease .2s, background-color .5s ease, visibility 0s .8s; }
+.header.is-hidden { transform: translateY(-100%); visibility: hidden; transition: transform .35s ease-in, opacity 1s ease .2s, background-color .5s ease, visibility 0s .35s; }
 .header__logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: block; width: 8rem; padding: .6rem 0; }
 /* Wide screens: the menu sits in the header instead of behind the burger */
 .header__nav { display: none; align-items: center; gap: clamp(1rem, 1.7vw, 1.75rem); height: 100%; padding-left: .6rem; }
@@ -731,5 +731,5 @@ main.is-leaving > .view { opacity: 0; }
 
 /* Hidden header leaves the page entirely once it has slid away, so nothing taupe sits at the top edge for the phone's status strip to pick up */
 .header.is-gone { display: none; }
-.header.is-returning { animation: headerIn .8s var(--ease) both; }
+.header.is-returning { animation: headerIn .45s var(--ease) both; }
 @keyframes headerIn { from { transform: translateY(-100%); } to { transform: none; } }

@@ -1307,7 +1307,7 @@ $('#year').textContent = new Date().getFullYear();
   new MutationObserver(() => {
     const hidden = h.classList.contains('is-hidden');
     if (hidden && !timer && !h.classList.contains('is-gone')) {
-      timer = setTimeout(() => { timer = 0; if (h.classList.contains('is-hidden')) h.classList.add('is-gone'); }, 850);
+      timer = setTimeout(() => { timer = 0; if (h.classList.contains('is-hidden')) h.classList.add('is-gone'); }, 360);
     } else if (!hidden) {
       clearTimeout(timer); timer = 0;
       if (h.classList.contains('is-gone')) { h.classList.remove('is-gone'); h.classList.add('is-returning'); }
