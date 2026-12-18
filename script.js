@@ -186,6 +186,7 @@ const PRODUCTS = [
       },
     ],
   },
+  /* Suzuran: taken off the shop for now. Remove this comment pair to bring it back.
   {
     slug: 'suzuran',
     name: 'Suzuran',
@@ -213,6 +214,7 @@ const PRODUCTS = [
       },
     ],
   },
+  */
   {
     slug: 'aoi',
     name: 'Aoi',
