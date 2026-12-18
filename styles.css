@@ -638,7 +638,7 @@ main.is-leaving > .view { opacity: 0; }
   body { font-size: .9rem; }
   .header { padding-left: max(calc(var(--pad) - .7rem), env(safe-area-inset-left)); padding-right: max(calc(var(--pad) - .7rem), env(safe-area-inset-right)); gap: .35rem; }
   /* Phones: large logo on the left, icons then the menu button on the right */
-  .header__logo { position: static; transform: none; order: 0; width: 8.6rem; margin-left: .7rem; padding: .4rem 0; }
+  .header__logo { position: static; transform: none; order: 0; width: 9.8rem; margin-left: .7rem; padding: .3rem 0; }
   .header__actions { order: 1; }
   #megaToggle { order: 2; }
   .header__actions .iconbtn { width: 2.4rem; }
