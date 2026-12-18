@@ -161,6 +161,13 @@ em { font-style: normal; font-weight: 500; }
 .js .reveal-frame.is-in img:not([data-parallax]) { transform: none; }
 .js .reveal-frame img[data-parallax] { transition: clip-path 1.6s var(--ease-io) var(--d, 0s); }
 
+/* No scroll animations: everything below the hero is simply there. (The hero keeps its entrance after the intro.) */
+.js .reveal:not(.hero .reveal) { opacity: 1; transform: none; transition: none; }
+.js .wi:not(.hero .wi) { transform: none; transition: none; }
+.js .reveal-frame:not(.hero .reveal-frame) { background: var(--photo); transition: none; }
+.js .reveal-frame:not(.hero .reveal-frame) img { clip-path: none; transition: none; }
+.js .reveal-frame:not(.hero .reveal-frame) img:not([data-parallax]) { transform: none; }
+
 /* ───────────── Intro ───────────── */
 .intro {
   /* absolute, not fixed: mobile Safari colours its bottom bar from fixed layers that touch the screen edge */
