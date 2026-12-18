@@ -24,10 +24,10 @@
 /* ───────────── Base ───────────── */
 *, *::before, *::after { box-sizing: border-box; }
 /* The space past the end of the page (under the footer, behind the phone's browser bar) takes the html colour. */
-html { background: var(--white); scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
+html { background: var(--taupe); scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--white); /* white page base: the phone's status strip takes its colour from here once the header is hidden */
+  background: var(--taupe); /* page base: the phone's status strip takes its colour from here; turns white once the header is gone (.is-bare) */
   color: var(--ink);
   font-family: var(--sans);
   font-weight: 400;
@@ -733,3 +733,4 @@ main.is-leaving > .view { opacity: 0; }
 .header.is-gone { display: none; }
 .header.is-returning { animation: headerIn .45s var(--ease) both; }
 @keyframes headerIn { from { transform: translateY(-100%); } to { transform: none; } }
+html.is-bare, html.is-bare body { background: var(--white); }

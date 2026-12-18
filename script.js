@@ -1307,9 +1307,10 @@ $('#year').textContent = new Date().getFullYear();
   new MutationObserver(() => {
     const hidden = h.classList.contains('is-hidden');
     if (hidden && !timer && !h.classList.contains('is-gone')) {
-      timer = setTimeout(() => { timer = 0; if (h.classList.contains('is-hidden')) h.classList.add('is-gone'); }, 360);
+      timer = setTimeout(() => { timer = 0; if (h.classList.contains('is-hidden')) { h.classList.add('is-gone'); document.documentElement.classList.add('is-bare'); } }, 360);
     } else if (!hidden) {
       clearTimeout(timer); timer = 0;
+      document.documentElement.classList.remove('is-bare');
       if (h.classList.contains('is-gone')) { h.classList.remove('is-gone'); h.classList.add('is-returning'); }
     }
   }).observe(h, { attributes: true, attributeFilter: ['class'] });
