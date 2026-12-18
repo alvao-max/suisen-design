@@ -536,6 +536,19 @@ main.is-leaving > .view { opacity: 0; }
 .story--page .story__media .frame { aspect-ratio: 863 / 799; max-width: none; }
 .story__text > p.story__sign { font-size: .72rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
 .story__sign span { display: block; margin-top: .35rem; font-weight: 400; letter-spacing: .18em; color: var(--muted); }
+/* About / My story page: pictures alternate with an indented column of text */
+.about { padding-top: clamp(1rem, 3vw, 2rem); }
+.about__img { margin: 0 var(--pad); }
+.about__img--bleed { margin: 0; }
+.about__img .frame { aspect-ratio: 16 / 8; }
+.about__img .frame img { object-position: 50% 35%; }
+.about__block { display: grid; gap: 1.4rem; justify-items: start; padding: clamp(3.5rem, 8vw, 7rem) var(--pad); margin-left: 34%; max-width: 40rem; box-sizing: content-box; }
+.about__title { font-weight: 400; font-size: clamp(1rem, 1.3vw, 1.2rem); letter-spacing: .14em; text-transform: uppercase; margin-bottom: .4rem; }
+.about__block > p.reveal:not(.story__kanji):not(.story__sign) { font-size: .9rem; line-height: 1.9; color: #4b4643; }
+.about__quote { margin: 0; font-size: clamp(1rem, 1.5vw, 1.3rem); font-weight: 300; line-height: 1.8; letter-spacing: .01em; }
+.about__block > p.story__sign { font-size: .72rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); margin-top: .6rem; }
+.about__end { display: grid; gap: 2rem; justify-items: start; padding: 0 var(--pad) clamp(4.5rem, 9vw, 8rem); }
+.about__love { font-size: clamp(1.05rem, 1.5vw, 1.3rem); font-weight: 300; line-height: 1.6; letter-spacing: .04em; }
 .story__title { font-weight: 400; font-size: clamp(1.15rem, 1.5vw, 1.45rem); letter-spacing: .12em; text-transform: uppercase; }
 .story__text .btn { margin-top: .25rem; }
 .jp { font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", var(--sans); font-weight: 300; font-size: .85rem; letter-spacing: .4em; color: var(--taupe); margin-bottom: .55rem; }
@@ -688,6 +701,8 @@ main.is-leaving > .view { opacity: 0; }
   .story { padding: 0 0 4.5rem; }
   .story__text { padding: 0 var(--pad); }
   .story--page { margin-top: 1rem; }
+  .about__img .frame { aspect-ratio: 4 / 3; }
+  .about__block { margin-left: 27%; padding-left: 0; padding-right: var(--pad); max-width: none; box-sizing: border-box; }
   .story__lead { font-size: .95rem; }
 
   .footer { padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }

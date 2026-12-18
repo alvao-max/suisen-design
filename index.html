@@ -20,7 +20,7 @@
   <link rel="preload" href="assets/logo.svg" as="image" type="image/svg+xml">
   <link rel="preload" href="assets/img/hero-video-tall.webp" as="image" media="(max-width: 860px)">
   <link rel="preload" href="assets/img/hero-video-wide.webp" as="image" media="(min-width: 861px)">
-  <link rel="stylesheet" href="styles.css?v=1218a">
+  <link rel="stylesheet" href="styles.css?v=1218b">
   <script>document.documentElement.classList.add('js', 'is-intro'); document.querySelector('meta[name=theme-color]').content = '#fbf8ef'; /* cream while the intro plays */</script>
 </head>
 <body class="is-loading">
@@ -203,24 +203,52 @@
         <a class="link" href="#top">Home</a><span aria-hidden="true">/</span>
         <span aria-current="page">My story</span>
       </nav>
-      <section class="story story--page">
-        <div class="story__media">
-          <div class="frame frame--tall reveal-frame">
-            <img src="assets/img/designer.webp" width="863" height="799" loading="lazy" alt="Alva Oléa Rosenqvist, founder and designer of Suisen, kneeling by a piano in a white pleated dress">
-          </div>
-        </div>
-        <div class="story__text">
+      <article class="about">
+        <figure class="about__img about__img--bleed">
+          <div class="frame reveal-frame"><img src="assets/img/hero-seated.webp" width="1135" height="1386" alt="A model seated in a Suisen dress in warm light"></div>
+        </figure>
+
+        <section class="about__block">
           <p class="story__kanji reveal" lang="ja">水仙</p>
-          <h1 class="story__title reveal">My story</h1>
-          <p class="reveal">My interest in fashion began with the way clothes made me feel. From an early age, I was drawn to the possibility of dressing for different sides of myself. My grandmother, a fashion designer, founded a family company, and I spent much of my childhood in its design office and warehouse. Design was part of my family. There, clothes were something I could wear, and also something someone had imagined.</p>
-          <p class="reveal">Occasionwear fascinates me most. I often know how I want to feel on an evening long before I know what I want to wear. Designing for Suisen begins there. A silhouette takes shape through precise choices of cut and proportion: a shoulder left slightly loose, silk drawn close at the waist, an asymmetric hem that reveals its shape in motion.</p>
+          <h1 class="about__title reveal">The concept</h1>
+          <p class="reveal">Suisen is the Japanese word for narcissus, written 水仙 with the characters for water and immortal. It flowers in winter, often through snow, and has long stood for purity and quiet strength. I chose the name for what it means there.</p>
           <p class="reveal">I am inspired by Japanese culture and its way of living — a calm spirit, and simplicity with deep intention.</p>
-          <p class="reveal">I chose the name Suisen for what it means there. Suisen is the Japanese word for narcissus, written 水仙 with the characters for water and immortal. It flowers in winter, often through snow, and has long stood for purity and quiet strength.</p>
-          <p class="reveal">There is an intimacy to getting dressed, even for the most public of occasions. That private moment between a woman and a garment is why I design.</p>
-          <p class="story__sign reveal">Alva Oléa Rosenqvist<span>Founder &amp; Designer, Suisen</span></p>
+        </section>
+
+        <figure class="about__img">
+          <div class="frame reveal-frame"><img src="assets/img/lilies.webp" width="676" height="1200" loading="lazy" alt="Pink lilies in warm low light against dark wood"></div>
+        </figure>
+
+        <section class="about__block">
+          <h2 class="about__title reveal">At the core</h2>
+          <p class="reveal">Occasionwear fascinates me most. I often know how I want to feel on an evening long before I know what I want to wear. Designing for Suisen begins there.</p>
+          <p class="reveal">A silhouette takes shape through precise choices of cut and proportion: a shoulder left slightly loose, silk drawn close at the waist, an asymmetric hem that reveals its shape in motion.</p>
+        </section>
+
+        <figure class="about__img about__img--bleed">
+          <div class="frame reveal-frame"><img src="assets/img/ume-detail-drape.webp" width="1001" height="1402" loading="lazy" alt="Close-up of draped satin at the waist of a Suisen dress"></div>
+        </figure>
+
+        <section class="about__block">
+          <h2 class="about__title reveal">The story</h2>
+          <p class="reveal">My interest in fashion began with the way clothes made me feel. From an early age, I was drawn to the possibility of dressing for different sides of myself.</p>
+          <p class="reveal">My grandmother, a fashion designer, founded a family company, and I spent much of my childhood in its design office and warehouse. Design was part of my family. There, clothes were something I could wear, and also something someone had imagined.</p>
+        </section>
+
+        <figure class="about__img">
+          <div class="frame reveal-frame"><img src="assets/img/designer.webp" width="863" height="799" loading="lazy" alt="Alva Oléa Rosenqvist, founder and designer of Suisen, kneeling by a piano in a white pleated dress"></div>
+        </figure>
+
+        <section class="about__block about__block--quote">
+          <blockquote class="about__quote reveal">“There is an intimacy to getting dressed, even for the most public of occasions. That private moment between a woman and a garment is why I design.”</blockquote>
+          <p class="story__sign reveal">Alva Oléa Rosenqvist<span>Founder &amp; Designer</span></p>
+        </section>
+
+        <div class="about__end">
+          <p class="about__love reveal">With love,<br>Suisen</p>
           <a class="link link--underlined reveal" href="#new-in">Shop new in</a>
         </div>
-      </section>
+      </article>
     </div>
 
     <!-- ═════════ Category page ═════════ -->
@@ -394,6 +422,6 @@
     </div>
   </aside>
 
-  <script src="script.js?v=1218a" defer></script>
+  <script src="script.js?v=1218b" defer></script>
 </body>
 </html>
