@@ -183,7 +183,7 @@ html:not(.js) .intro { display: none; }
   display: flex; align-items: center; gap: clamp(.5rem, 1.5vw, 1.25rem);
   padding: 0 calc(var(--pad) - .6rem);
   background: var(--taupe); color: var(--white);
-  transition: transform .8s var(--ease), opacity 1s ease .2s, background-color .5s ease;
+  transition: transform .8s var(--ease), opacity 1s ease .2s, background-color .5s ease, visibility 0s;
 }
 /* Home: see-through over the hero until the page is scrolled or the menu opens */
 .header::before { content: ""; position: absolute; inset: 0 0 -2rem; z-index: -1; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, .28), transparent); opacity: 0; transition: opacity .5s ease; }
@@ -193,7 +193,8 @@ html:not(.js) .intro { display: none; }
 /* While the intro plays the browser's own bars should read cream, not taupe: hide the header fully and tint the page base. */
 .js .is-loading .header { opacity: 0; visibility: hidden; }
 html.is-intro, .js body.is-loading { background: var(--cream); }
-.header.is-hidden { transform: translateY(-100%); }
+/* Hidden on the way down: fully gone, so the phone's status strip shows the page through it instead of a taupe band */
+.header.is-hidden { transform: translateY(-100%); visibility: hidden; transition: transform .8s var(--ease), opacity 1s ease .2s, background-color .5s ease, visibility 0s .8s; }
 .header__logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: block; width: 8rem; padding: .6rem 0; }
 /* Wide screens: the menu sits in the header instead of behind the burger */
 .header__nav { display: none; align-items: center; gap: clamp(1rem, 1.7vw, 1.75rem); height: 100%; padding-left: .6rem; }

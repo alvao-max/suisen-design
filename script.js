@@ -444,7 +444,6 @@ const heroTargets = $$('.reveal, [data-split], .frame--hero', hero);
 const startHero = () => {
   document.body.classList.remove('is-loading');
   document.documentElement.classList.remove('is-intro');
-  document.querySelector('meta[name=theme-color]').content = '#8c7e79'; // back to the header colour after the intro
   heroTargets.forEach((el) => el.classList.add('is-in'));
   heroSlides.start();
 };
