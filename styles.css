@@ -729,8 +729,3 @@ main.is-leaving > .view { opacity: 0; }
   .frame img[data-parallax] { transform: none; }
 }
 
-/* Hidden header leaves the page entirely once it has slid away, so nothing taupe sits at the top edge for the phone's status strip to pick up */
-.header.is-gone { display: none; }
-.header.is-returning { animation: headerIn .45s var(--ease) both; }
-@keyframes headerIn { from { transform: translateY(-100%); } to { transform: none; } }
-html.is-bare, html.is-bare body { background: var(--white); }

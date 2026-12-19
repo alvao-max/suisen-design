@@ -584,8 +584,9 @@ let ticking = false;
 const onFrame = () => {
   ticking = false;
   const y = window.scrollY;
-  header.classList.toggle('is-scrolled', y > 40);
-  header.classList.toggle('is-hidden', y > lastY && y > 400 && !header.classList.contains('is-mega') && !header.classList.contains('is-mega-lock'));
+  // Home: the header stays see-through for as long as it sits over the hero film, then turns taupe
+  const heroEnd = document.body.classList.contains('is-home') ? hero.offsetHeight - header.offsetHeight : 40;
+  header.classList.toggle('is-scrolled', y > Math.max(40, heroEnd));
   lastY = y;
 
   const vh = window.innerHeight;
@@ -1325,22 +1326,4 @@ $('#year').textContent = new Date().getFullYear();
   });
   addEventListener('hashchange', close);
   addEventListener('resize', () => { if (!zoom.hidden && zoomed) fit(); });
-})();
-
-/* Take the hidden header out of the page after it slides away; slide it back in when it returns */
-(() => {
-  const h = document.querySelector('.header');
-  if (!h) return;
-  let timer;
-  new MutationObserver(() => {
-    const hidden = h.classList.contains('is-hidden');
-    if (hidden && !timer && !h.classList.contains('is-gone')) {
-      timer = setTimeout(() => { timer = 0; if (h.classList.contains('is-hidden')) { h.classList.add('is-gone'); document.documentElement.classList.add('is-bare'); } }, 360);
-    } else if (!hidden) {
-      clearTimeout(timer); timer = 0;
-      document.documentElement.classList.remove('is-bare');
-      if (h.classList.contains('is-gone')) { h.classList.remove('is-gone'); h.classList.add('is-returning'); }
-    }
-  }).observe(h, { attributes: true, attributeFilter: ['class'] });
-  h.addEventListener('animationend', (e) => { if (e.animationName === 'headerIn') h.classList.remove('is-returning'); });
 })();
