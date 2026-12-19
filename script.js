@@ -128,6 +128,32 @@ const PRODUCTS = [
     ],
   },
   {
+    slug: 'ayame',
+    name: 'Ayame',
+    jp: '菖蒲',
+    category: 'bamboo',
+    collection: 'collection-2027',
+    price: 111,
+    comingSoon: true,
+    sizes: ['S', 'M', 'L'],
+    description: 'A floor-length column with a high round neckline. From the front, clean and quiet. From behind, a single panel runs down an open back and meets the waist in a soft point.',
+    details: [
+      { title: 'Details', text: 'High round neck · Cut-away shoulders · Open back with centre panel · Floor length · Pull-on, no closures.' },
+      { title: 'Fit', text: 'Cut close through the body and falls straight to the floor. Take your usual size.' },
+    ],
+    colors: [
+      {
+        id: 'ivory',
+        name: 'Ivory',
+        hex: '#f1ece2',
+        images: [
+          { src: 'assets/img/ayame-ivory-back.webp', alt: 'Ayame dress in Ivory, open back with centre panel' },
+          { src: 'assets/img/ayame-ivory-front.webp', alt: 'Ayame dress in Ivory, front' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'hasu',
     name: 'Hasu',
     jp: '蓮',
