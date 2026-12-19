@@ -103,6 +103,32 @@ const PRODUCTS = [
     ],
   },
   {
+    slug: 'botan',
+    name: 'Botan',
+    jp: '牡丹',
+    category: 'knit',
+    collection: 'collection-2027',
+    price: 211,
+    comingSoon: true,
+    sizes: ['S', 'M', 'L'],
+    description: 'A fitted knit midi with a gathered bust and wide straps. Raised diamond lines run through the skirt and open into a soft scalloped hem. From behind, a low scooped back.',
+    details: [
+      { title: 'Details', text: 'Gathered bust with scalloped edge · Wide knitted straps · Low scoop back · Diamond knit pattern through the skirt · Scalloped midi hem · Pull-on, no closures.' },
+      { title: 'Fit', text: 'Knitted close to the body with natural stretch. Take your usual size.' },
+    ],
+    colors: [
+      {
+        id: 'chestnut',
+        name: 'Chestnut',
+        hex: '#7a4a35',
+        images: [
+          { src: 'assets/img/botan-chestnut-front.webp', alt: 'Botan knit dress in Chestnut, front' },
+          { src: 'assets/img/botan-chestnut-back.webp', alt: 'Botan knit dress in Chestnut, low scoop back' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'sumire',        // the product page lives at #sumire (letters, digits and hyphens only)
     name: 'Sumire',
     jp: '菫',
