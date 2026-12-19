@@ -729,3 +729,7 @@ main.is-leaving > .view { opacity: 0; }
   .frame img[data-parallax] { transform: none; }
 }
 
+
+/* Home story: "Our story" and "Our mission" blocks */
+.story__part { display: grid; gap: .6rem; }
+.story__part > p { font-size: .875rem; line-height: 1.85; color: #4b4643; max-width: 28rem; }
